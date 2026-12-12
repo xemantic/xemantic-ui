@@ -39,14 +39,18 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 
 ### Tests
 
+- The tests of a web module run in a headless Chrome (`jsBrowserTest`), not in Node.js: they need `document` and `Intl` with the time zone data.
 - **Write the failing test first.**
   For any newly found bug, edge case or use case, add a test that reproduces it *before* touching the implementation, watch it fail, then make it pass.
   Add it at the narrowest level that exercises the behavior — an end-to-end test can pass while the bug hides in an untested combination.
   Scratch tests used to probe behavior are fine, but replace them with a named regression test before finishing.
 - Tests keep the `// given`, `// when`, `// then` comment structure — AI agents tend to omit it.
   In a functional-style test where the setup is inlined into the action, `// given` may be omitted, but `// when` and `// then` stay.
-- Assert a boolean expression with `assert(expr)` from `com.xemantic.kotlin.test` — it is power-assert-instrumented in `build.gradle.kts`, so a failure prints every subvalue of the expression.
+- Assert a boolean expression with `assert(expr)` from `com.xemantic.kotlin.test` — it is power-assert-instrumented by the convention plugin in `build-logic`, so a failure prints every subvalue of the expression.
   Do not fall back to `assertEquals` / `assertTrue` / `assertNotNull` from `kotlin.test`, which discard that information.
+- A test clicking a link must never let the browser follow it, or the page of the test (the Karma frame) is gone, and the run hangs:
+  prevent the click in a listener on `window`, which runs after the code under test (see `clickGuard` in `RouterTest`).
+  A test changing the location restores it with `history.replaceState` afterwards.
 - Never assert on wall-clock time (a ratio or a bound) in `commonTest`: it runs on every target under whatever CI load there is, and fails with no code change.
   To guard against, say, quadratic backtracking, feed an input large enough that the regression hangs for minutes while the correct code takes milliseconds.
 
@@ -60,7 +64,7 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - After upgrading the Gradle wrapper, `jvmTest` may fail with `NoSuchFileException: build/test-results/jvmTest/binary/in-progress-results-generic.bin`, because the results of the previous Gradle version are stale — delete `build/test-results` (or run `clean`) and retry.
 - The `rootPackageJson` and `wasmRootPackageJson` tasks do not track yarn `resolution(...)` entries as inputs,
   so after changing them the lock files stay stale unless these tasks are forced with `--rerun`
-  (see the comment above `npmResolutions` in `build.gradle.kts` for the full command).
+  (rerun them together with `kotlinUpgradeYarnLock`).
 - Dependabot alerts on `kotlin-js-store/yarn.lock` and `kotlin-js-store/wasm/yarn.lock` concern only the Kotlin/JS test tooling (mocha, karma, webpack),
   none of which ships in the published artifacts —
   dismiss them on GitHub as "vulnerable code is not actually used" instead of forcing versions via yarn resolutions,
@@ -75,7 +79,15 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   the version-catalog-update plugin is not configuration-cache compatible yet; the task still updates `libs.versions.toml` correctly, so ignore the warning.
 - ABI validation uses the Kotlin Gradle plugin's built-in `abiValidation()`, not the standalone binary-compatibility-validator plugin, so `apiDump` / `apiCheck` do not exist —
   after an intended public API change run `./gradlew updateKotlinAbi`, which rewrites both `api/*.api` (JVM) and `api/*.klib.api` (all non-JVM targets); `check` runs `checkKotlinAbi`.
+  Run `updateKotlinAbi` in a Gradle invocation of its own: together with `build` / `check` it fails with `Property has implicit dependency`, as `checkKotlinAbi` reads the file being rewritten.
 
+- A Kotlin Gradle plugin applied by a module (`kotlin.jvm`, `kotlin.multiplatform`) has to be declared with `apply false` in the root `build.gradle.kts`:
+  `build-logic` already puts the Kotlin Gradle plugin on the classpath, so a module requesting it with a version on its own fails with
+  `the plugin is already on the classpath with an unknown version`.
+- `xemantic-ui-demo` applies the `com.xemantic.ui` plugin of this very build, which a build can only get from its build logic:
+  `build-logic/xemantic-ui-plugin` compiles the sources of `xemantic-ui-gradle-plugin` a second time, with the Kotlin embedded in Gradle.
+  It is a project of its own, as the `kotlin-dsl` plugin of `build-logic` turns an `Action` lambda into one with a receiver, breaking `{ task -> }` —
+  so the plugin sources must also compile with that older Kotlin, and without any dependency beyond the Gradle API.
 - The Gradle configuration cache is enabled (`gradle.properties`), so a task action (`doLast { … }`) must not call a function declared in the build script — the script object is not serializable.
   Inline the logic or move the helper into `buildSrc` / an included build, and register tasks with `tasks.register(...)` rather than the `by tasks.registering` delegate.
 - A `Regex` used with `matches()` in `commonMain` must be explicitly anchored (`^(?:a|b)$`) when it contains a top-level alternation:
@@ -84,6 +96,11 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - A `commonMain` `Regex` applied to untrusted input must not repeat a group (`(?:_?[0-9])*`):
   `java.util.regex` matches each repetition one stack frame deeper, so a few thousand repetitions throw `StackOverflowError` — an `Error` nothing catches.
   Repeat a character class instead (`[0-9_]*`) and check what the group expressed by hand.
+
+- BeerCSS colors `.secondary-container > a.active` with `--secondary`, a much stronger color than the container:
+  a helper color class marking an active item goes on the link itself, never on its parent (see the drawer of `navigation`).
+- The backdrop of a BeerCSS dialog opened as a popover is styled by `elements/overlay`, not by `elements/dialog` —
+  without that module the page behind a drawer is not dimmed.
 
 ## Anti-patterns to avoid
 

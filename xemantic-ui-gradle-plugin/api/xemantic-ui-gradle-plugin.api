@@ -1,0 +1,26 @@
+public abstract class com/xemantic/ui/gradle/GenerateBeerCss : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getCdn ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCss ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getVersion ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbols : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getAxes ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getCss ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getFont ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getFontsApi ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIcons ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getStyle ()Lorg/gradle/api/provider/Property;
+}
+
+public final class com/xemantic/ui/gradle/XemanticUiPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+

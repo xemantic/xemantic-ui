@@ -1,0 +1,33 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-navigation>
+final class com.xemantic.ui.navigation/Destination { // com.xemantic.ui.navigation/Destination|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // com.xemantic.ui.navigation/Destination.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val href // com.xemantic.ui.navigation/Destination.href|{}href[0]
+        final fun <get-href>(): kotlin/String // com.xemantic.ui.navigation/Destination.href.<get-href>|<get-href>(){}[0]
+    final val icon // com.xemantic.ui.navigation/Destination.icon|{}icon[0]
+        final fun <get-icon>(): kotlin/String // com.xemantic.ui.navigation/Destination.icon.<get-icon>|<get-icon>(){}[0]
+    final val label // com.xemantic.ui.navigation/Destination.label|{}label[0]
+        final fun <get-label>(): kotlin/String // com.xemantic.ui.navigation/Destination.label.<get-label>|<get-label>(){}[0]
+}
+
+final class com.xemantic.ui.navigation/Navigation { // com.xemantic.ui.navigation/Navigation|null[0]
+    final val bar // com.xemantic.ui.navigation/Navigation.bar|{}bar[0]
+        final fun <get-bar>(): org.w3c.dom/HTMLElement // com.xemantic.ui.navigation/Navigation.bar.<get-bar>|<get-bar>(){}[0]
+    final val drawer // com.xemantic.ui.navigation/Navigation.drawer|{}drawer[0]
+        final fun <get-drawer>(): org.w3c.dom/HTMLDialogElement // com.xemantic.ui.navigation/Navigation.drawer.<get-drawer>|<get-drawer>(){}[0]
+    final val rail // com.xemantic.ui.navigation/Navigation.rail|{}rail[0]
+        final fun <get-rail>(): org.w3c.dom/HTMLElement // com.xemantic.ui.navigation/Navigation.rail.<get-rail>|<get-rail>(){}[0]
+
+    final var current // com.xemantic.ui.navigation/Navigation.current|{}current[0]
+        final fun <get-current>(): kotlin/String? // com.xemantic.ui.navigation/Navigation.current.<get-current>|<get-current>(){}[0]
+        final fun <set-current>(kotlin/String?) // com.xemantic.ui.navigation/Navigation.current.<set-current>|<set-current>(kotlin.String?){}[0]
+}
+
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.navigation/navigation(kotlin.collections/List<com.xemantic.ui.navigation/Destination>, kotlin/String? = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLElement>, kotlin/Unit> = ...): com.xemantic.ui.navigation/Navigation // com.xemantic.ui.navigation/navigation|navigation@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlin.collections.List<com.xemantic.ui.navigation.Destination>;kotlin.String?;kotlin.String;kotlin.String;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLElement>,kotlin.Unit>){}[0]

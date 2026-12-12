@@ -3,8 +3,10 @@
 kotlinTarget = "2.4"
 javaTarget = "17"
 kotlin = "2.4.21"
+xemanticKotlinJs = "0.6.0"
 xemanticKotlinTest = "1.18.0"
-asm = "9.10.1"
+# web, downloaded by the generateBeerCss task of the demo
+beerCss = "5.0.3"
 # plugins
 versionCatalogUpdatePlugin = "1.1.2"
 dokkaPlugin = "2.3.0"
@@ -13,10 +15,17 @@ jreleaserPlugin = "1.27.0"
 xemanticConventionsPlugin = "0.7.1"
 
 [libraries]
+xemantic-kotlin-js = { module = "com.xemantic.kotlin:xemantic-kotlin-js", version.ref = "xemanticKotlinJs" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 xemantic-kotlin-test = { module = "com.xemantic.kotlin:xemantic-kotlin-test", version.ref = "xemanticKotlinTest" }
+# build-logic plugins
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-power-assert = { module = "org.jetbrains.kotlin:kotlin-power-assert", version.ref = "kotlin" }
+maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "mavenPublishPlugin" }
+dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokkaPlugin" }
 
 [plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-plugin-power-assert = { id = "org.jetbrains.kotlin.plugin.power-assert", version.ref = "kotlin" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokkaPlugin" }

@@ -1,0 +1,17 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-router>
+final class com.xemantic.ui.router/Router : kotlin/AutoCloseable { // com.xemantic.ui.router/Router|null[0]
+    constructor <init>(org.w3c.dom/Window = ..., kotlin/Function1<kotlin/String, kotlin/Unit>) // com.xemantic.ui.router/Router.<init>|<init>(org.w3c.dom.Window;kotlin.Function1<kotlin.String,kotlin.Unit>){}[0]
+
+    final val location // com.xemantic.ui.router/Router.location|{}location[0]
+        final fun <get-location>(): kotlin/String // com.xemantic.ui.router/Router.location.<get-location>|<get-location>(){}[0]
+
+    final fun close() // com.xemantic.ui.router/Router.close|close(){}[0]
+    final fun navigateTo(kotlin/String, kotlin/Boolean = ...) // com.xemantic.ui.router/Router.navigateTo|navigateTo(kotlin.String;kotlin.Boolean){}[0]
+}
