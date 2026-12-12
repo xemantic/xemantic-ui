@@ -1,0 +1,89 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-theme>
+final enum class com.xemantic.ui.theme/Theme : kotlin/Enum<com.xemantic.ui.theme/Theme> { // com.xemantic.ui.theme/Theme|null[0]
+    enum entry DARK // com.xemantic.ui.theme/Theme.DARK|null[0]
+    enum entry LIGHT // com.xemantic.ui.theme/Theme.LIGHT|null[0]
+
+    final val entries // com.xemantic.ui.theme/Theme.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.ui.theme/Theme> // com.xemantic.ui.theme/Theme.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val opposite // com.xemantic.ui.theme/Theme.opposite|{}opposite[0]
+        final fun <get-opposite>(): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/Theme.opposite.<get-opposite>|<get-opposite>(){}[0]
+
+    final fun valueOf(kotlin/String): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/Theme.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.xemantic.ui.theme/Theme> // com.xemantic.ui.theme/Theme.values|values#static(){}[0]
+}
+
+final class com.xemantic.ui.theme/ThemeStrings { // com.xemantic.ui.theme/ThemeStrings|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String) // com.xemantic.ui.theme/ThemeStrings.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val Dark mode // com.xemantic.ui.theme/ThemeStrings.Dark mode|{}Dark mode[0]
+        final fun <get-Dark mode>(): kotlin/String // com.xemantic.ui.theme/ThemeStrings.Dark mode.<get-Dark mode>|<get-Dark mode>(){}[0]
+    final val Light mode // com.xemantic.ui.theme/ThemeStrings.Light mode|{}Light mode[0]
+        final fun <get-Light mode>(): kotlin/String // com.xemantic.ui.theme/ThemeStrings.Light mode.<get-Light mode>|<get-Light mode>(){}[0]
+    final val Switch to dark mode // com.xemantic.ui.theme/ThemeStrings.Switch to dark mode|{}Switch to dark mode[0]
+        final fun <get-Switch to dark mode>(): kotlin/String // com.xemantic.ui.theme/ThemeStrings.Switch to dark mode.<get-Switch to dark mode>|<get-Switch to dark mode>(){}[0]
+    final val Switch to light mode // com.xemantic.ui.theme/ThemeStrings.Switch to light mode|{}Switch to light mode[0]
+        final fun <get-Switch to light mode>(): kotlin/String // com.xemantic.ui.theme/ThemeStrings.Switch to light mode.<get-Switch to light mode>|<get-Switch to light mode>(){}[0]
+
+    final fun label(com.xemantic.ui.theme/Theme): kotlin/String // com.xemantic.ui.theme/ThemeStrings.label|label(com.xemantic.ui.theme.Theme){}[0]
+    final fun switchTo(com.xemantic.ui.theme/Theme): kotlin/String // com.xemantic.ui.theme/ThemeStrings.switchTo|switchTo(com.xemantic.ui.theme.Theme){}[0]
+
+    final object Companion // com.xemantic.ui.theme/ThemeStrings.Companion|null[0]
+}
+
+final class com.xemantic.ui.theme/ThemeViewModel { // com.xemantic.ui.theme/ThemeViewModel|null[0]
+    constructor <init>(com.xemantic.ui.theme/Theme, com.xemantic.ui.storage/LocalStorage, kotlin/String = ...) // com.xemantic.ui.theme/ThemeViewModel.<init>|<init>(com.xemantic.ui.theme.Theme;com.xemantic.ui.storage.LocalStorage;kotlin.String){}[0]
+
+    final val theme // com.xemantic.ui.theme/ThemeViewModel.theme|{}theme[0]
+        final fun <get-theme>(): kotlinx.coroutines.flow/StateFlow<com.xemantic.ui.theme/Theme> // com.xemantic.ui.theme/ThemeViewModel.theme.<get-theme>|<get-theme>(){}[0]
+
+    final fun choose(com.xemantic.ui.theme/Theme) // com.xemantic.ui.theme/ThemeViewModel.choose|choose(com.xemantic.ui.theme.Theme){}[0]
+    final fun toggle() // com.xemantic.ui.theme/ThemeViewModel.toggle|toggle(){}[0]
+}
+
+final val com.xemantic.ui.theme.i18n/deThemeStrings // com.xemantic.ui.theme.i18n/deThemeStrings|{}deThemeStrings[0]
+    final fun <get-deThemeStrings>(): com.xemantic.ui.theme/ThemeStrings // com.xemantic.ui.theme.i18n/deThemeStrings.<get-deThemeStrings>|<get-deThemeStrings>(){}[0]
+final val com.xemantic.ui.theme.i18n/enThemeStrings // com.xemantic.ui.theme.i18n/enThemeStrings|{}enThemeStrings[0]
+    final fun <get-enThemeStrings>(): com.xemantic.ui.theme/ThemeStrings // com.xemantic.ui.theme.i18n/enThemeStrings.<get-enThemeStrings>|<get-enThemeStrings>(){}[0]
+final val com.xemantic.ui.theme.i18n/plThemeStrings // com.xemantic.ui.theme.i18n/plThemeStrings|{}plThemeStrings[0]
+    final fun <get-plThemeStrings>(): com.xemantic.ui.theme/ThemeStrings // com.xemantic.ui.theme.i18n/plThemeStrings.<get-plThemeStrings>|<get-plThemeStrings>(){}[0]
+final val com.xemantic.ui.theme.i18n/translations // com.xemantic.ui.theme.i18n/translations|@com.xemantic.ui.theme.ThemeStrings.Companion{}translations[0]
+    final fun (com.xemantic.ui.theme/ThemeStrings.Companion).<get-translations>(): com.xemantic.ui.i18n/Translations<com.xemantic.ui.theme/ThemeStrings> // com.xemantic.ui.theme.i18n/translations.<get-translations>|<get-translations>@com.xemantic.ui.theme.ThemeStrings.Companion(){}[0]
+
+// Targets: [ios]
+final val com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop|#static{}com_xemantic_ui_theme_ThemeStrings$stableprop[0]
+
+// Targets: [ios]
+final val com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeViewModel$stableprop // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeViewModel$stableprop|#static{}com_xemantic_ui_theme_ThemeViewModel$stableprop[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.theme/ThemeSwitcher(com.xemantic.ui.theme/ThemeViewModel, androidx.compose.ui/Modifier?, com.xemantic.ui.theme/ThemeStrings?, kotlin/Function3<com.xemantic.ui.theme/Theme, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.theme/ThemeSwitcher|ThemeSwitcher(com.xemantic.ui.theme.ThemeViewModel;androidx.compose.ui.Modifier?;com.xemantic.ui.theme.ThemeStrings?;kotlin.Function3<com.xemantic.ui.theme.Theme,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop_getter(): kotlin/Int // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop_getter|com_xemantic_ui_theme_ThemeStrings$stableprop_getter(){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeViewModel$stableprop_getter(): kotlin/Int // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeViewModel$stableprop_getter|com_xemantic_ui_theme_ThemeViewModel$stableprop_getter(){}[0]
+
+// Targets: [js]
+final val com.xemantic.ui.theme/icon // com.xemantic.ui.theme/icon|@com.xemantic.ui.theme.Theme{}icon[0]
+    final fun (com.xemantic.ui.theme/Theme).<get-icon>(): kotlin/String // com.xemantic.ui.theme/icon.<get-icon>|<get-icon>@com.xemantic.ui.theme.Theme(){}[0]
+
+// Targets: [js]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/themeSwitcher(com.xemantic.ui.theme/ThemeViewModel, com.xemantic.ui.theme/ThemeStrings = ..., kotlinx.coroutines/CoroutineScope = ...): org.w3c.dom/HTMLButtonElement // com.xemantic.ui.theme/themeSwitcher|themeSwitcher@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.theme.ThemeViewModel;com.xemantic.ui.theme.ThemeStrings;kotlinx.coroutines.CoroutineScope){}[0]
+
+// Targets: [js]
+final fun (com.xemantic.ui.theme/ThemeViewModel).com.xemantic.ui.theme/applyTo(org.w3c.dom/HTMLElement = ..., kotlinx.coroutines/CoroutineScope = ...): kotlinx.coroutines/Job // com.xemantic.ui.theme/applyTo|applyTo@com.xemantic.ui.theme.ThemeViewModel(org.w3c.dom.HTMLElement;kotlinx.coroutines.CoroutineScope){}[0]
+
+// Targets: [js]
+final fun com.xemantic.ui.theme/browserThemeViewModel(com.xemantic.ui.storage/LocalStorage = ..., kotlin/String = ...): com.xemantic.ui.theme/ThemeViewModel // com.xemantic.ui.theme/browserThemeViewModel|browserThemeViewModel(com.xemantic.ui.storage.LocalStorage;kotlin.String){}[0]
+
+// Targets: [js]
+final fun com.xemantic.ui.theme/preferredTheme(): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/preferredTheme|preferredTheme(){}[0]

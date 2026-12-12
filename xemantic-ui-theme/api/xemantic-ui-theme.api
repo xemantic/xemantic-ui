@@ -1,0 +1,53 @@
+public final class com/xemantic/ui/theme/Theme : java/lang/Enum {
+	public static final field DARK Lcom/xemantic/ui/theme/Theme;
+	public static final field LIGHT Lcom/xemantic/ui/theme/Theme;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getOpposite ()Lcom/xemantic/ui/theme/Theme;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/ui/theme/Theme;
+	public static fun values ()[Lcom/xemantic/ui/theme/Theme;
+}
+
+public final class com/xemantic/ui/theme/ThemeStrings {
+	public static final field $stable I
+	public static final field Companion Lcom/xemantic/ui/theme/ThemeStrings$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getDark mode ()Ljava/lang/String;
+	public final fun getLight mode ()Ljava/lang/String;
+	public final fun getSwitch to dark mode ()Ljava/lang/String;
+	public final fun getSwitch to light mode ()Ljava/lang/String;
+	public final fun label (Lcom/xemantic/ui/theme/Theme;)Ljava/lang/String;
+	public final fun switchTo (Lcom/xemantic/ui/theme/Theme;)Ljava/lang/String;
+}
+
+public final class com/xemantic/ui/theme/ThemeStrings$Companion {
+}
+
+public final class com/xemantic/ui/theme/ThemeSwitcher_composeKt {
+	public static final fun ThemeSwitcher (Lcom/xemantic/ui/theme/ThemeViewModel;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/theme/ThemeStrings;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/xemantic/ui/theme/ThemeViewModel {
+	public static final field $stable I
+	public fun <init> (Lcom/xemantic/ui/theme/Theme;Lcom/xemantic/ui/storage/LocalStorage;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/xemantic/ui/theme/Theme;Lcom/xemantic/ui/storage/LocalStorage;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun choose (Lcom/xemantic/ui/theme/Theme;)V
+	public final fun getTheme ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun toggle ()V
+}
+
+public final class com/xemantic/ui/theme/i18n/DeThemeStringsKt {
+	public static final fun getDeThemeStrings ()Lcom/xemantic/ui/theme/ThemeStrings;
+}
+
+public final class com/xemantic/ui/theme/i18n/EnThemeStringsKt {
+	public static final fun getEnThemeStrings ()Lcom/xemantic/ui/theme/ThemeStrings;
+}
+
+public final class com/xemantic/ui/theme/i18n/PlThemeStringsKt {
+	public static final fun getPlThemeStrings ()Lcom/xemantic/ui/theme/ThemeStrings;
+}
+
+public final class com/xemantic/ui/theme/i18n/ThemeTranslationsKt {
+	public static final fun getTranslations (Lcom/xemantic/ui/theme/ThemeStrings$Companion;)Lcom/xemantic/ui/i18n/Translations;
+}
+
