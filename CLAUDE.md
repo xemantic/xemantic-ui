@@ -104,6 +104,11 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - The demo links only the debug iOS framework: linking the release one is part of `build` otherwise, takes minutes, and fails with `Java heap space` under the `-Xmx2g` of `gradle.properties`.
 - In a Compose test `onNodeWithText` fails when the text stands twice, which it easily does without being seen:
   the brand of `Navigation` is also on top of the closed drawer, and the title of a demo screen repeats the label of its destination.
+- A module of the same build is on the `jsRuntimeClasspath` as the folder of its compiled code, without its resources —
+  only a published one is the klib with them. The gradle plugin asks for the `org.jetbrains.kotlin.klib.packaging=packed` variant (`webComponents` in `XemanticUiPlugin`)
+  to find the `xemantic-ui/*.beercss` resource of a component in both cases.
+- The modules of BeerCSS are sensitive to their order (no `@layer`, no `:where`), and `beer.css` does not have them by the alphabet (`table` before `tab`):
+  the order is kept in `BeerCssModules.kt`, to be updated when BeerCSS adds a module.
 - BeerCSS colors `.secondary-container > a.active` with `--secondary`, a much stronger color than the container:
   a helper color class marking an active item goes on the link itself, never on its parent (see the drawer of `navigation`).
 - The backdrop of a BeerCSS dialog opened as a popover is styled by `elements/overlay`, not by `elements/dialog` —

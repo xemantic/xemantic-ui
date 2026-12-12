@@ -146,12 +146,11 @@ see [xemantic-ui-router](#xemantic-ui-router):
 navigation.current = "/settings/"
 ```
 
-No style sheet comes with the module, it is all BeerCSS, of which it needs, next to the `settings`, the modules:
-`helpers/form`, `helpers/responsive`, `helpers/wave`,
-`elements/bar`, `elements/button`, `elements/dialog`, `elements/icon`, `elements/list`,
-`elements/mainLayout`, `elements/navigation` and `elements/overlay`,
-and the icons `menu` and `menu_open`, next to the ones of the destinations —
-see [xemantic-ui-gradle-plugin](#xemantic-ui-gradle-plugin) for how to get exactly these.
+No style sheet comes with the module, it is all BeerCSS.
+The modules of BeerCSS it is made of are told by the module itself,
+and added by the [gradle plugin](#xemantic-ui-gradle-plugin) of the application to the ones the application uses,
+which leaves only the `settings` to list.
+The icons it needs are `menu` and `menu_open`, next to the ones of the destinations.
 
 With Compose the navigation is around the content, and the application holds where the user is:
 
@@ -277,15 +276,69 @@ tasks.generateBeerCss {
 
 and `./gradlew generateBeerCss` writes `build/generated/xemantic-ui/css/beercss.css`.
 The modules are the files of the [`dist/cdn`](https://cdn.jsdelivr.net/npm/beercss/dist/cdn/) folder of BeerCSS, without the `.min.css` extension,
-concatenated in the order they are listed, which BeerCSS wants to be `settings`, then `helpers`, then `elements`.
+concatenated in the order BeerCSS has them in its own style sheet, however they are listed:
+a rule of a module is written to win, or to lose, against the ones of the modules around it.
 Leave `settings/font` out: it refers to the whole icon fonts, which the font of `generateMaterialSymbols` stands for.
 
 | Property  | Default                                | What it is                                              |
 |-----------|----------------------------------------|---------------------------------------------------------|
 | `version` |                                        | the version of BeerCSS                                  |
-| `modules` |                                        | the modules to concatenate                              |
+| `modules` |                                        | the modules the application uses itself                 |
 | `css`     | `beercss.css`, as above                | the style sheet to write                                |
 | `cdn`     | `https://cdn.jsdelivr.net/npm/beercss` | where the npm package of BeerCSS is served from, or a mirror of it |
+
+| `components` | the runtime classpath of the `js` target, if any | the libraries telling the modules they are made of |
+
+A component tells the modules of BeerCSS it is made of in a resource of its library, `xemantic-ui/<name>.beercss`,
+a module per line, as the web components of xemantic-ui do.
+They are added to the `modules`, each of them once, so the application lists only what it uses itself.
+
+An application bundled with webpack, like any Kotlin/JS one, leaves the downloading to npm:
+`generateBeerCssImports` writes, of the same `modules` and `components`,
+a style sheet importing them from the `beercss` npm package, `build/generated/xemantic-ui/css/beercss-imports.css`:
+
+```kotlin
+kotlin {
+    js {
+        browser {
+            commonWebpackConfig {
+                cssSupport {
+                    enabled = true
+                    mode = "extract" // a style sheet next to the script
+                }
+            }
+        }
+    }
+    sourceSets {
+        jsMain {
+            dependencies {
+                implementation(npm("beercss", "5.0.3"))
+            }
+            resources.srcDir(layout.buildDirectory.dir("generated/xemantic-ui"))
+        }
+    }
+}
+
+tasks.generateBeerCssImports {
+    modules = listOf("settings/dark", "settings/global", "settings/light", "settings/reset", "settings/theme")
+}
+
+tasks.named("jsProcessResources") {
+    dependsOn(tasks.generateBeerCssImports)
+}
+```
+
+It is imported by the style sheet of the application, next to its own rules,
+which is in turn what the script asks webpack for with `require("./css/app.css")`:
+
+```css
+@import "./beercss-imports.css";
+
+/* the styles of the application */
+```
+
+The [demo](#demo) is set up this way, and also minifies the bundled style sheet,
+see its [build.gradle.kts](xemantic-ui-demo/build.gradle.kts) and [webpack.config.d](xemantic-ui-demo/webpack.config.d).
 
 ## Demo
 
@@ -294,7 +347,9 @@ the same screens, listed once in [Screen.kt](xemantic-ui-demo/src/commonMain/kot
 
 On the web it is an application of a single page:
 its [build.gradle.kts](xemantic-ui-demo/build.gradle.kts) sets up the gradle plugin,
+and webpack bundling and minifying all the style sheets into one, starting at [demo.css](xemantic-ui-demo/src/jsMain/resources/css/demo.css),
 its [Main.kt](xemantic-ui-demo/src/jsMain/kotlin/Main.kt) adds the navigation, and the router moving between its screens,
+each of them a BeerCSS page replacing the one before in the `main` element,
 and each screen is a file of its own, like [TimeScreen.kt](xemantic-ui-demo/src/jsMain/kotlin/TimeScreen.kt), telling the instants in every way.
 To see it in a browser, reloaded on each change, run:
 

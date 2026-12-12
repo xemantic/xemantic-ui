@@ -25,6 +25,8 @@ import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import java.net.InetSocketAddress
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -84,6 +86,22 @@ class GenerateBeerCssTest {
         )
     }
 
+    /** A library of a component, like a klib, holding the given files. */
+    private fun component(
+        path: String,
+        vararg files: Pair<String, String>
+    ) {
+        val library = File(projectDir, path)
+        library.parentFile.mkdirs()
+        ZipOutputStream(library.outputStream()).use { zip ->
+            files.forEach { (name, content) ->
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(content.encodeToByteArray())
+                zip.closeEntry()
+            }
+        }
+    }
+
     private fun runner() = GradleRunner.create()
         .withProjectDir(projectDir)
         .withPluginClasspath()
@@ -126,6 +144,103 @@ class GenerateBeerCssTest {
                 "/npm/beercss@5.0.3/dist/cdn/elements/button.min.css"
             )
         )
+    }
+
+    @Test
+    fun `should concatenate the modules in the order of BeerCSS however they are listed`() {
+        // given
+        buildScript(
+            """
+            version = "5.0.3"
+            modules = listOf("elements/table", "elements/button", "helpers/padding", "elements/tab", "settings/global")
+            """.trimIndent()
+        )
+
+        // when
+        runner().build()
+
+        // then
+        assert(
+            requests.map { it.substringAfter("/dist/cdn/").removeSuffix(".min.css") } == listOf(
+                "settings/global",
+                "helpers/padding",
+                "elements/button",
+                // not by the alphabet: BeerCSS has the table before the tab
+                "elements/table",
+                "elements/tab"
+            )
+        )
+    }
+
+    @Test
+    fun `should add the modules the components of the application are made of`() {
+        // given
+        component(
+            "libs/navigation.klib",
+            "xemantic-ui/navigation.beercss" to """
+                # what the navigation is made of
+                helpers/wave
+                elements/button
+
+                elements/navigation
+            """.trimIndent(),
+            "default/manifest" to "unique_name=navigation"
+        )
+        File(projectDir, "classes/xemantic-ui").mkdirs()
+        File(projectDir, "classes/xemantic-ui/time.beercss").writeText("elements/typography\n")
+        buildScript(
+            """
+            version = "5.0.3"
+            modules = listOf("settings/global", "elements/button")
+            components.from("libs/navigation.klib", "classes", "libs/missing.klib")
+            """.trimIndent()
+        )
+
+        // when
+        runner().build()
+
+        // then
+        assert(
+            File(projectDir, "build/generated/xemantic-ui/css/beercss.css").readText().lines()[3] ==
+                " * modules: settings/global, helpers/wave, elements/button, elements/navigation, elements/typography."
+        )
+    }
+
+    @Test
+    fun `should need no module listed when the components tell theirs`() {
+        // given
+        component("libs/time.jar", "xemantic-ui/time.beercss" to "elements/typography")
+        buildScript(
+            """
+            version = "5.0.3"
+            components.from("libs/time.jar")
+            """.trimIndent()
+        )
+
+        // when
+        runner().build()
+
+        // then
+        assert(requests == listOf("/npm/beercss@5.0.3/dist/cdn/elements/typography.min.css"))
+    }
+
+    @Test
+    fun `should refuse what a component tells when it is no module of BeerCSS`() {
+        // given
+        component("libs/time.jar", "xemantic-ui/time.beercss" to "../../etc/passwd")
+        buildScript(
+            """
+            version = "5.0.3"
+            components.from("libs/time.jar")
+            """.trimIndent()
+        )
+
+        // when
+        val result = runner().buildAndFail()
+
+        // then
+        assert("Not the modules of BeerCSS, like elements/button: ../../etc/passwd" in result.output)
+        assert(requests.isEmpty())
     }
 
     @Test
@@ -209,7 +324,7 @@ class GenerateBeerCssTest {
 
         // then
         assert(result.outcome == TaskOutcome.FAILED)
-        assert("No modules of BeerCSS to concatenate" in result.output)
+        assert("No modules of BeerCSS in use" in result.output)
         assert(requests.isEmpty())
     }
 

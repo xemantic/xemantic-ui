@@ -19,6 +19,9 @@ package com.xemantic.ui.gradle
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.attributes.Attribute
+import org.gradle.api.file.FileCollection
+import org.gradle.api.provider.Provider
 
 /**
  * Registers the tasks preparing what a user interface is made of:
@@ -41,6 +44,11 @@ import org.gradle.api.Project
  *     modules = listOf("settings/global", "elements/button")
  * }
  * ```
+ *
+ * - `generateBeerCssImports`, a [GenerateBeerCssImports] writing the imports of the same modules
+ *   into `build/generated/xemantic-ui/css`, for an application bundled with webpack.
+ *
+ * Both add the modules the components of the application are made of, the ones of xemantic-ui telling theirs.
  */
 public class XemanticUiPlugin : Plugin<Project> {
 
@@ -63,7 +71,35 @@ public class XemanticUiPlugin : Plugin<Project> {
         ) { task ->
             task.description = "Generates the style sheet of only the BeerCSS modules in use."
             task.css.convention(generatedDir.map { it.file("css/beercss.css") })
+            task.components.from(target.webComponents())
+        }
+        target.tasks.register(
+            "generateBeerCssImports",
+            GenerateBeerCssImports::class.java
+        ) { task ->
+            task.description = "Generates the style sheet importing only the BeerCSS modules in use from the npm package."
+            task.css.convention(generatedDir.map { it.file("css/beercss-imports.css") })
+            task.components.from(target.webComponents())
         }
     }
 
+}
+
+/**
+ * The libraries of the web variant of an application, where its components tell what they are made of,
+ * if the project has the `js` target of Kotlin.
+ *
+ * They are asked for as packed: a module of the same build comes as a folder of its compiled code otherwise,
+ * without its resources.
+ */
+private fun Project.webComponents(): Provider<FileCollection> = provider {
+    configurations.findByName("jsRuntimeClasspath")
+        ?.incoming
+        ?.artifactView { view ->
+            view.attributes { attributes ->
+                attributes.attribute(Attribute.of("org.jetbrains.kotlin.klib.packaging", String::class.java), "packed")
+            }
+        }
+        ?.files
+        ?: files()
 }

@@ -27,10 +27,9 @@ import com.xemantic.kotlin.js.dom.html.tr
 import com.xemantic.ui.time.time
 import com.xemantic.ui.time.toLocalDateTime
 import com.xemantic.ui.time.toLocalTime
-import org.w3c.dom.HTMLElement
 import kotlin.time.Clock
 
-internal val timeScreen: NodeBuilder<HTMLElement>.() -> Unit = {
+internal val timeScreen: NodeBuilder<*>.() -> Unit = {
     val now = Clock.System.now()
     p {
         +"Each cell is a "

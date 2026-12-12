@@ -8,8 +8,9 @@ xemanticKotlinTest = "1.18.0"
 # mobile and desktop
 compose = "1.13.0"
 composeMaterialIcons = "1.7.3"
-# web, downloaded by the generateBeerCss task of the demo
+# web, the npm packages of the demo
 beerCss = "5.0.3"
+cssMinimizerWebpackPlugin = "8.0.0"
 # plugins
 versionCatalogUpdatePlugin = "1.1.2"
 dokkaPlugin = "2.3.0"

@@ -1,10 +1,22 @@
-public abstract class com/xemantic/ui/gradle/GenerateBeerCss : org/gradle/api/DefaultTask {
+public abstract class com/xemantic/ui/gradle/BeerCssModulesTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getComponents ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
+	protected final fun getModulesInUse ()Ljava/util/List;
+}
+
+public abstract class com/xemantic/ui/gradle/GenerateBeerCss : com/xemantic/ui/gradle/BeerCssModulesTask {
 	public fun <init> ()V
 	public final fun generate ()V
 	public abstract fun getCdn ()Lorg/gradle/api/provider/Property;
 	public abstract fun getCss ()Lorg/gradle/api/file/RegularFileProperty;
-	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getVersion ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/xemantic/ui/gradle/GenerateBeerCssImports : com/xemantic/ui/gradle/BeerCssModulesTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getCss ()Lorg/gradle/api/file/RegularFileProperty;
 }
 
 public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbols : org/gradle/api/DefaultTask {

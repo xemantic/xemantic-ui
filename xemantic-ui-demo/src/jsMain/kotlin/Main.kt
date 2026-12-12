@@ -18,6 +18,7 @@ package com.xemantic.ui.demo
 
 import com.xemantic.kotlin.js.dom.NodeBuilder
 import com.xemantic.kotlin.js.dom.html.code
+import com.xemantic.kotlin.js.dom.html.div
 import com.xemantic.kotlin.js.dom.html.h3
 import com.xemantic.kotlin.js.dom.html.h6
 import com.xemantic.kotlin.js.dom.html.main
@@ -32,14 +33,22 @@ import org.w3c.dom.HTMLElement
 /**
  * What a screen shows on the web. The screens share a single page: the router moves between them without reloading it.
  */
-private val Screen.content: NodeBuilder<HTMLElement>.() -> Unit
+private val Screen.content: NodeBuilder<*>.() -> Unit
     get() = when (this) {
         Screen.TIME -> timeScreen
         Screen.NAVIGATION -> navigationScreen
         Screen.BUILD -> buildScreen
     }
 
+/**
+ * Tells webpack what the script depends on, like a style sheet to bundle.
+ */
+private external fun require(module: String): dynamic
+
 fun main() {
+
+    // all the style sheets of the demo, bundled and minified by webpack
+    require("./css/demo.css")
 
     val body = document.body!!
 
@@ -66,15 +75,18 @@ fun main() {
         val title = screen.title
         navigation.current = location
         document.title = "$title — xemantic-ui demo"
+        // each screen is a BeerCSS page of its own, replacing the one before, and fading in
         main {
-            h3 { +title }
-            if (screen != null) {
-                screen.content(this)
-            } else {
-                p {
-                    +"There is nothing at "
-                    code { +location.substringBefore('#').substringBefore('?') }
-                    +"."
+            div("page active") {
+                h3 { +title }
+                if (screen != null) {
+                    screen.content(this)
+                } else {
+                    p {
+                        +"There is nothing at "
+                        code { +location.substringBefore('#').substringBefore('?') }
+                        +"."
+                    }
                 }
             }
         }

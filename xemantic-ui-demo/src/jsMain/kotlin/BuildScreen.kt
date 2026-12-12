@@ -24,9 +24,8 @@ import com.xemantic.kotlin.js.dom.html.td
 import com.xemantic.kotlin.js.dom.html.th
 import com.xemantic.kotlin.js.dom.html.thead
 import com.xemantic.kotlin.js.dom.html.tr
-import org.w3c.dom.HTMLElement
 
-internal val buildScreen: NodeBuilder<HTMLElement>.() -> Unit = {
+internal val buildScreen: NodeBuilder<*>.() -> Unit = {
     p {
         +"Nothing here is loaded from a third party. "
         +"The style sheet and the icons were prepared at build time, by the tasks of the "
@@ -39,21 +38,26 @@ internal val buildScreen: NodeBuilder<HTMLElement>.() -> Unit = {
         thead {
             tr {
                 th { +"Task" }
-                th { +"Served from the origin of the demo" }
+                th { +"Prepares" }
                 th { +"Holding only" }
             }
         }
         tbody {
             tr {
-                td { code { +"generateBeerCss" } }
-                td { code { +"css/beercss.css" } }
-                td { +"the BeerCSS modules the demo uses" }
+                td { code { +"generateBeerCssImports" } }
+                td { +"the imports of BeerCSS, from its npm package" }
+                td { +"the modules the demo lists, and the ones its components are made of" }
             }
             tr {
                 td { code { +"generateMaterialSymbols" } }
-                td { code { +"fonts/material-symbols-outlined.woff2" } }
+                td { +"the font of the icons" }
                 td { +"the five icons of the navigation" }
             }
         }
+    }
+    p {
+        +"Webpack bundles them with the styles of the demo itself, and minifies them, into the single "
+        code { +"main.css" }
+        +" served from the origin of the demo."
     }
 }

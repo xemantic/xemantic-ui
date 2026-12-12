@@ -19,13 +19,12 @@ package com.xemantic.ui.demo
 import com.xemantic.kotlin.js.dom.NodeBuilder
 import com.xemantic.kotlin.js.dom.html.div
 import com.xemantic.kotlin.js.dom.html.table
-import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLTableElement
 
 /**
  * A table scrolling on its own when wider than a small window, instead of the whole page.
  */
-internal fun NodeBuilder<HTMLElement>.scrollable(
+internal fun NodeBuilder<*>.scrollable(
     rows: NodeBuilder<HTMLTableElement>.() -> Unit
 ) {
     div("scroll") {

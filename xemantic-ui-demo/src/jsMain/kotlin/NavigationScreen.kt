@@ -21,9 +21,8 @@ import com.xemantic.kotlin.js.dom.html.article
 import com.xemantic.kotlin.js.dom.html.code
 import com.xemantic.kotlin.js.dom.html.h6
 import com.xemantic.kotlin.js.dom.html.p
-import org.w3c.dom.HTMLElement
 
-internal val navigationScreen: NodeBuilder<HTMLElement>.() -> Unit = {
+internal val navigationScreen: NodeBuilder<*>.() -> Unit = {
     p {
         +"The navigation of this demo is added by a single call of "
         code { +"navigation(destinations)" }

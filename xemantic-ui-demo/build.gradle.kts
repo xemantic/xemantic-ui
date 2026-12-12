@@ -28,7 +28,15 @@ kotlin {
 
     // the web variant, made of BeerCSS elements
     js {
-        browser()
+        browser {
+            commonWebpackConfig {
+                // the style sheets imported by Main.kt are bundled into a single one, next to the script
+                cssSupport {
+                    enabled = true
+                    mode = "extract"
+                }
+            }
+        }
         binaries.executable()
     }
 
@@ -72,8 +80,12 @@ kotlin {
         jsMain {
             dependencies {
                 implementation(project(":xemantic-ui-router"))
+                // the modules of BeerCSS are imported from it, see generateBeerCssImports below
+                implementation(npm("beercss", libs.versions.beerCss.get()))
+                // minifies the bundled style sheet, see webpack.config.d
+                implementation(devNpm("css-minimizer-webpack-plugin", libs.versions.cssMinimizerWebpackPlugin.get()))
             }
-            // the style sheets and the font generated below are served next to index.html
+            // the style sheets and the font generated below are imported by css/demo.css
             resources.srcDir(layout.buildDirectory.dir("generated/xemantic-ui"))
         }
 
@@ -113,28 +125,18 @@ compose.desktop {
     }
 }
 
-tasks.generateBeerCss {
-    version = libs.versions.beerCss
+// the modules of BeerCSS the demo uses itself: the ones its components are made of are added by the task
+tasks.generateBeerCssImports {
     modules = listOf(
         "settings/dark",
         "settings/global",
         "settings/light",
         "settings/reset",
         "settings/theme",
-        "helpers/form",
         "helpers/padding",
-        "helpers/responsive",
         "helpers/scroll",
-        "helpers/wave",
-        "elements/bar",
-        "elements/button",
         "elements/card",
-        "elements/dialog",
-        "elements/icon",
-        "elements/list",
-        "elements/mainLayout",
-        "elements/navigation",
-        "elements/overlay",
+        "elements/page",
         "elements/table",
         "elements/typography"
     )
@@ -156,5 +158,5 @@ tasks.generateMaterialSymbols {
 }
 
 tasks.named("jsProcessResources") {
-    dependsOn(tasks.generateBeerCss, tasks.generateMaterialSymbols)
+    dependsOn(tasks.generateBeerCssImports, tasks.generateMaterialSymbols)
 }

@@ -108,10 +108,9 @@ public class Navigation internal constructor(
  * }
  * ```
  *
- * The BeerCSS modules it needs, next to the `settings`:
- * `helpers/form`, `helpers/responsive`, `helpers/wave`, `elements/bar`, `elements/button`, `elements/dialog`,
- * `elements/icon`, `elements/list`, `elements/mainLayout`, `elements/navigation` and `elements/overlay`,
- * and the icons: `menu`, `menu_open`, and the ones of the [destinations].
+ * The modules of BeerCSS it is made of, next to the `settings`, are told by the `xemantic-ui/xemantic-ui-navigation.beercss`
+ * resource of this module, where the `com.xemantic.ui` gradle plugin of the application finds them.
+ * The icons it needs are `menu`, `menu_open`, and the ones of the [destinations].
  *
  * @param destinations where the navigation leads to.
  * @param current where the user is, see [Navigation.current], the path of the page by default.

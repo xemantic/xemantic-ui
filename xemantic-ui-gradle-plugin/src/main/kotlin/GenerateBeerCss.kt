@@ -17,9 +17,7 @@
 
 package com.xemantic.ui.gradle
 
-import org.gradle.api.DefaultTask
 import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
@@ -28,10 +26,8 @@ import org.gradle.api.tasks.TaskAction
 
 private val beerCssVersion = Regex("^[0-9A-Za-z.+-]+$")
 
-private val beerCssModule = Regex("^[a-z]+/[A-Za-z0-9]+$")
-
 /**
- * Downloads the chosen [modules] of [BeerCSS](https://www.beercss.com/)
+ * Downloads the modules of [BeerCSS](https://www.beercss.com/) in use, see [BeerCssModulesTask],
  * and concatenates them into a single style sheet, so that it can be
  * published from the origin of the application, without any request
  * to a third party, and without the styles of what is not used.
@@ -52,24 +48,14 @@ private val beerCssModule = Regex("^[a-z]+/[A-Za-z0-9]+$")
  * ```
  *
  * The modules are downloaded again only when an input of the task changes.
+ * An application bundled with webpack has them imported from the npm package instead, see [GenerateBeerCssImports].
  */
 @CacheableTask
-public abstract class GenerateBeerCss : DefaultTask() {
+public abstract class GenerateBeerCss : BeerCssModulesTask() {
 
     /** The version of BeerCSS, like `5.0.3`. */
     @get:Input
     public abstract val version: Property<String>
-
-    /**
-     * The modules, as the paths of their files in the `dist/cdn` folder of BeerCSS,
-     * without the `.min.css` extension, like `elements/button`.
-     * They are concatenated in the order they are listed,
-     * which BeerCSS wants to be: `settings`, then `helpers`, then `elements`.
-     * The `settings/font` module refers to the whole icon fonts,
-     * leave it out in favor of the font of [GenerateMaterialSymbols].
-     */
-    @get:Input
-    public abstract val modules: ListProperty<String>
 
     /** Where the npm package of BeerCSS is served from, the version following it. */
     @get:Input
@@ -80,7 +66,6 @@ public abstract class GenerateBeerCss : DefaultTask() {
     public abstract val css: RegularFileProperty
 
     init {
-        group = "xemantic-ui"
         cdn.convention("https://cdn.jsdelivr.net/npm/beercss")
     }
 
@@ -90,15 +75,7 @@ public abstract class GenerateBeerCss : DefaultTask() {
         require(beerCssVersion.matches(version)) {
             "Not a version of BeerCSS, like 5.0.3: $version"
         }
-        val modules = modules.get()
-        require(modules.isNotEmpty()) {
-            "No modules of BeerCSS to concatenate, list them in the modules property of the task"
-        }
-        modules.filterNot { beerCssModule.matches(it) }.let { invalid ->
-            require(invalid.isEmpty()) {
-                "Not the modules of BeerCSS, like elements/button: ${invalid.joinToString()}"
-            }
-        }
+        val modules = modulesInUse
         // all of them, before anything is written
         val styles = modules.map { module ->
             httpGet("${cdn.get()}@$version/dist/cdn/$module.min.css").decodeToString().trim()
