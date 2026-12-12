@@ -97,6 +97,13 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   `java.util.regex` matches each repetition one stack frame deeper, so a few thousand repetitions throw `StackOverflowError` — an `Error` nothing catches.
   Repeat a character class instead (`[0-9_]*`) and check what the group expressed by hand.
 
+- A module with both a web (`js`) and Compose targets limits the Compose compiler to the Compose ones (`composeCompiler { targetKotlinPlatforms }`):
+  applied to `js` it fails with `The Compose Compiler requires the Compose Runtime to be on the class path`, and the web variant is not to depend on that runtime.
+- The `KLIB loader: The same 'unique_name=…' found in more than one library` warnings of the iOS metadata compilations
+  come from Compose itself depending on both the JetBrains and the androidx build of the lifecycle and savedstate libraries — nothing in this build causes them.
+- The demo links only the debug iOS framework: linking the release one is part of `build` otherwise, takes minutes, and fails with `Java heap space` under the `-Xmx2g` of `gradle.properties`.
+- In a Compose test `onNodeWithText` fails when the text stands twice, which it easily does without being seen:
+  the brand of `Navigation` is also on top of the closed drawer, and the title of a demo screen repeats the label of its destination.
 - BeerCSS colors `.secondary-container > a.active` with `--secondary`, a much stronger color than the container:
   a helper color class marking an active item goes on the link itself, never on its parent (see the drawer of `navigation`).
 - The backdrop of a BeerCSS dialog opened as a popover is styled by `elements/overlay`, not by `elements/dialog` —

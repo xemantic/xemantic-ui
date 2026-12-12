@@ -1,0 +1,13 @@
+public final class com/xemantic/ui/time/InstantFormatsKt {
+	public static final fun toLocalDateTime (Lkotlin/time/Instant;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun toLocalDateTime$default (Lkotlin/time/Instant;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun toLocalDay (Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun toLocalDay$default (Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun toLocalTime (Lkotlin/time/Instant;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun toLocalTime$default (Lkotlin/time/Instant;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/xemantic/ui/time/TimeKt {
+	public static final fun Time (Lkotlin/time/Instant;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)V
+}
+

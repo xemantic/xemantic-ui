@@ -16,6 +16,8 @@
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.plugin.compose)
+    alias(libs.plugins.compose)
     id("xemantic.ui.convention")
 }
 
@@ -29,7 +31,29 @@ kotlin {
         binaries.library()
     }
 
+    // the variants rendered with Compose
+    jvm()
+    iosArm64()
+    iosSimulatorArm64()
+
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("compose") {
+                withJvm()
+                group("ios")
+            }
+        }
+    }
+
     sourceSets {
+
+        commonTest {
+            dependencies {
+                implementation(libs.kotlin.test)
+                implementation(libs.xemantic.kotlin.test)
+            }
+        }
 
         jsMain {
             dependencies {
@@ -37,13 +61,29 @@ kotlin {
             }
         }
 
-        jsTest {
+        named("composeMain") {
             dependencies {
-                implementation(libs.kotlin.test)
-                implementation(libs.xemantic.kotlin.test)
+                implementation(libs.compose.runtime)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material3)
+                implementation(libs.compose.ui)
+            }
+        }
+
+        jvmTest {
+            dependencies {
+                implementation(libs.compose.ui.test)
             }
         }
 
     }
 
+}
+
+// the web variant is no Compose: its functions are not to be transformed, and need no Compose runtime
+composeCompiler {
+    targetKotlinPlatforms = setOf(
+        org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.jvm,
+        org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.native
+    )
 }

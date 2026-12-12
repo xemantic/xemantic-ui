@@ -1,12 +1,18 @@
 // Klib ABI Dump
-// Targets: [js]
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.ui:xemantic-ui-time>
-final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.time/time(kotlin.time/Instant, kotlin/String? = ..., kotlin/String = ...): org.w3c.dom/HTMLTimeElement // com.xemantic.ui.time/time|time@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlin.time.Instant;kotlin.String?;kotlin.String){}[0]
 final fun (kotlin.time/Instant).com.xemantic.ui.time/toLocalDateTime(kotlin/String? = ...): kotlin/String // com.xemantic.ui.time/toLocalDateTime|toLocalDateTime@kotlin.time.Instant(kotlin.String?){}[0]
 final fun (kotlin.time/Instant).com.xemantic.ui.time/toLocalDay(kotlin.time/Instant = ..., kotlin/String? = ...): kotlin/String // com.xemantic.ui.time/toLocalDay|toLocalDay@kotlin.time.Instant(kotlin.time.Instant;kotlin.String?){}[0]
 final fun (kotlin.time/Instant).com.xemantic.ui.time/toLocalTime(kotlin/String? = ...): kotlin/String // com.xemantic.ui.time/toLocalTime|toLocalTime@kotlin.time.Instant(kotlin.String?){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.time/Time(kotlin.time/Instant, androidx.compose.ui/Modifier?, kotlin/String?, androidx.compose.ui.text/TextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.time/Time|Time(kotlin.time.Instant;androidx.compose.ui.Modifier?;kotlin.String?;androidx.compose.ui.text.TextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [js]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.time/time(kotlin.time/Instant, kotlin/String? = ..., kotlin/String = ...): org.w3c.dom/HTMLTimeElement // com.xemantic.ui.time/time|time@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlin.time.Instant;kotlin.String?;kotlin.String){}[0]

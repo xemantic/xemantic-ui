@@ -8,6 +8,8 @@ plugins {
     alias(libs.plugins.jreleaser)
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.kotlin.plugin.compose) apply false
+    alias(libs.plugins.compose) apply false
     alias(libs.plugins.maven.publish) apply false
     alias(libs.plugins.xemantic.conventions)
 }
@@ -40,6 +42,7 @@ allprojects {
     group = "com.xemantic.ui"
     repositories {
         mavenCentral()
+        google() // the androidx libraries Compose is built on
     }
 }
 

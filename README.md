@@ -26,16 +26,22 @@ Here each of them is a module of its own, tested once, and made for the platform
 
 ## Modules
 
-| Module                                           | Web | Mobile | What it displays                                         |
-|--------------------------------------------------|-----|--------|----------------------------------------------------------|
-| [xemantic-ui-time](xemantic-ui-time)             | ✓   |        | a `kotlin.time.Instant`                                  |
-| [xemantic-ui-navigation](xemantic-ui-navigation) | ✓   |        | the destinations of an application, on any screen size   |
+| Module                                           | Web | Compose | What it displays                                         |
+|--------------------------------------------------|-----|---------|----------------------------------------------------------|
+| [xemantic-ui-time](xemantic-ui-time)             | ✓   | ✓       | a `kotlin.time.Instant`                                  |
+| [xemantic-ui-navigation](xemantic-ui-navigation) | ✓   | ✓       | the destinations of an application, in a window of any size |
 
 and what none of them displays, but an application of a single page needs:
 
-| Module                                   | Web | Mobile | What it does                                                        |
-|------------------------------------------|-----|--------|---------------------------------------------------------------------|
-| [xemantic-ui-router](xemantic-ui-router) | ✓   |        | follows the links, and the history, without reloading the page      |
+| Module                                   | Web | Compose | What it does                                                        |
+|------------------------------------------|-----|---------|---------------------------------------------------------------------|
+| [xemantic-ui-router](xemantic-ui-router) | ✓   |         | follows the links, and the history, without reloading the page      |
+
+Each component has two variants, of the same name, and built on the same logic:
+the web one made of BeerCSS elements, with the DOM DSL of [xemantic-kotlin-js](https://github.com/xemantic/xemantic-kotlin-js),
+and the Compose one made of Material 3 components, for the desktop (JVM) and iOS so far, Android being next.
+What a component works out, like how an instant is told, or which destination is the active one,
+is common code, tested on every platform.
 
 Next to them, [xemantic-ui-gradle-plugin](xemantic-ui-gradle-plugin) prepares, at build time,
 what a user interface is made of, like a font of only the icons in use,
@@ -77,7 +83,14 @@ The reader is told the instant in the time zone of the browser,
 while the instant itself, in UTC, stays in the `datetime` attribute for the machine,
 and in the `title` shown when hovering over the element.
 
-How the instant is told is the `text` parameter:
+With Compose the same instant is a text:
+
+```kotlin
+Time(instant)
+```
+
+How the instant is told is the `text` parameter, of both variants,
+and the functions working it out are the same common code on every platform:
 
 | Function                    | Example                                                             |
 |-----------------------------|---------------------------------------------------------------------|
@@ -86,13 +99,14 @@ How the instant is told is the `text` parameter:
 | `toLocalDateTime()`         | `2026-11-30 11:00:00.123 +01:00`                                    |
 
 ```kotlin
-time(instant, klass = "small-text", text = instant.toLocalTime())
+time(instant, klass = "small-text", text = instant.toLocalTime()) // web
+Time(instant, text = instant.toLocalTime()) // Compose
 ```
 
 ### xemantic-ui-navigation
 
 The destinations of an application are listed once,
-and shown in the way fitting the screen:
+and shown in the way fitting the window. On the web:
 
 ```kotlin
 document.body!! + {
@@ -110,7 +124,7 @@ document.body!! + {
 }
 ```
 
-| Screen                              | What is added                                                                                           |
+| Window                              | What is added                                                                                           |
 |-------------------------------------|---------------------------------------------------------------------------------------------------------|
 | medium and large                    | a BeerCSS navigation rail (`nav.left`)                                                                  |
 | small, up to 600 pixels             | a top app bar (`header.fixed`) with a menu button, opening a navigation drawer (`dialog.left`)          |
@@ -138,6 +152,29 @@ No style sheet comes with the module, it is all BeerCSS, of which it needs, next
 `elements/mainLayout`, `elements/navigation` and `elements/overlay`,
 and the icons `menu` and `menu_open`, next to the ones of the destinations —
 see [xemantic-ui-gradle-plugin](#xemantic-ui-gradle-plugin) for how to get exactly these.
+
+With Compose the navigation is around the content, and the application holds where the user is:
+
+```kotlin
+var current by rememberSaveable { mutableStateOf("/") }
+Navigation(
+    destinations = destinations,
+    current = current,
+    onDestination = { current = it.href },
+    icon = { Icon(iconOf(it.icon), contentDescription = null) },
+    brand = { Text("My application") }
+) {
+    // the content
+}
+```
+
+| Window                              | What is shown                                                                                           |
+|-------------------------------------|---------------------------------------------------------------------------------------------------------|
+| medium and large                    | a Material 3 navigation rail next to the content                                                        |
+| small, narrower than 600 dp         | a top app bar with a menu button above the content, opening a modal navigation drawer                   |
+
+The destinations, and the rule of which of them is the active one, are the same as on the web.
+The `icon` of a destination is drawn by the application, as Compose has no font of Material Symbols to name an icon of.
 
 ### xemantic-ui-router
 
@@ -252,13 +289,30 @@ Leave `settings/font` out: it refers to the whole icon fonts, which the font of 
 
 ## Demo
 
-[xemantic-ui-demo](xemantic-ui-demo) is a small application of a single page, using all the modules together:
+[xemantic-ui-demo](xemantic-ui-demo) is a small application using all the modules together, in both variants:
+the same screens, listed once in [Screen.kt](xemantic-ui-demo/src/commonMain/kotlin/Screen.kt), at the same locations.
+
+On the web it is an application of a single page:
 its [build.gradle.kts](xemantic-ui-demo/build.gradle.kts) sets up the gradle plugin,
-and its [Main.kt](xemantic-ui-demo/src/jsMain/kotlin/Main.kt) adds the navigation, the router moving between its pages, and the instants told in every way.
+its [Main.kt](xemantic-ui-demo/src/jsMain/kotlin/Main.kt) adds the navigation, and the router moving between its screens,
+and each screen is a file of its own, like [TimeScreen.kt](xemantic-ui-demo/src/jsMain/kotlin/TimeScreen.kt), telling the instants in every way.
 To see it in a browser, reloaded on each change, run:
 
 ```shell
 ./gradlew :xemantic-ui-demo:jsBrowserDevelopmentRun --continuous
+```
+
+With Compose it is [App.kt](xemantic-ui-demo/src/composeMain/kotlin/App.kt), with the screens next to it.
+To see it in a window on the desktop, run:
+
+```shell
+./gradlew :xemantic-ui-demo:run
+```
+
+For iOS the demo is built as the `XemanticUiDemo` framework, its `MainViewController()` being what an Xcode project shows:
+
+```shell
+./gradlew :xemantic-ui-demo:linkDebugFrameworkIosSimulatorArm64
 ```
 
 ## Development

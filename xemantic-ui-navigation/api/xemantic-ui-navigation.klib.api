@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js]
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -17,6 +18,16 @@ final class com.xemantic.ui.navigation/Destination { // com.xemantic.ui.navigati
         final fun <get-label>(): kotlin/String // com.xemantic.ui.navigation/Destination.label.<get-label>|<get-label>(){}[0]
 }
 
+// Targets: [ios]
+final val com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop // com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop|#static{}com_xemantic_ui_navigation_Destination$stableprop[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.navigation/Navigation(kotlin.collections/List<com.xemantic.ui.navigation/Destination>, kotlin/String?, kotlin/Function1<com.xemantic.ui.navigation/Destination, kotlin/Unit>, kotlin/Function3<com.xemantic.ui.navigation/Destination, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.navigation/Navigation|Navigation(kotlin.collections.List<com.xemantic.ui.navigation.Destination>;kotlin.String?;kotlin.Function1<com.xemantic.ui.navigation.Destination,kotlin.Unit>;kotlin.Function3<com.xemantic.ui.navigation.Destination,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop_getter(): kotlin/Int // com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop_getter|com_xemantic_ui_navigation_Destination$stableprop_getter(){}[0]
+
+// Targets: [js]
 final class com.xemantic.ui.navigation/Navigation { // com.xemantic.ui.navigation/Navigation|null[0]
     final val bar // com.xemantic.ui.navigation/Navigation.bar|{}bar[0]
         final fun <get-bar>(): org.w3c.dom/HTMLElement // com.xemantic.ui.navigation/Navigation.bar.<get-bar>|<get-bar>(){}[0]
@@ -30,4 +41,5 @@ final class com.xemantic.ui.navigation/Navigation { // com.xemantic.ui.navigatio
         final fun <set-current>(kotlin/String?) // com.xemantic.ui.navigation/Navigation.current.<set-current>|<set-current>(kotlin.String?){}[0]
 }
 
+// Targets: [js]
 final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.navigation/navigation(kotlin.collections/List<com.xemantic.ui.navigation/Destination>, kotlin/String? = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLElement>, kotlin/Unit> = ...): com.xemantic.ui.navigation/Navigation // com.xemantic.ui.navigation/navigation|navigation@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlin.collections.List<com.xemantic.ui.navigation.Destination>;kotlin.String?;kotlin.String;kotlin.String;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLElement>,kotlin.Unit>){}[0]

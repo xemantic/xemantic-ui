@@ -1,0 +1,19 @@
+public final class com/xemantic/ui/navigation/ComposableSingletons$NavigationKt {
+	public static final field INSTANCE Lcom/xemantic/ui/navigation/ComposableSingletons$NavigationKt;
+	public fun <init> ()V
+	public final fun getLambda$-117434886$com_xemantic_ui_xemantic_ui_navigation ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$107380729$com_xemantic_ui_xemantic_ui_navigation ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/xemantic/ui/navigation/Destination {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getHref ()Ljava/lang/String;
+	public final fun getIcon ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+}
+
+public final class com/xemantic/ui/navigation/NavigationKt {
+	public static final fun Navigation (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
