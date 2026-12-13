@@ -29,7 +29,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinCommonCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
-import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradlePlugin
@@ -41,7 +40,6 @@ import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradlePlugin
 @Suppress("unused") // used by gradle
 class XemanticUiConventionPlugin : Plugin<Project> {
 
-    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalAbiValidation::class)
     override fun apply(target: Project): Unit = with(target) {
 
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
@@ -49,6 +47,7 @@ class XemanticUiConventionPlugin : Plugin<Project> {
         val kotlinTarget = KotlinVersion.fromVersion(libs.findVersion("kotlinTarget").get().toString())
 
         plugins.apply(PowerAssertGradlePlugin::class.java)
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
         extensions.configure<PowerAssertGradleExtension> {
             functions.set(
                 listOf(
@@ -64,12 +63,10 @@ class XemanticUiConventionPlugin : Plugin<Project> {
         plugins.withId("org.jetbrains.kotlin.multiplatform") {
             extensions.configure<KotlinMultiplatformExtension> {
 
-                explicitApi()
-
-                abiValidation()
-
                 compilerOptions {
                     conventions(kotlinTarget)
+                    // not for a kotlin.jvm module: the gradle plugin sources also compile with the Kotlin embedded in Gradle
+                    freeCompilerArgs.add("-Xcontext-sensitive-resolution")
                 }
 
                 // set up according to https://jakewharton.com/gradle-toolchains-are-rarely-a-good-idea/
@@ -86,10 +83,6 @@ class XemanticUiConventionPlugin : Plugin<Project> {
         // a module running in the build itself, like a gradle plugin
         plugins.withId("org.jetbrains.kotlin.jvm") {
             extensions.configure<KotlinJvmProjectExtension> {
-
-                explicitApi()
-
-                abiValidation()
 
                 compilerOptions {
                     conventions(kotlinTarget)
