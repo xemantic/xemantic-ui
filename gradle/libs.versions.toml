@@ -1,33 +1,42 @@
 [versions]
 # libraries
-kotlinTarget = "2.4"
-javaTarget = "17"
-kotlin = "2.4.21"
+kotlinTarget = "2.5"
+javaTarget = "25"
+kotlin = "2.5.0"
 xemanticKotlinJs = "0.6.0"
 xemanticKotlinTest = "1.18.0"
+kotlinxCoroutines = "1.11.0"
 # mobile and desktop
 compose = "1.13.0"
 composeMaterialIcons = "1.7.3"
+composeNavigation3 = "1.2.0"
 # web, the npm packages of the demo
 beerCss = "5.0.3"
 cssMinimizerWebpackPlugin = "8.0.0"
+# the browser the tests of the web demo drive
+playwright = "1.65.2"
 # plugins
 versionCatalogUpdatePlugin = "1.1.2"
-dokkaPlugin = "2.3.0"
+dokkaPlugin = "2.3.1"
 mavenPublishPlugin = "0.37.0"
 jreleaserPlugin = "1.27.0"
-xemanticConventionsPlugin = "0.7.1"
+mokkeryPlugin = "3.7.0"
+xemanticConventionsPlugin = "0.8.0"
 
 [libraries]
 xemantic-kotlin-js = { module = "com.xemantic.kotlin:xemantic-kotlin-js", version.ref = "xemanticKotlinJs" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 xemantic-kotlin-test = { module = "com.xemantic.kotlin:xemantic-kotlin-test", version.ref = "xemanticKotlinTest" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose" }
 compose-material-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "composeMaterialIcons" }
+compose-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "composeNavigation3" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
+playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
 # build-logic plugins
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlin-power-assert = { module = "org.jetbrains.kotlin:kotlin-power-assert", version.ref = "kotlin" }
@@ -44,4 +53,5 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokkaPlugin" }
 version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "versionCatalogUpdatePlugin" }
 maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublishPlugin" }
 jreleaser = { id = "org.jreleaser", version.ref = "jreleaserPlugin" }
+mokkery = { id = "dev.mokkery", version.ref = "mokkeryPlugin" }
 xemantic-conventions = { id = "com.xemantic.gradle.xemantic-conventions", version.ref = "xemanticConventionsPlugin" }
