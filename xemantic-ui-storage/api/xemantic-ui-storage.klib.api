@@ -1,0 +1,18 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-storage>
+abstract interface com.xemantic.ui.storage/LocalStorage : kotlin.collections/MutableMap<kotlin/String, kotlin/String> // com.xemantic.ui.storage/LocalStorage|null[0]
+
+final fun com.xemantic.ui.storage/memoryLocalStorage(kotlin/Array<out kotlin/Pair<kotlin/String, kotlin/String>>...): com.xemantic.ui.storage/LocalStorage // com.xemantic.ui.storage/memoryLocalStorage|memoryLocalStorage(kotlin.Array<out|kotlin.Pair<kotlin.String,kotlin.String>>...){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.storage/localStorage(kotlin/String): com.xemantic.ui.storage/LocalStorage // com.xemantic.ui.storage/localStorage|localStorage(kotlin.String){}[0]
+
+// Targets: [js]
+final fun com.xemantic.ui.storage/browserLocalStorage(org.w3c.dom/Storage = ...): com.xemantic.ui.storage/LocalStorage // com.xemantic.ui.storage/browserLocalStorage|browserLocalStorage(org.w3c.dom.Storage){}[0]

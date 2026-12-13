@@ -1,0 +1,11 @@
+public abstract interface class com/xemantic/ui/storage/LocalStorage : java/util/Map, kotlin/jvm/internal/markers/KMutableMap {
+}
+
+public final class com/xemantic/ui/storage/LocalStorageKt {
+	public static final fun memoryLocalStorage ([Lkotlin/Pair;)Lcom/xemantic/ui/storage/LocalStorage;
+}
+
+public final class com/xemantic/ui/storage/PreferencesLocalStorageKt {
+	public static final fun localStorage (Ljava/lang/String;)Lcom/xemantic/ui/storage/LocalStorage;
+}
+
