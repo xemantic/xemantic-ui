@@ -17,12 +17,26 @@ package com.xemantic.ui.demo.i18n
 
 import com.xemantic.ui.demo.DemoStrings
 
-internal val enDemoStrings = DemoStrings(
+val enDemoStrings = DemoStrings(
     Home = "Home",
-    Components = "Components",
+    Features = "Features",
     Time = "Time",
     Navigation = "Navigation",
     Theme = "Theme",
+    Tree = "Tree",
+    `Introduction on the web` = """
+        xemantic-ui is a set of Kotlin multiplatform components,
+        made of BeerCSS elements on the web, as they are here,
+        and of Compose components on the desktop and on iOS.
+        This demo shows how they are used together.
+    """.trimIndent(),
+    `Introduction in Compose` = """
+        xemantic-ui is a set of Kotlin multiplatform components,
+        made of Compose components on the desktop and on iOS, as they are here,
+        and of BeerCSS elements on the web.
+        This demo shows how they are used together.
+    """.trimIndent(),
+    `Open on GitHub` = "Open on GitHub",
     `Not found` = "Not found",
     `There is nothing at` = { "There is nothing at $it." }
 )

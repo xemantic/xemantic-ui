@@ -17,12 +17,26 @@ package com.xemantic.ui.demo.i18n
 
 import com.xemantic.ui.demo.DemoStrings
 
-internal val plDemoStrings = DemoStrings(
+val plDemoStrings = DemoStrings(
     Home = "Strona główna",
-    Components = "Komponenty",
+    Features = "Funkcje",
     Time = "Czas",
     Navigation = "Nawigacja",
     Theme = "Motyw",
+    Tree = "Drzewo",
+    `Introduction on the web` = """
+        xemantic-ui to zestaw wieloplatformowych komponentów Kotlina,
+        zbudowanych z elementów BeerCSS w przeglądarce, tak jak tutaj,
+        oraz z komponentów Compose na komputerze i na iOS.
+        To demo pokazuje, jak używać ich razem.
+    """.trimIndent(),
+    `Introduction in Compose` = """
+        xemantic-ui to zestaw wieloplatformowych komponentów Kotlina,
+        zbudowanych z komponentów Compose na komputerze i na iOS, tak jak tutaj,
+        oraz z elementów BeerCSS w przeglądarce.
+        To demo pokazuje, jak używać ich razem.
+    """.trimIndent(),
+    `Open on GitHub` = "Otwórz na GitHubie",
     `Not found` = "Nie znaleziono",
     `There is nothing at` = { "Pod adresem $it nic nie ma." }
 )

@@ -17,25 +17,36 @@ package com.xemantic.ui.demo
 
 /**
  * The texts of the demo itself, as an application keeps its own next to the ones of the modules:
- * what its sections and the screens of the components are called,
- * the former being also what the navigation leads to them with.
- * The texts explaining the modules on the screens are left in English.
+ * what its sections and the screens of the features are called,
+ * the former being also what the navigation leads to them with, and what the home screen tells.
+ * The texts explaining the modules on the screens of the features are left in English.
  *
+ * @param `Introduction on the web` what xemantic-ui is, told at home by the demo made of BeerCSS elements.
+ *   A whole paragraph, so named after what it is, not after its English text.
+ * @param `Introduction in Compose` the same, told by the demo made of Compose components:
+ *   each of them points out which of the two kinds of components it is made of itself.
+ * @param `Open on GitHub` the call to action of the home screen, leading to the [REPOSITORY].
  * @param `There is nothing at` what is told where there is no screen,
  *   given where that is, each language putting it somewhere else.
  */
 @Suppress("PropertyName")
-internal class DemoStrings(
+class DemoStrings(
     val Home: String,
-    val Components: String,
+    val Features: String,
     val Time: String,
     val Navigation: String,
     val Theme: String,
+    val Tree: String,
+    val `Introduction on the web`: String,
+    val `Introduction in Compose`: String,
+    val `Open on GitHub`: String,
     val `Not found`: String,
     val `There is nothing at`: (location: String) -> String
 ) {
-
     /** Required to generate: `translations` property. */
     companion object
-
 }
+
+/** Where xemantic-ui is developed: what the call to action of the home screen opens. */
+const val REPOSITORY = "https://github.com/xemantic/xemantic-ui"
+
