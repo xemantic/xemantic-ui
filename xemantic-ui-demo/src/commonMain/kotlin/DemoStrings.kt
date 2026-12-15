@@ -20,7 +20,7 @@ package com.xemantic.ui.demo
  * what its sections and the screens of the features are called,
  * the former being also what the navigation leads to them with, what each of them is, told where a screen leads to it,
  * and what the home screen tells.
- * The texts explaining the modules on the screens of the features are left in English.
+ * The texts explaining a module on the screen of its feature are kept next to that screen, in `features`.
  *
  * @param `Home description` what is at home, like the other descriptions a whole sentence,
  *   so named after what it describes, not after its English text.
