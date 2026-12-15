@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.xemantic.ui.demo.DemoStrings
 import com.xemantic.ui.demo.REPOSITORY
@@ -53,7 +54,7 @@ fun HomeScreen(
     val uriHandler = LocalUriHandler.current
     Button(
         onClick = { uriHandler.openUri(REPOSITORY) },
-        modifier = Modifier.heightIn(min = 56.dp),
+        modifier = Modifier.heightIn(min = 56.dp).testTag("open-repository"),
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 16.dp)
     ) {
         Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
@@ -61,6 +62,6 @@ fun HomeScreen(
         Text(strings.`Open on GitHub`, style = MaterialTheme.typography.titleMedium)
     }
     Screen.entries.filter { it != HOME }.forEach { screen ->
-        LinkCard(screen.title(strings), screen.description(strings)) { onLocation(screen.path) }
+        LinkCard(screen.title(strings), screen.description(strings), screen.path, onLocation)
     }
 }

@@ -34,6 +34,6 @@ fun FeaturesScreen(
     onLocation: (String) -> Unit
 ) {
     Screen.Feature.entries.forEach { feature ->
-        LinkCard(feature.title(strings), feature.description(strings)) { onLocation(feature.path) }
+        LinkCard(feature.title(strings), feature.description(strings), feature.path, onLocation)
     }
 }

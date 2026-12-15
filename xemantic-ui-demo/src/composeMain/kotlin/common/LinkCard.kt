@@ -25,20 +25,25 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 /**
  * A card leading to a screen of the demo, when clicked.
+ *
+ * @param location where the screen is, which the card is also tagged with for a test to find it: `link:/features`.
+ * @param onLocation told the [location], when the card is clicked.
  */
 @Composable
 fun LinkCard(
     title: String,
     description: String,
-    onClick: () -> Unit
+    location: String,
+    onLocation: (String) -> Unit
 ) {
     OutlinedCard(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
+        onClick = { onLocation(location) },
+        modifier = Modifier.fillMaxWidth().testTag("link:$location")
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

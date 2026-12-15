@@ -43,6 +43,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
@@ -142,16 +145,22 @@ private fun ScreenAt(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 16.dp)
-            .widthIn(max = 840.dp),
+            .widthIn(max = 840.dp)
+            .testTag("screen:$location"),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = strings.titleAt(location),
-                modifier = Modifier.weight(1f),
+                // what the h3 is to the web demo: a title looking like one is not yet one to a screen reader
+                modifier = Modifier.weight(1f).semantics { heading() }.testTag("title"),
                 style = MaterialTheme.typography.headlineMedium
             )
-            ThemeSwitcher(themeViewModel, strings = ThemeStrings.translations[language]) {
+            ThemeSwitcher(
+                viewModel = themeViewModel,
+                modifier = Modifier.testTag("theme-switcher"),
+                strings = ThemeStrings.translations[language]
+            ) {
                 Icon(if (it == Theme.DARK) Icons.Default.DarkMode else Icons.Default.LightMode, contentDescription = null)
             }
         }
