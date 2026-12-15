@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Kazimierz Pogoda / Xemantic
+ * Copyright 2026-2026 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,34 +14,29 @@
  * limitations under the License.
  */
 
-package com.xemantic.ui.demo
+package com.xemantic.ui.demo.features
 
 import com.xemantic.kotlin.js.dom.NodeBuilder
 import com.xemantic.kotlin.js.dom.html.code
-import com.xemantic.kotlin.js.dom.html.p
+import com.xemantic.kotlin.js.dom.html.div
+import com.xemantic.kotlin.js.dom.html.table
 import com.xemantic.kotlin.js.dom.html.tbody
 import com.xemantic.kotlin.js.dom.html.td
 import com.xemantic.kotlin.js.dom.html.th
 import com.xemantic.kotlin.js.dom.html.thead
 import com.xemantic.kotlin.js.dom.html.tr
+import com.xemantic.ui.demo.common.markdown
+import com.xemantic.ui.demo.features.time.TimeScreenStrings
+import com.xemantic.ui.demo.features.time.timeExamples
 import com.xemantic.ui.time.time
 import com.xemantic.ui.time.toLocalDateTime
 import com.xemantic.ui.time.toLocalTime
 import kotlin.time.Clock
 
-internal val timeScreen: NodeBuilder<*>.() -> Unit = {
+fun NodeBuilder<*>.timeScreen(strings: TimeScreenStrings) {
     val now = Clock.System.now()
-    p {
-        +"Each cell is a "
-        code { +"<time>" }
-        +" element added by "
-        code { +"time(instant)" }
-        +", telling the instant in the time zone of this browser. "
-        +"Hover over one to see the instant itself, in UTC, which is also its "
-        code { +"datetime" }
-        +" attribute."
-    }
-    scrollable {
+    div { markdown(strings.`On the web`) }
+    table("stripes") {
         thead {
             tr {
                 th { +"Instant" }
@@ -51,7 +46,7 @@ internal val timeScreen: NodeBuilder<*>.() -> Unit = {
             }
         }
         tbody {
-            timeExamples(now).forEach { (label, instant) ->
+            timeExamples(now).forEach { [label, instant] ->
                 tr {
                     td { +label }
                     td { time(instant) }
