@@ -1,0 +1,16 @@
+public final class com/xemantic/ui/i18n/LanguagesKt {
+	public static final fun pickLanguage (Ljava/util/List;Ljava/util/List;)Ljava/lang/String;
+	public static synthetic fun pickLanguage$default (Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/xemantic/ui/i18n/Languages_jvmKt {
+	public static final fun preferredLanguages ()Ljava/util/List;
+}
+
+public final class com/xemantic/ui/i18n/Translations {
+	public fun <init> ([Lkotlin/Pair;)V
+	public final fun get (Ljava/lang/String;)Ljava/lang/Object;
+	public final fun getDefault ()Ljava/lang/Object;
+	public final fun getLanguages ()Ljava/util/List;
+}
+

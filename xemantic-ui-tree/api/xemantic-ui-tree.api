@@ -1,0 +1,10 @@
+public final class com/xemantic/ui/tree/Expandable {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun collapse ()V
+	public final fun expand ()V
+	public final fun getExpanded ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun toggle ()V
+}
+

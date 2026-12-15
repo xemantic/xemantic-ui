@@ -77,10 +77,13 @@ final val com.xemantic.ui.theme/icon // com.xemantic.ui.theme/icon|@com.xemantic
     final fun (com.xemantic.ui.theme/Theme).<get-icon>(): kotlin/String // com.xemantic.ui.theme/icon.<get-icon>|<get-icon>@com.xemantic.ui.theme.Theme(){}[0]
 
 // Targets: [js]
-final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/themeSwitcher(com.xemantic.ui.theme/ThemeViewModel, com.xemantic.ui.theme/ThemeStrings = ..., kotlinx.coroutines/CoroutineScope = ...): org.w3c.dom/HTMLButtonElement // com.xemantic.ui.theme/themeSwitcher|themeSwitcher@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.theme.ThemeViewModel;com.xemantic.ui.theme.ThemeStrings;kotlinx.coroutines.CoroutineScope){}[0]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/themeSwitcher(com.xemantic.ui.theme/ThemeViewModel, com.xemantic.ui.theme/ThemeStrings, kotlinx.coroutines/CoroutineScope): org.w3c.dom/HTMLButtonElement // com.xemantic.ui.theme/themeSwitcher|themeSwitcher@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.theme.ThemeViewModel;com.xemantic.ui.theme.ThemeStrings;kotlinx.coroutines.CoroutineScope){}[0]
 
 // Targets: [js]
-final fun (com.xemantic.ui.theme/ThemeViewModel).com.xemantic.ui.theme/applyTo(org.w3c.dom/HTMLElement = ..., kotlinx.coroutines/CoroutineScope = ...): kotlinx.coroutines/Job // com.xemantic.ui.theme/applyTo|applyTo@com.xemantic.ui.theme.ThemeViewModel(org.w3c.dom.HTMLElement;kotlinx.coroutines.CoroutineScope){}[0]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/themeSwitcherItem(com.xemantic.ui.theme/ThemeViewModel, com.xemantic.ui.theme/ThemeStrings, kotlinx.coroutines/CoroutineScope): org.w3c.dom/HTMLLIElement // com.xemantic.ui.theme/themeSwitcherItem|themeSwitcherItem@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.theme.ThemeViewModel;com.xemantic.ui.theme.ThemeStrings;kotlinx.coroutines.CoroutineScope){}[0]
+
+// Targets: [js]
+final fun (com.xemantic.ui.theme/ThemeViewModel).com.xemantic.ui.theme/applyTo(org.w3c.dom/HTMLElement, kotlinx.coroutines/CoroutineScope) // com.xemantic.ui.theme/applyTo|applyTo@com.xemantic.ui.theme.ThemeViewModel(org.w3c.dom.HTMLElement;kotlinx.coroutines.CoroutineScope){}[0]
 
 // Targets: [js]
 final fun com.xemantic.ui.theme/browserThemeViewModel(com.xemantic.ui.storage/LocalStorage = ..., kotlin/String = ...): com.xemantic.ui.theme/ThemeViewModel // com.xemantic.ui.theme/browserThemeViewModel|browserThemeViewModel(com.xemantic.ui.storage.LocalStorage;kotlin.String){}[0]

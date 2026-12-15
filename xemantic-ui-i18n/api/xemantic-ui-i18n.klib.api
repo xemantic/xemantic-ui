@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-i18n>
+final class <#A: out kotlin/Any?> com.xemantic.ui.i18n/Translations { // com.xemantic.ui.i18n/Translations|null[0]
+    constructor <init>(kotlin/Array<out kotlin/Pair<kotlin/String, #A>>...) // com.xemantic.ui.i18n/Translations.<init>|<init>(kotlin.Array<out|kotlin.Pair<kotlin.String,1:0>>...){}[0]
+
+    final val default // com.xemantic.ui.i18n/Translations.default|{}default[0]
+        final fun <get-default>(): #A // com.xemantic.ui.i18n/Translations.default.<get-default>|<get-default>(){}[0]
+    final val languages // com.xemantic.ui.i18n/Translations.languages|{}languages[0]
+        final fun <get-languages>(): kotlin.collections/List<kotlin/String> // com.xemantic.ui.i18n/Translations.languages.<get-languages>|<get-languages>(){}[0]
+
+    final fun get(kotlin/String): #A // com.xemantic.ui.i18n/Translations.get|get(kotlin.String){}[0]
+}
+
+final fun com.xemantic.ui.i18n/pickLanguage(kotlin.collections/List<kotlin/String>, kotlin.collections/List<kotlin/String> = ...): kotlin/String // com.xemantic.ui.i18n/pickLanguage|pickLanguage(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>){}[0]
+final fun com.xemantic.ui.i18n/preferredLanguages(): kotlin.collections/List<kotlin/String> // com.xemantic.ui.i18n/preferredLanguages|preferredLanguages(){}[0]

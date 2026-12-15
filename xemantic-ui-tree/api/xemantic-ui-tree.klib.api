@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-tree>
+final class com.xemantic.ui.tree/Expandable { // com.xemantic.ui.tree/Expandable|null[0]
+    constructor <init>(kotlin/Boolean = ...) // com.xemantic.ui.tree/Expandable.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val expanded // com.xemantic.ui.tree/Expandable.expanded|{}expanded[0]
+        final fun <get-expanded>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // com.xemantic.ui.tree/Expandable.expanded.<get-expanded>|<get-expanded>(){}[0]
+
+    final fun collapse() // com.xemantic.ui.tree/Expandable.collapse|collapse(){}[0]
+    final fun expand() // com.xemantic.ui.tree/Expandable.expand|expand(){}[0]
+    final fun toggle() // com.xemantic.ui.tree/Expandable.toggle|toggle(){}[0]
+}
+
+// Targets: [js]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.tree/treeNode(kotlinx.coroutines/CoroutineScope, com.xemantic.ui.tree/Expandable? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlin/Unit>, kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlin/Unit>? = ..., kotlin/Function2<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlinx.coroutines/CoroutineScope, kotlin/Unit>? = ..., kotlin/Function2<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlinx.coroutines/CoroutineScope, kotlin/Unit>? = ...): org.w3c.dom/HTMLElement // com.xemantic.ui.tree/treeNode|treeNode@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlinx.coroutines.CoroutineScope;com.xemantic.ui.tree.Expandable?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlin.Unit>;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlin.Unit>?;kotlin.Function2<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlinx.coroutines.CoroutineScope,kotlin.Unit>?;kotlin.Function2<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlinx.coroutines.CoroutineScope,kotlin.Unit>?){}[0]

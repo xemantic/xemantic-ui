@@ -9,8 +9,6 @@
 // Library unique name: <com.xemantic.ui:xemantic-ui-storage>
 abstract interface com.xemantic.ui.storage/LocalStorage : kotlin.collections/MutableMap<kotlin/String, kotlin/String> // com.xemantic.ui.storage/LocalStorage|null[0]
 
-final fun com.xemantic.ui.storage/memoryLocalStorage(kotlin/Array<out kotlin/Pair<kotlin/String, kotlin/String>>...): com.xemantic.ui.storage/LocalStorage // com.xemantic.ui.storage/memoryLocalStorage|memoryLocalStorage(kotlin.Array<out|kotlin.Pair<kotlin.String,kotlin.String>>...){}[0]
-
 // Targets: [ios]
 final fun com.xemantic.ui.storage/localStorage(kotlin/String): com.xemantic.ui.storage/LocalStorage // com.xemantic.ui.storage/localStorage|localStorage(kotlin.String){}[0]
 
