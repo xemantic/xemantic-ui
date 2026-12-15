@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.xemantic.ui.demo
+package com.xemantic.ui.demo.features
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.xemantic.ui.demo.timeExamples
 import com.xemantic.ui.time.Time
 import com.xemantic.ui.time.toLocalDateTime
 import com.xemantic.ui.time.toLocalTime
@@ -36,14 +37,14 @@ import kotlin.time.Clock
  * xemantic-ui-time: the same instants, told in each of the ways the module offers.
  */
 @Composable
-internal fun TimeScreen() {
+fun TimeScreen() {
     val now = remember { Clock.System.now() }
     Text(
         "Each instant is told by Time(instant), in the time zone of this device, " +
                 "in each of the ways the module offers. " +
                 "The labels are worked out by the same code as on the web."
     )
-    timeExamples(now).forEach { (label, instant) ->
+    timeExamples(now).forEach { [label, instant] ->
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(16.dp),

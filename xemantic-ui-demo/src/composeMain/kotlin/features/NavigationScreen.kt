@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.xemantic.ui.demo
+package com.xemantic.ui.demo.features
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,14 +31,15 @@ import androidx.compose.ui.unit.dp
  * xemantic-ui-navigation: what to look at, as the navigation itself is around the screen.
  */
 @Composable
-internal fun NavigationScreen() {
+fun NavigationScreen() {
     Text(
-        "The navigation of this demo is a single Navigation(destinations, current, …) around the screens. " +
+        "The navigation of this demo is a single Navigation(viewModel, …) around the screens. " +
                 "Change the width of the window to see both of its forms:"
     )
     Form(
         window = "Medium and large windows",
-        navigation = "A navigation rail on the left, the active destination marked on it."
+        navigation = "A navigation rail on the left, the active destination marked on it. " +
+                "Its menu button expands it, showing the label of a destination next to its icon."
     )
     Form(
         window = "Small windows, narrower than 600 dp",
