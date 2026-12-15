@@ -24,6 +24,12 @@ val deDemoStrings = DemoStrings(
     Navigation = "Navigation",
     Theme = "Design",
     Tree = "Baum",
+    `Home description` = "Was xemantic-ui ist, und wohin es von hier aus geht.",
+    `Features description` = "Die Funktionen von xemantic-ui, jede davon im Einsatz gezeigt.",
+    `Time description` = "Ein Zeitpunkt, in der Zeitzone und in der Sprache des Benutzers angegeben.",
+    `Navigation description` = "Eine Leiste oder eine Menüschaltfläche mit Schublade, je nach Breite des Fensters.",
+    `Theme description` = "Eine Schaltfläche zum Wechseln zwischen hellem und dunklem Design, wobei die Wahl erhalten bleibt.",
+    `Tree description` = "Ein Baum von Knoten, von denen jeder die unter ihm verschachtelten Knoten aufklappt.",
     `Introduction on the web` = """
         xemantic-ui ist eine Sammlung von Kotlin-Multiplatform-Komponenten,
         die im Web, wie hier, aus BeerCSS-Elementen
