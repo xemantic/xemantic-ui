@@ -27,7 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.xemantic.ui.demo.timeExamples
+import com.xemantic.ui.demo.features.time.timeExamples
 import com.xemantic.ui.time.Time
 import com.xemantic.ui.time.toLocalDateTime
 import com.xemantic.ui.time.toLocalTime
