@@ -27,23 +27,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.xemantic.ui.demo.Destination
 
 /**
  * A card leading to a screen of the demo, when clicked.
  *
- * @param location where the screen is, which the card is also tagged with for a test to find it: `link:/features`.
- * @param onLocation told the [location], when the card is clicked.
+ * @param destination where the screen is, which the card is also tagged with for a test to find it: `link:Features`.
+ * @param onDestination told the [destination], when the card is clicked.
  */
 @Composable
 fun LinkCard(
     title: String,
     description: String,
-    location: String,
-    onLocation: (String) -> Unit
+    destination: Destination,
+    onDestination: (Destination) -> Unit
 ) {
     OutlinedCard(
-        onClick = { onLocation(location) },
-        modifier = Modifier.fillMaxWidth().testTag("link:$location")
+        onClick = { onDestination(destination) },
+        modifier = Modifier.fillMaxWidth().testTag("link:$destination")
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
