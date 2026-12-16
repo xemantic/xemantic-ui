@@ -38,9 +38,9 @@ val deNavigationScreenStrings = NavigationScreenStrings(
         ###### Ein einziges Dokument
         
         Die Bildschirme dieser Demo teilen sich ein einziges Dokument.
-        Der von `viewModel.router(scope)` erstellte Router folgt den Links der Navigation
+        Der von `viewModel.router(routes, scope)` erstellte Router folgt den Links der Navigation
         und den Zurück- und Vorwärts-Schaltflächen des Browsers, ohne es neu zu laden,
-        und bewegt die `viewModel.location`, der das aktive Ziel folgt.
+        und bewegt die `viewModel.destination` zu dem, was die Routen dort finden, dem der aktive Eintrag folgt.
         Jeder Ort lässt sich weiterhin direkt laden: einfach diese Seite neu laden.
     """.trimIndent()
 )

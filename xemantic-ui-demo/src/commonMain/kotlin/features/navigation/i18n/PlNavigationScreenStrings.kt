@@ -38,9 +38,9 @@ val plNavigationScreenStrings = NavigationScreenStrings(
         ###### Jeden dokument
         
         Ekrany tego demo dzielą jeden dokument.
-        Router utworzony przez `viewModel.router(scope)` podąża za linkami nawigacji
+        Router utworzony przez `viewModel.router(routes, scope)` podąża za linkami nawigacji
         oraz za przyciskami wstecz i dalej przeglądarki, bez przeładowywania go,
-        i przesuwa `viewModel.location`, za którym podąża aktywne miejsce docelowe.
+        i przesuwa `viewModel.destination` do tego, co znajdują tam trasy, a za nim podąża aktywna pozycja.
         Każdy adres nadal można wczytać bezpośrednio: spróbuj odświeżyć tę stronę.
     """.trimIndent()
 )

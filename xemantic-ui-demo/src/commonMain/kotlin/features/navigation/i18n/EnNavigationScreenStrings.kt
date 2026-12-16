@@ -38,9 +38,9 @@ val enNavigationScreenStrings = NavigationScreenStrings(
         ###### A single document
         
         The screens of this demo share a single document.
-        The router made by `viewModel.router(scope)` follows the links of the navigation,
+        The router made by `viewModel.router(routes, scope)` follows the links of the navigation,
         and the back and forward buttons of the browser, without reloading it,
-        and moves the `viewModel.location`, which is where the active destination follows.
+        and moves the `viewModel.destination` to what the routes find there, which the active item follows.
         Each location can still be loaded directly: try reloading this page.
     """.trimIndent()
 )
