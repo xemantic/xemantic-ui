@@ -16,6 +16,8 @@
 
 package com.xemantic.ui.demo.features.tree
 
+import com.xemantic.ui.tree.Expandable
+import com.xemantic.ui.tree.TreeNodeViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,21 +25,32 @@ import kotlinx.coroutines.flow.update
 import org.intellij.lang.annotations.Language
 
 /**
- * The tree of the tree screen: the modules of xemantic-ui in their [groups], the root of it expanded from the start.
+ * The tree of the tree screen: the modules of xemantic-ui in their groups, the root of it expanded from the start.
+ *
+ * @param children the groups of the modules.
  */
 class ModuleTree(
-    val groups: List<Group> = moduleGroups()
-) : TreeNodeViewModel(children = groups, expanded = true)
+    override val children: List<Group> = moduleGroups()
+) : TreeNodeViewModel {
+
+    override val expandable = Expandable(expanded = true)
+
+}
 
 /**
  * Some modules of xemantic-ui, a node of the second level of the tree.
  *
  * @param name what the modules have in common.
+ * @param children the modules.
  */
 class Group(
     val name: String,
-    val modules: List<Module>
-) : TreeNodeViewModel(children = modules)
+    override val children: List<Module>
+) : TreeNodeViewModel {
+
+    override val expandable = Expandable()
+
+}
 
 /**
  * A module of xemantic-ui, a node of the third level of the tree, with its description under it.
@@ -48,7 +61,9 @@ class Group(
 class Module(
     val name: String,
     @Language("markdown") val description: String
-) : TreeNodeViewModel() {
+) : TreeNodeViewModel {
+
+    override val expandable = Expandable()
 
     private val _raw = MutableStateFlow(false)
 
@@ -66,7 +81,7 @@ class Module(
 private fun moduleGroups() = listOf(
     Group(
         name = "Components",
-        modules = listOf(
+        children = listOf(
             Module(
                 name = "xemantic-ui-time",
                 description = "An instant, in the **time zone of the user**, formatted by a function like `toLocalDateTime()`."
@@ -93,7 +108,7 @@ private fun moduleGroups() = listOf(
     ),
     Group(
         name = "Tools",
-        modules = listOf(
+        children = listOf(
             Module(
                 name = "xemantic-ui-router",
                 description = "Follows the links, and the history, **without** reloading the page."
