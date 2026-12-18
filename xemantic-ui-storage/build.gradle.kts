@@ -22,6 +22,11 @@ description = "What an application keeps on the device of its user, the local st
 
 kotlin {
 
+    explicitApi()
+
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
+
     // the local storage of the browser
     js {
         browser()
@@ -32,13 +37,17 @@ kotlin {
     jvm()
     iosArm64()
     iosSimulatorArm64()
+    // a spike, not built unless asked for with -Pxemantic.ui.macos=true
+    if (providers.gradleProperty("xemantic.ui.macos").orNull == "true") {
+        macosArm64()
+    }
 
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
         common {
             group("compose") {
                 withJvm()
-                group("ios")
+                group("apple")
             }
         }
     }
