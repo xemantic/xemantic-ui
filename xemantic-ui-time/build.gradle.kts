@@ -25,6 +25,11 @@ description = "An instant of time displayed where it is read, and kept as it is 
 
 kotlin {
 
+    explicitApi()
+
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
+
     // the web variant, rendered with the document API of the browser
     js {
         browser()
@@ -35,13 +40,17 @@ kotlin {
     jvm()
     iosArm64()
     iosSimulatorArm64()
+    // a spike, not built unless asked for with -Pxemantic.ui.macos=true
+    if (providers.gradleProperty("xemantic.ui.macos").orNull == "true") {
+        macosArm64()
+    }
 
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
         common {
             group("compose") {
                 withJvm()
-                group("ios")
+                group("apple")
             }
         }
     }
@@ -83,6 +92,8 @@ kotlin {
 // the web variant is no Compose: its functions are not to be transformed, and need no Compose runtime
 composeCompiler {
     targetKotlinPlatforms = setOf(
+        // the source sets shared by the Compose targets, like composeMain: without it the IDE does not know their composables
+        org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.common,
         org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.jvm,
         org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.native
     )
