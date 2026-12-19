@@ -35,13 +35,17 @@ public enum class Theme {
         DARK -> LIGHT
     }
 
+    /* Needed for platform-specific companion extensions */
+    public companion object
+
 }
 
 /**
  * The theme of an application, shared by whatever shows it, and by whatever switches it:
  * it starts as the one the user chose before, or else as the one the platform prefers.
  *
- * @param preferred the theme of the platform, like the color scheme the browser, or the system, is set to.
+ * @param preferred the theme of the platform, like the color scheme the browser, or the system, is set to:
+ *   `Theme.preferred` on the web, and in Compose.
  * @param storage where the choice of the user is kept, to be the theme the application starts with the next time.
  * @param key the key the name of the chosen theme is kept under.
  */
