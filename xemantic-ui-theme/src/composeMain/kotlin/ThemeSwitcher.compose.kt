@@ -34,7 +34,7 @@ import com.xemantic.ui.theme.i18n.enThemeStrings
 public val Theme.Companion.preferred: Theme
     @Composable
     @ReadOnlyComposable
-    get() = if (isSystemInDarkTheme()) Theme.DARK else Theme.LIGHT
+    get() = if (isSystemInDarkTheme()) DARK else LIGHT
 
 /**
  * A button switching between the light and the dark theme. It shows the icon of the theme it switches to.
