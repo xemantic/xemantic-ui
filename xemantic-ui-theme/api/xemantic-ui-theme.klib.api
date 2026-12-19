@@ -18,6 +18,8 @@ final enum class com.xemantic.ui.theme/Theme : kotlin/Enum<com.xemantic.ui.theme
 
     final fun valueOf(kotlin/String): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/Theme.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<com.xemantic.ui.theme/Theme> // com.xemantic.ui.theme/Theme.values|values#static(){}[0]
+
+    final object Companion // com.xemantic.ui.theme/Theme.Companion|null[0]
 }
 
 final class com.xemantic.ui.theme/ThemeStrings { // com.xemantic.ui.theme/ThemeStrings|null[0]
@@ -56,6 +58,12 @@ final val com.xemantic.ui.theme.i18n/plThemeStrings // com.xemantic.ui.theme.i18
     final fun <get-plThemeStrings>(): com.xemantic.ui.theme/ThemeStrings // com.xemantic.ui.theme.i18n/plThemeStrings.<get-plThemeStrings>|<get-plThemeStrings>(){}[0]
 final val com.xemantic.ui.theme.i18n/translations // com.xemantic.ui.theme.i18n/translations|@com.xemantic.ui.theme.ThemeStrings.Companion{}translations[0]
     final fun (com.xemantic.ui.theme/ThemeStrings.Companion).<get-translations>(): com.xemantic.ui.i18n/Translations<com.xemantic.ui.theme/ThemeStrings> // com.xemantic.ui.theme.i18n/translations.<get-translations>|<get-translations>@com.xemantic.ui.theme.ThemeStrings.Companion(){}[0]
+final val com.xemantic.ui.theme/preferred // com.xemantic.ui.theme/preferred|@com.xemantic.ui.theme.Theme.Companion{}preferred[0]
+    // Targets: [ios]
+    final fun (com.xemantic.ui.theme/Theme.Companion).<get-preferred>(androidx.compose.runtime/Composer?, kotlin/Int): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/preferred.<get-preferred>|<get-preferred>@com.xemantic.ui.theme.Theme.Companion(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+
+    // Targets: [js]
+    final fun (com.xemantic.ui.theme/Theme.Companion).<get-preferred>(): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/preferred.<get-preferred>|<get-preferred>@com.xemantic.ui.theme.Theme.Companion(){}[0]
 
 // Targets: [ios]
 final val com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop|#static{}com_xemantic_ui_theme_ThemeStrings$stableprop[0]
@@ -65,6 +73,9 @@ final val com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeViewModel$stableprop 
 
 // Targets: [ios]
 final fun com.xemantic.ui.theme/ThemeSwitcher(com.xemantic.ui.theme/ThemeViewModel, androidx.compose.ui/Modifier?, com.xemantic.ui.theme/ThemeStrings?, kotlin/Function3<com.xemantic.ui.theme/Theme, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.theme/ThemeSwitcher|ThemeSwitcher(com.xemantic.ui.theme.ThemeViewModel;androidx.compose.ui.Modifier?;com.xemantic.ui.theme.ThemeStrings?;kotlin.Function3<com.xemantic.ui.theme.Theme,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.theme/ThemeSwitcherItem(com.xemantic.ui.theme/ThemeViewModel, androidx.compose.ui/Modifier?, com.xemantic.ui.theme/ThemeStrings?, kotlin/Function3<com.xemantic.ui.theme/Theme, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.theme/ThemeSwitcherItem|ThemeSwitcherItem(com.xemantic.ui.theme.ThemeViewModel;androidx.compose.ui.Modifier?;com.xemantic.ui.theme.ThemeStrings?;kotlin.Function3<com.xemantic.ui.theme.Theme,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 
 // Targets: [ios]
 final fun com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop_getter(): kotlin/Int // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop_getter|com_xemantic_ui_theme_ThemeStrings$stableprop_getter(){}[0]
@@ -87,6 +98,3 @@ final fun (com.xemantic.ui.theme/ThemeViewModel).com.xemantic.ui.theme/applyTo(o
 
 // Targets: [js]
 final fun com.xemantic.ui.theme/browserThemeViewModel(com.xemantic.ui.storage/LocalStorage = ..., kotlin/String = ...): com.xemantic.ui.theme/ThemeViewModel // com.xemantic.ui.theme/browserThemeViewModel|browserThemeViewModel(com.xemantic.ui.storage.LocalStorage;kotlin.String){}[0]
-
-// Targets: [js]
-final fun com.xemantic.ui.theme/preferredTheme(): com.xemantic.ui.theme/Theme // com.xemantic.ui.theme/preferredTheme|preferredTheme(){}[0]

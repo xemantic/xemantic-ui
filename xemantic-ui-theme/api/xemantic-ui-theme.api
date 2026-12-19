@@ -1,10 +1,14 @@
 public final class com/xemantic/ui/theme/Theme : java/lang/Enum {
+	public static final field Companion Lcom/xemantic/ui/theme/Theme$Companion;
 	public static final field DARK Lcom/xemantic/ui/theme/Theme;
 	public static final field LIGHT Lcom/xemantic/ui/theme/Theme;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getOpposite ()Lcom/xemantic/ui/theme/Theme;
 	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/ui/theme/Theme;
 	public static fun values ()[Lcom/xemantic/ui/theme/Theme;
+}
+
+public final class com/xemantic/ui/theme/Theme$Companion {
 }
 
 public final class com/xemantic/ui/theme/ThemeStrings {
@@ -24,6 +28,8 @@ public final class com/xemantic/ui/theme/ThemeStrings$Companion {
 
 public final class com/xemantic/ui/theme/ThemeSwitcher_composeKt {
 	public static final fun ThemeSwitcher (Lcom/xemantic/ui/theme/ThemeViewModel;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/theme/ThemeStrings;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ThemeSwitcherItem (Lcom/xemantic/ui/theme/ThemeViewModel;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/theme/ThemeStrings;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getPreferred (Lcom/xemantic/ui/theme/Theme$Companion;Landroidx/compose/runtime/Composer;I)Lcom/xemantic/ui/theme/Theme;
 }
 
 public final class com/xemantic/ui/theme/ThemeViewModel {

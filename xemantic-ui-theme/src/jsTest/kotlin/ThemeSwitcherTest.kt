@@ -19,8 +19,6 @@ package com.xemantic.ui.theme
 import com.xemantic.kotlin.js.dom.aria.aria
 import com.xemantic.kotlin.js.dom.aria.hidden
 import com.xemantic.kotlin.js.dom.aria.label
-import com.xemantic.kotlin.js.dom.aria.role
-import com.xemantic.kotlin.js.dom.event.keyDown
 import com.xemantic.kotlin.js.dom.html.div
 import com.xemantic.kotlin.js.dom.nodes
 import com.xemantic.kotlin.test.assert
@@ -40,9 +38,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.HTMLElement
-import org.w3c.dom.HTMLSpanElement
 import kotlin.test.Test
 
 /**
@@ -132,142 +128,6 @@ class ThemeSwitcherTest {
             storage["theme"] // read once, when the view model is made
             // not storage["theme"] = …, the inline set() extension Mokkery would call for real
             storage.put("theme", "DARK")
-        }
-    }
-
-    @Test
-    fun `should add a list item offering the opposite theme by its icon and its name`() = runTest {
-        // given
-        val storage = mock<LocalStorage> {
-            every { get("theme") } returns null
-        }
-        val viewModel = ThemeViewModel(preferred = Theme.LIGHT, storage)
-
-        // when
-        val item = nodes.themeSwitcherItem(viewModel, enThemeStrings, scope = backgroundScope)
-        runCurrent()
-
-        // then
-        item.firstChild should {
-            be<HTMLAnchorElement>()
-            have(role == "button")
-            have(tabIndex == 0)
-            firstChild should {
-                be<HTMLElement>()
-                have(textContent == "dark_mode")
-            }
-            lastChild should {
-                be<HTMLSpanElement>()
-                have(textContent == "Dark mode")
-            }
-        }
-        verify(exhaustiveOrder) {
-            @Suppress("RETURN_VALUE_NOT_USED_COERCION")
-            storage["theme"] // read once, when the view model is made
-        }
-    }
-
-    @Test
-    fun `should hide the icon of the list item from a screen reader which is told the name of the theme`() = runTest {
-        // given
-        val storage = mock<LocalStorage> {
-            every { get("theme") } returns null
-            every { put(any(), any()) } returns null
-        }
-        val viewModel = ThemeViewModel(preferred = Theme.LIGHT, storage)
-        val item = nodes.themeSwitcherItem(viewModel, enThemeStrings, scope = backgroundScope)
-
-        // when
-        viewModel.toggle()
-        runCurrent()
-
-        // then
-        val icon = item.querySelector("i") as HTMLElement
-        icon should {
-            have(textContent == "light_mode")
-            have(aria.hidden == true)
-        }
-        @Suppress("ReplacePutWithAssignment")
-        verify(exhaustiveOrder) {
-            @Suppress("RETURN_VALUE_NOT_USED")
-            storage["theme"] // read once, when the view model is made
-            // not storage["theme"] = …, the inline set() extension Mokkery would call for real
-            storage.put("theme", "DARK")
-        }
-    }
-
-    @Test
-    fun `should switch the theme when the list item is clicked and offer the opposite one again`() = runTest {
-        // given
-        val storage = mock<LocalStorage> {
-            every { get("theme") } returns null
-            every { put(any(), any()) } returns null
-        }
-        val viewModel = ThemeViewModel(preferred = Theme.LIGHT, storage)
-        val item = nodes.themeSwitcherItem(viewModel, enThemeStrings, scope = backgroundScope)
-        runCurrent()
-        val clickable = item.querySelector("a") as HTMLElement
-
-        // when
-        clickable.click() // which takes the whole item
-        runCurrent()
-
-        // then
-        assert(viewModel.theme.value == Theme.DARK)
-        clickable.firstChild should {
-            have(textContent == "light_mode")
-        }
-        clickable.lastChild should {
-            have(textContent == "Light mode")
-        }
-        @Suppress("ReplacePutWithAssignment")
-        verify(exhaustiveOrder) {
-            @Suppress("RETURN_VALUE_NOT_USED")
-            storage["theme"] // read once, when the view model is made
-            // not storage["theme"] = …, the inline set() extension Mokkery would call for real
-            storage.put("theme", "DARK")
-        }
-    }
-
-    @Test
-    fun `should switch the theme when Enter or Space is pressed on the list item`() = runTest {
-        // given
-        val storage = mock<LocalStorage> {
-            every { get("theme") } returns null
-            every { put(any(), any()) } returns null
-        }
-        val viewModel = ThemeViewModel(preferred = Theme.LIGHT, storage)
-        val item = nodes.themeSwitcherItem(viewModel, enThemeStrings, scope = backgroundScope)
-        runCurrent()
-        val button = item.querySelector("a")!!
-
-        // when
-        val enter = button.keyDown("Enter")
-
-        // then
-        assert(viewModel.theme.value == Theme.DARK)
-        assert(enter.defaultPrevented)
-
-        // when
-        val space = button.keyDown(" ")
-
-        // then
-        assert(viewModel.theme.value == Theme.LIGHT)
-        assert(space.defaultPrevented) // or else the page scrolls
-
-        // when
-        val tab = button.keyDown("Tab")
-
-        // then
-        assert(viewModel.theme.value == Theme.LIGHT)
-        assert(!tab.defaultPrevented)
-        @Suppress("ReplacePutWithAssignment")
-        verify(exhaustiveOrder) {
-            @Suppress("RETURN_VALUE_NOT_USED")
-            storage["theme"] // read once, when the view model is made
-            // not storage["theme"] = …, the inline set() extension Mokkery would call for real
-            storage.put("theme", "DARK")
-            storage.put("theme", "LIGHT")
         }
     }
 

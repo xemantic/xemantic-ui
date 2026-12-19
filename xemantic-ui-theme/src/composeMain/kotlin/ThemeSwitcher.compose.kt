@@ -17,7 +17,11 @@
 package com.xemantic.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.collectAsState
@@ -64,4 +68,39 @@ public fun ThemeSwitcher(
     ) {
         icon(offered)
     }
+}
+
+/**
+ * An item of a navigation drawer switching between the light and the dark theme,
+ * where there is room for words, like in the drawer of the navigation.
+ * It shows the icon and the name of the theme it switches to, and looks like a destination of the drawer.
+ *
+ * A test finds it by its tag, `x-ui-theme-switcher-item`, unless the [modifier] gives it another one.
+ *
+ * @param viewModel the theme to switch, and to stay in step with.
+ * @param modifier the modifier of the item.
+ * @param strings what a theme is called, in English by default,
+ *   see [ThemeStrings.translations] [com.xemantic.ui.theme.i18n.translations] for the other languages.
+ * @param icon the icon of a theme, drawn by the application.
+ */
+@Composable
+public fun ThemeSwitcherItem(
+    viewModel: ThemeViewModel,
+    modifier: Modifier = Modifier,
+    strings: ThemeStrings = enThemeStrings,
+    icon: @Composable (Theme) -> Unit
+) {
+    val theme by viewModel.theme.collectAsState()
+    val offered = theme.opposite
+    NavigationDrawerItem(
+        label = { Text(strings.label(offered)) },
+        // an action, never the place the user is at
+        selected = false,
+        onClick = { viewModel.toggle() },
+        modifier = modifier
+            // the padding of a destination of the drawer
+            .padding(NavigationDrawerItemDefaults.ItemPadding)
+            .testTag("x-ui-theme-switcher-item"),
+        icon = { icon(offered) }
+    )
 }
