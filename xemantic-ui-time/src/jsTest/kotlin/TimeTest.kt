@@ -16,9 +16,11 @@
 
 package com.xemantic.ui.time
 
-import com.xemantic.kotlin.js.dom.invoke
+import com.xemantic.kotlin.js.dom.element.get
+import com.xemantic.kotlin.js.dom.nodes
 import com.xemantic.kotlin.test.assert
-import kotlinx.browser.document
+import com.xemantic.kotlin.test.have
+import com.xemantic.kotlin.test.should
 import kotlin.test.Test
 import kotlin.time.Instant
 
@@ -28,47 +30,38 @@ class TimeTest {
 
     @Test
     fun `should keep the instant as it is next to how it is told`() {
-        // given
-        val root = document.createElement("div")
-
         // when
-        val time = root { time(instant, text = "Today 11:00") }.let {
-            root.firstElementChild!!
-        }
+        val time = nodes.time(instant, text = "Today 11:00")
 
         // then
-        assert(root.childElementCount == 1)
-        assert(time.tagName == "TIME")
-        assert(time.textContent == "Today 11:00")
-        assert(time.getAttribute("datetime") == "2026-11-30T10:00:00.123Z")
-        assert(time.getAttribute("title") == "2026-11-30T10:00:00.123Z")
-        assert(!time.hasAttribute("class"))
+        time should {
+            have(tagName == "TIME")
+            have(textContent == "Today 11:00")
+            have(get("datetime") == "2026-11-30T10:00:00.123Z")
+            have(get("title") == "2026-11-30T10:00:00.123Z")
+            have(!hasAttribute("class"))
+        }
     }
 
     @Test
     fun `should return the time element it added`() {
-        // given
-        val root = document.createElement("div")
-        var time: Any? = null
-
         // when
-        root { time = time(instant, klass = "small-text", text = "Today 11:00") }
+        val time = nodes.time(instant, klass = "small-text", text = "Today 11:00")
 
         // then
-        assert(time === root.firstElementChild)
-        assert(root.firstElementChild!!.className == "small-text")
+        time should {
+            have(parentNode!!.firstChild === time)
+            have(className == "small-text")
+        }
     }
 
     @Test
     fun `should tell the instant by its day and time when no text is given`() {
-        // given
-        val root = document.createElement("div")
-
         // when
-        root { time(instant) }
+        val time = nodes.time(instant)
 
         // then
-        assert(root.firstElementChild!!.textContent == instant.toLocalDay())
+        assert(time.textContent == instant.toLocalDay())
     }
 
 }

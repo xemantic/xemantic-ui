@@ -16,14 +16,13 @@
 
 package com.xemantic.ui.time
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.time.Instant
 
-@OptIn(ExperimentalTestApi::class)
 class ComposeTimeTest {
 
     private val instant = Instant.parse("2026-11-30T10:00:00.123Z")
@@ -36,7 +35,7 @@ class ComposeTimeTest {
         }
 
         // then
-        onNodeWithText("Today 11:00").assertIsDisplayed()
+        onNodeWithTag("x-ui-time").assertTextEquals("Today 11:00").assertIsDisplayed()
     }
 
     @Test
@@ -47,7 +46,7 @@ class ComposeTimeTest {
         }
 
         // then
-        onNodeWithText(instant.toLocalDay()).assertIsDisplayed()
+        onNodeWithTag("x-ui-time").assertTextEquals(instant.toLocalDay()).assertIsDisplayed()
     }
 
 }

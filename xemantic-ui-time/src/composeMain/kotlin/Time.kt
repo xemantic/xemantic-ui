@@ -20,12 +20,15 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import kotlin.time.Instant
 
 /**
  * Tells the [instant] as the [text],
  * which is how it reads best where it stands, in the time zone of the device.
+ *
+ * A test finds it by its tag, `x-ui-time`, unless the [modifier] gives it another one.
  *
  * @param instant the instant to tell.
  * @param modifier the modifier of the text.
@@ -41,7 +44,7 @@ public fun Time(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.testTag("x-ui-time"),
         style = style
     )
 }
