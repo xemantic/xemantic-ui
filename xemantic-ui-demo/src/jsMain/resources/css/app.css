@@ -1,0 +1,105 @@
+/*
+ * The style sheet of the demo itself, imported by DemoStyles.kt, for webpack to bundle and minify it
+ * after the modules of BeerCSS, which the scripts of the demo and of its components import from the npm package,
+ * and after the style sheets of the components: a rule here wins against one of theirs as specific as it is.
+ * The font of the icons is not imported here: the gradle plugin adds it to the bundle, see build.gradle.kts.
+ */
+
+/*
+ * The logo, src/brand/logo.svg, as the brand: a mask cutting it out of the color of the text around it,
+ * so it is of the color of each theme, which an image would not be.
+ */
+.x-app-logo {
+    display: block;
+    /* as high as in the Compose variant, and as wide as the drawing is to that */
+    block-size: 1.25rem;
+    aspect-ratio: 3600 / 844;
+    background-color: currentColor;
+    mask: url("../logo.svg") no-repeat center / contain;
+}
+
+/*
+ * A card of a feature leads to it wherever it is clicked, as in the Compose variant:
+ * the card itself is what is clicked, see FeatureCard.kt.
+ */
+.x-app-feature-card {
+    /* the illustration, and the layer below, end where the round corners of the card do */
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* the layer telling the card the pointer is over, or the keyboard is at, as the wave of BeerCSS tells a button */
+.x-app-feature-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    transition: opacity var(--speed2);
+    /* what is below it is what is clicked */
+    pointer-events: none;
+}
+
+.x-app-feature-card:is(:hover, :focus-visible)::after {
+    opacity: 0.1;
+}
+
+/* the outline BeerCSS gives a link the keyboard is at */
+.x-app-feature-card:focus-visible {
+    outline: 0.125rem solid var(--primary);
+    outline-offset: 0.25rem;
+}
+
+/* the title is of the color of a link, as in the Compose variant */
+.x-app-feature-card h6 {
+    color: var(--primary);
+}
+
+/*
+ * The drawing of a feature, src/brand/feature_….svg, at the top of its card: a mask, as the logo is,
+ * cutting it out of a color of the theme, on the container color going with it.
+ * The drawing is of one color, and tells its shapes apart by how opaque they are.
+ */
+.x-app-illustration {
+    aspect-ratio: 16 / 9;
+    /* not the round corners of the card, which BeerCSS has every element inherit: the card clips the top ones */
+    border-radius: 0;
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.x-app-illustration::before {
+    content: "";
+    display: block;
+    block-size: 100%;
+    background-color: currentColor;
+    mask: no-repeat center / contain;
+}
+
+.x-app-illustration-time::before {
+    mask-image: url("../feature_time.svg");
+}
+
+.x-app-illustration-navigation::before {
+    mask-image: url("../feature_navigation.svg");
+}
+
+.x-app-illustration-theme::before {
+    mask-image: url("../feature_theme.svg");
+}
+
+/*
+ * The color the drawing is cut out of is the light one of the dark theme: the negative of the drawing
+ * keeps the sun dark on its light half, and the moon light on its dark half.
+ */
+body.dark .x-app-illustration-theme::before {
+    mask-image: url("../feature_theme_dark.svg");
+}
+
+.x-app-illustration-tree::before {
+    mask-image: url("../feature_tree.svg");
+}
+
+.x-app-illustration-beercss::before {
+    mask-image: url("../feature_beercss.svg");
+}
