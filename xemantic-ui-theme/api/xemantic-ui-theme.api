@@ -29,7 +29,7 @@ public final class com/xemantic/ui/theme/ThemeStrings$Companion {
 public final class com/xemantic/ui/theme/ThemeSwitcher_composeKt {
 	public static final fun ThemeSwitcher (Lcom/xemantic/ui/theme/ThemeViewModel;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/theme/ThemeStrings;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ThemeSwitcherItem (Lcom/xemantic/ui/theme/ThemeViewModel;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/theme/ThemeStrings;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun getPreferred (Lcom/xemantic/ui/theme/Theme$Companion;Landroidx/compose/runtime/Composer;I)Lcom/xemantic/ui/theme/Theme;
+	public static final fun ThemeSwitcherRailItem (Lcom/xemantic/ui/theme/ThemeViewModel;ZLandroidx/compose/ui/Modifier;Lcom/xemantic/ui/theme/ThemeStrings;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/xemantic/ui/theme/ThemeViewModel {
@@ -39,6 +39,11 @@ public final class com/xemantic/ui/theme/ThemeViewModel {
 	public final fun choose (Lcom/xemantic/ui/theme/Theme;)V
 	public final fun getTheme ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun toggle ()V
+}
+
+public final class com/xemantic/ui/theme/Theme_composeKt {
+	public static final fun animateColorScheme (Landroidx/compose/material3/ColorScheme;Landroidx/compose/animation/core/AnimationSpec;Landroidx/compose/runtime/Composer;II)Landroidx/compose/material3/ColorScheme;
+	public static final fun getPreferred (Lcom/xemantic/ui/theme/Theme$Companion;Landroidx/compose/runtime/Composer;I)Lcom/xemantic/ui/theme/Theme;
 }
 
 public final class com/xemantic/ui/theme/i18n/DeThemeStringsKt {

@@ -78,6 +78,12 @@ final fun com.xemantic.ui.theme/ThemeSwitcher(com.xemantic.ui.theme/ThemeViewMod
 final fun com.xemantic.ui.theme/ThemeSwitcherItem(com.xemantic.ui.theme/ThemeViewModel, androidx.compose.ui/Modifier?, com.xemantic.ui.theme/ThemeStrings?, kotlin/Function3<com.xemantic.ui.theme/Theme, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.theme/ThemeSwitcherItem|ThemeSwitcherItem(com.xemantic.ui.theme.ThemeViewModel;androidx.compose.ui.Modifier?;com.xemantic.ui.theme.ThemeStrings?;kotlin.Function3<com.xemantic.ui.theme.Theme,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 
 // Targets: [ios]
+final fun com.xemantic.ui.theme/ThemeSwitcherRailItem(com.xemantic.ui.theme/ThemeViewModel, kotlin/Boolean, androidx.compose.ui/Modifier?, com.xemantic.ui.theme/ThemeStrings?, kotlin/Function3<com.xemantic.ui.theme/Theme, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.theme/ThemeSwitcherRailItem|ThemeSwitcherRailItem(com.xemantic.ui.theme.ThemeViewModel;kotlin.Boolean;androidx.compose.ui.Modifier?;com.xemantic.ui.theme.ThemeStrings?;kotlin.Function3<com.xemantic.ui.theme.Theme,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.theme/animateColorScheme(androidx.compose.material3/ColorScheme, androidx.compose.animation.core/AnimationSpec<kotlin/Float>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.material3/ColorScheme // com.xemantic.ui.theme/animateColorScheme|animateColorScheme(androidx.compose.material3.ColorScheme;androidx.compose.animation.core.AnimationSpec<kotlin.Float>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
 final fun com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop_getter(): kotlin/Int // com.xemantic.ui.theme/com_xemantic_ui_theme_ThemeStrings$stableprop_getter|com_xemantic_ui_theme_ThemeStrings$stableprop_getter(){}[0]
 
 // Targets: [ios]
@@ -92,6 +98,9 @@ final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/them
 
 // Targets: [js]
 final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/themeSwitcherItem(com.xemantic.ui.theme/ThemeViewModel, com.xemantic.ui.theme/ThemeStrings, kotlinx.coroutines/CoroutineScope): org.w3c.dom/HTMLLIElement // com.xemantic.ui.theme/themeSwitcherItem|themeSwitcherItem@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.theme.ThemeViewModel;com.xemantic.ui.theme.ThemeStrings;kotlinx.coroutines.CoroutineScope){}[0]
+
+// Targets: [js]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.theme/themeSwitcherRailItem(com.xemantic.ui.theme/ThemeViewModel, com.xemantic.ui.theme/ThemeStrings, kotlinx.coroutines.flow/Flow<kotlin/Boolean>, kotlinx.coroutines/CoroutineScope): org.w3c.dom/HTMLAnchorElement // com.xemantic.ui.theme/themeSwitcherRailItem|themeSwitcherRailItem@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.theme.ThemeViewModel;com.xemantic.ui.theme.ThemeStrings;kotlinx.coroutines.flow.Flow<kotlin.Boolean>;kotlinx.coroutines.CoroutineScope){}[0]
 
 // Targets: [js]
 final fun (com.xemantic.ui.theme/ThemeViewModel).com.xemantic.ui.theme/applyTo(org.w3c.dom/HTMLElement, kotlinx.coroutines/CoroutineScope) // com.xemantic.ui.theme/applyTo|applyTo@com.xemantic.ui.theme.ThemeViewModel(org.w3c.dom.HTMLElement;kotlinx.coroutines.CoroutineScope){}[0]

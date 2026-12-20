@@ -17,6 +17,7 @@
 package com.xemantic.ui.theme
 
 import androidx.compose.material3.Text
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performClick
@@ -54,6 +55,8 @@ class ComposeThemeSwitcherItemTest {
         // then
         onNodeWithTag("x-ui-theme-switcher-item")
             .assertTextEquals("icon of DARK", "Dark mode")
+            // what a screen reader tells instead of the name it could read: what the item does
+            .assertContentDescriptionEquals("Switch to dark mode")
             .assertIsDisplayed()
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
@@ -77,6 +80,7 @@ class ComposeThemeSwitcherItemTest {
         // then
         onNodeWithTag("x-ui-theme-switcher-item")
             .assertTextEquals("icon of DARK", deThemeStrings.`Dark mode`)
+            .assertContentDescriptionEquals(deThemeStrings.`Switch to dark mode`)
             .assertIsDisplayed()
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
@@ -103,6 +107,7 @@ class ComposeThemeSwitcherItemTest {
         assert(viewModel.theme.value == Theme.DARK)
         onNodeWithTag("x-ui-theme-switcher-item")
             .assertTextEquals("icon of LIGHT", "Light mode")
+            .assertContentDescriptionEquals("Switch to light mode")
             .assertIsDisplayed()
         @Suppress("ReplacePutWithAssignment")
         verify(exhaustiveOrder) {
