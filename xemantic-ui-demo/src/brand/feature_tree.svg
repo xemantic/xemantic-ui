@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <!-- what joins a node with the ones nested under it -->
+  <path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".3" d="M70 46v98M102 74v48"/>
+  <!-- the arrows: down at a node unrolled, to the end at one which is not -->
+  <path fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M64 29l6 6l6-6M96 57l6 6l6-6M131 82l6 6l-6 6M131 110l6 6l-6 6M99 138l6 6l-6 6"/>
+  <!-- the nodes -->
+  <rect x="88" y="24" width="112" height="16" rx="8"/>
+  <rect x="120" y="52" width="96" height="16" rx="8" fill-opacity=".7"/>
+  <rect x="152" y="80" width="112" height="16" rx="8" fill-opacity=".4"/>
+  <rect x="152" y="108" width="80" height="16" rx="8" fill-opacity=".4"/>
+  <rect x="120" y="136" width="104" height="16" rx="8" fill-opacity=".7"/>
+</svg>

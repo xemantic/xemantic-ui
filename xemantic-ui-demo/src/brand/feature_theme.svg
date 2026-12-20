@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <!-- the light half, with the sun -->
+  <rect x="36" y="30" width="248" height="120" rx="14" fill-opacity=".08"/>
+  <circle cx="98" cy="90" r="17"/>
+  <path fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" d="M123 90L131 90M115.68 107.68L121.33 113.33M98 115L98 123M80.32 107.68L74.67 113.33M73 90L65 90M80.32 72.32L74.67 66.67M98 65L98 57M115.68 72.32L121.33 66.67"/>
+  <!-- the dark half: the moon and the stars are holes in it -->
+  <path fill-rule="evenodd" d="M160 30h110a14 14 0 0 1 14 14v92a14 14 0 0 1-14 14H160zM217.77 68.41A22 22 0 1 0 243.03 96.47A19 19 0 0 1 217.77 68.41zM187 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM255 116a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM194 126a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM260 56a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"/>
+  <rect x="36" y="30" width="248" height="120" rx="14" fill="none" stroke="#000" stroke-width="4"/>
+</svg>
