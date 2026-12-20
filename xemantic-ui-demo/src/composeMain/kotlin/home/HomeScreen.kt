@@ -33,23 +33,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.xemantic.ui.demo.DemoStrings
 import com.xemantic.ui.demo.REPOSITORY
-import com.xemantic.ui.demo.Screen
-import com.xemantic.ui.demo.common.LinkCard
 import com.xemantic.ui.demo.common.Paragraph
-import com.xemantic.ui.demo.description
-import com.xemantic.ui.demo.title
 
 /**
- * Where the demo starts, leading to the other sections.
- *
- * @param onLocation told the location of the section chosen.
+ * Where the demo starts: what it is, and the way to its repository.
  */
 @Composable
-fun HomeScreen(
-    strings: DemoStrings,
-    onLocation: (String) -> Unit
-) {
-    Paragraph(strings.`Introduction in Compose`)
+fun HomeScreen(strings: DemoStrings) {
+    Paragraph(strings.`Introduction in Compose`, Modifier.testTag("introduction"))
     // the call to action: a button bigger than any other of the demo, opening the repository the way of the platform
     val uriHandler = LocalUriHandler.current
     Button(
@@ -60,8 +51,5 @@ fun HomeScreen(
         Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
         Spacer(Modifier.width(12.dp))
         Text(strings.`Open on GitHub`, style = MaterialTheme.typography.titleMedium)
-    }
-    Screen.entries.filter { it != HOME }.forEach { screen ->
-        LinkCard(screen.title(strings), screen.description(strings), screen.path, onLocation)
     }
 }
