@@ -1,5 +1,5 @@
 /*
- * The style sheet of the demo itself, imported by DemoStyles.kt, for webpack to bundle and minify it
+ * The style sheet of the demo itself, imported by Styles.kt, for webpack to bundle and minify it
  * after the modules of BeerCSS, which the scripts of the demo and of its components import from the npm package,
  * and after the style sheets of the components: a rule here wins against one of theirs as specific as it is.
  * The font of the icons is not imported here: the gradle plugin adds it to the bundle, see build.gradle.kts.
@@ -23,25 +23,17 @@
  * the card itself is what is clicked, see FeatureCard.kt.
  */
 .x-app-feature-card {
-    /* the illustration, and the layer below, end where the round corners of the card do */
+    /* the illustration, and the ripple, end where the round corners of the card do */
     overflow: hidden;
     cursor: pointer;
 }
 
-/* the layer telling the card the pointer is over, or the keyboard is at, as the wave of BeerCSS tells a button */
+/*
+ * The layer telling the card the pointer is over, or the keyboard is at, is the one of the ripple of BeerCSS, see FeatureCard.kt:
+ * what is below it is what is clicked.
+ */
 .x-app-feature-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: currentColor;
-    opacity: 0;
-    transition: opacity var(--speed2);
-    /* what is below it is what is clicked */
     pointer-events: none;
-}
-
-.x-app-feature-card:is(:hover, :focus-visible)::after {
-    opacity: 0.1;
 }
 
 /* the outline BeerCSS gives a link the keyboard is at */
@@ -50,9 +42,8 @@
     outline-offset: 0.25rem;
 }
 
-/* the title is of the color of a link, as in the Compose variant */
 .x-app-feature-card h6 {
-    color: var(--primary);
+    font-weight: 500;
 }
 
 /*
