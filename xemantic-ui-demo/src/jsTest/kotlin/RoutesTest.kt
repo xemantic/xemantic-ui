@@ -19,12 +19,12 @@ package com.xemantic.ui.demo
 import com.xemantic.kotlin.test.assert
 import kotlin.test.Test
 
-class DemoRoutesTest {
+class RoutesTest {
 
     @Test
     fun `should find home at the root`() {
         // when
-        val destination = DemoRoutes.destination("/")
+        val destination = Routes.destination("/")
 
         // then
         assert(destination == Destination.Home)
@@ -33,16 +33,25 @@ class DemoRoutesTest {
     @Test
     fun `should find a section whatever the query and the fragment`() {
         // when
-        val destination = DemoRoutes.destination("/features?from=test#top")
+        val destination = Routes.destination("/features?from=test#top")
 
         // then
         assert(destination == Destination.Features)
     }
 
     @Test
+    fun `should find the settings at their own location`() {
+        // when
+        val destination = Routes.destination("/settings")
+
+        // then
+        assert(destination == Destination.Settings)
+    }
+
+    @Test
     fun `should find a feature below the features`() {
         // when
-        val destination = DemoRoutes.destination("/features/time")
+        val destination = Routes.destination("/features/time")
 
         // then
         assert(destination == Destination.Feature.TIME)
@@ -51,7 +60,7 @@ class DemoRoutesTest {
     @Test
     fun `should find nothing where there is no such feature`() {
         // when
-        val destination = DemoRoutes.destination("/features/nothing?from=test")
+        val destination = Routes.destination("/features/nothing?from=test")
 
         // then
         assert(destination == Destination.NotFound("/features/nothing"))
@@ -60,7 +69,7 @@ class DemoRoutesTest {
     @Test
     fun `should find nothing where there is no screen`() {
         // when
-        val destination = DemoRoutes.destination("/nowhere")
+        val destination = Routes.destination("/nowhere")
 
         // then
         assert(destination == Destination.NotFound("/nowhere"))
@@ -72,17 +81,26 @@ class DemoRoutesTest {
         val places = buildList {
             addAll(listOf(Destination.Home, Destination.Features))
             addAll(Destination.Feature.entries)
+            add(Destination.Settings)
             add(Destination.NotFound("/nowhere"))
         }
 
         // when
-        val locations = places.map { DemoRoutes.location(it) }
+        val locations = places.map { Routes.location(it) }
 
         // then
         assert(locations == listOf(
-            "/", "/features", "/features/time", "/features/navigation", "/features/theme", "/features/tree", "/nowhere"
+            "/",
+            "/features",
+            "/features/beercss",
+            "/features/navigation",
+            "/features/theme",
+            "/features/tree",
+            "/features/time",
+            "/settings",
+            "/nowhere"
         ))
-        assert(locations.map { DemoRoutes.destination(it) } == places)
+        assert(locations.map { Routes.destination(it) } == places)
     }
 
 }

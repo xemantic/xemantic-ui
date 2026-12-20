@@ -16,18 +16,17 @@
 
 package com.xemantic.ui.demo
 
-import com.xemantic.ui.navigation.Routes
-
 /**
  * xemantic-ui-navigation: where the places of the demo are on the web, like `/features/time`.
  * The one thing of the navigation the Compose demo has no use for.
  */
-object DemoRoutes : Routes<Destination> {
+object Routes : com.xemantic.ui.navigation.Routes<Destination> {
 
     override fun location(destination: Destination): String = when (destination) {
         Destination.Home -> "/"
         Destination.Features -> "/features"
         is Destination.Feature -> "/features/${destination.name.lowercase()}"
+        Destination.Settings -> "/settings"
         is Destination.NotFound -> destination.path
     }
 
@@ -38,6 +37,7 @@ object DemoRoutes : Routes<Destination> {
         return when (val path = location.substringBefore('#').substringBefore('?')) {
             "/" -> Destination.Home
             "/features" -> Destination.Features
+            "/settings" -> Destination.Settings
             else -> Destination.Feature.entries.find {
                 location(it) == path
             } ?: Destination.NotFound(path)
