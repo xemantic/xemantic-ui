@@ -18,12 +18,16 @@ package com.xemantic.ui.demo.common
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 
 /**
  * A text written a sentence, or a clause, per line, shown as the single paragraph it is:
  * Compose breaks a line at each line break of a text, where HTML takes it for a space.
  */
 @Composable
-fun Paragraph(text: String) { // TODO to be removed once we have markanhywhere parser
-    Text(text.replace('\n', ' '))
+fun Paragraph(
+    text: String,
+    modifier: Modifier = Modifier
+) { // TODO to be removed once we have markanhywhere parser
+    Text(text.replace('\n', ' '), modifier)
 }
