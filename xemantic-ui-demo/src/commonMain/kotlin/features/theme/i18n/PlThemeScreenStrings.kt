@@ -20,9 +20,10 @@ import com.xemantic.ui.demo.features.theme.ThemeScreenStrings
 
 val plThemeScreenStrings = ThemeScreenStrings(
     `On the web` = """
-        Przycisk u góry każdego ekranu jest dodany przez `themeSwitcher(viewModel)`.
-        Pokazuje ikonę motywu, na który przełącza.
-        W wąskim oknie szuflada przycisku menu ma jeszcze jeden,
+        Element u dołu paska nawigacji jest dodany przez `themeSwitcherRailItem(viewModel)`.
+        Pokazuje ikonę motywu, na który przełącza, a obok niej nazwę tego motywu, gdy pasek jest rozwinięty.
+        W wąskim oknie przycisk u góry każdego ekranu jest dodany przez `themeSwitcher(viewModel)`,
+        a szuflada przycisku menu ma jeszcze jeden,
         dodany przez `themeSwitcherItem(viewModel)`,
         element jej listy pokazujący także nazwę tego motywu.
         

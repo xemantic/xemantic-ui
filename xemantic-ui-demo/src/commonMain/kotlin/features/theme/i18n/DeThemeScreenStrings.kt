@@ -20,9 +20,10 @@ import com.xemantic.ui.demo.features.theme.ThemeScreenStrings
 
 val deThemeScreenStrings = ThemeScreenStrings(
     `On the web` = """
-        Die Schaltfläche oben auf jedem Bildschirm wird von `themeSwitcher(viewModel)` hinzugefügt.
-        Sie zeigt das Symbol des Designs, zu dem sie wechselt.
-        In einem schmalen Fenster hat die Schublade der Menüschaltfläche eine weitere,
+        Der Eintrag unten in der Navigationsleiste wird von `themeSwitcherRailItem(viewModel)` hinzugefügt.
+        Er zeigt das Symbol des Designs, zu dem er wechselt, und daneben dessen Namen, sobald die Leiste ausgeklappt ist.
+        In einem schmalen Fenster wird die Schaltfläche oben auf jedem Bildschirm von `themeSwitcher(viewModel)` hinzugefügt,
+        und die Schublade der Menüschaltfläche hat eine weitere,
         hinzugefügt von `themeSwitcherItem(viewModel)`,
         einen Eintrag ihrer Liste, der auch den Namen dieses Designs zeigt.
         

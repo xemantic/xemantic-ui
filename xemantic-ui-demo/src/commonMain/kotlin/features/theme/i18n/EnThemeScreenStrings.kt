@@ -20,9 +20,10 @@ import com.xemantic.ui.demo.features.theme.ThemeScreenStrings
 
 val enThemeScreenStrings = ThemeScreenStrings(
     `On the web` = """
-        The button at the top of each screen is added by `themeSwitcher(viewModel)`.
-        It shows the icon of the theme it switches to.
-        In a narrow window the drawer of the menu button has one more,
+        The item at the bottom of the navigation rail is added by `themeSwitcherRailItem(viewModel)`.
+        It shows the icon of the theme it switches to, and the name of that theme next to it once the rail is expanded.
+        In a narrow window the button at the top of each screen is added by `themeSwitcher(viewModel)`,
+        and the drawer of the menu button has one more,
         added by `themeSwitcherItem(viewModel)`,
         an item of its list showing also the name of that theme.
         
