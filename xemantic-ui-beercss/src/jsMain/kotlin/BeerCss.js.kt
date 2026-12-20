@@ -66,7 +66,7 @@ private external object SettingsTheme
  * which a style sheet does not have.
  *
  * The bundler has the style sheets in the order they are imported in, which is not the one of BeerCSS, and its cascade:
- * the `beercss-order` plugin of webpack puts them back in order.
+ * the `beercss-order` plugin of webpack, set up by the `com.xemantic.ui` gradle plugin, puts them back in order.
  */
 @Suppress("UNUSED_EXPRESSION")
 public fun beerCssSettings() {
