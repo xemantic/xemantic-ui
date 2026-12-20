@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <!-- a card, and what stands on it -->
+  <rect x="36" y="30" width="248" height="120" rx="14" fill-opacity=".08"/>
+  <rect x="36" y="30" width="248" height="120" rx="14" fill="none" stroke="#000" stroke-width="4"/>
+  <!-- the colors of the theme, each less of it -->
+  <rect x="56" y="50" width="44" height="32" rx="8"/>
+  <rect x="110" y="50" width="44" height="32" rx="8" fill-opacity=".7"/>
+  <rect x="164" y="50" width="44" height="32" rx="8" fill-opacity=".4"/>
+  <rect x="218" y="50" width="44" height="32" rx="8" fill-opacity=".2"/>
+  <!-- the buttons: a filled one, and an outlined one -->
+  <rect x="56" y="100" width="96" height="30" rx="15"/>
+  <rect x="166" y="100" width="96" height="30" rx="15" fill="none" stroke="#000" stroke-width="3" stroke-opacity=".7"/>
+</svg>
