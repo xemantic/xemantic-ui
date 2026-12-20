@@ -1,22 +1,8 @@
-public abstract class com/xemantic/ui/gradle/BeerCssModulesTask : org/gradle/api/DefaultTask {
+public abstract class com/xemantic/ui/gradle/CollectComponentStyles : org/gradle/api/DefaultTask {
 	public fun <init> ()V
+	public final fun collect ()V
 	public abstract fun getComponents ()Lorg/gradle/api/file/ConfigurableFileCollection;
-	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
-	protected final fun getModulesInUse ()Ljava/util/List;
-}
-
-public abstract class com/xemantic/ui/gradle/GenerateBeerCss : com/xemantic/ui/gradle/BeerCssModulesTask {
-	public fun <init> ()V
-	public final fun generate ()V
-	public abstract fun getCdn ()Lorg/gradle/api/provider/Property;
-	public abstract fun getCss ()Lorg/gradle/api/file/RegularFileProperty;
-	public abstract fun getVersion ()Lorg/gradle/api/provider/Property;
-}
-
-public abstract class com/xemantic/ui/gradle/GenerateBeerCssImports : com/xemantic/ui/gradle/BeerCssModulesTask {
-	public fun <init> ()V
-	public final fun generate ()V
-	public abstract fun getCss ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getStyles ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
 public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbols : org/gradle/api/DefaultTask {
@@ -28,6 +14,22 @@ public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbols : org/gradl
 	public abstract fun getFontsApi ()Lorg/gradle/api/provider/Property;
 	public abstract fun getIcons ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getStyle ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/xemantic/ui/gradle/GenerateTranslations : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getDefaultLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrings ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getTranslations ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/xemantic/ui/gradle/GenerateWebpackConfig : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getConfigDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getConfigs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getScripts ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
 public final class com/xemantic/ui/gradle/XemanticUiPlugin : org/gradle/api/Plugin {

@@ -7,31 +7,54 @@
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.ui:xemantic-ui-navigation>
-final enum class com.xemantic.ui.navigation/Presence : kotlin/Enum<com.xemantic.ui.navigation/Presence> { // com.xemantic.ui.navigation/Presence|null[0]
-    enum entry AT // com.xemantic.ui.navigation/Presence.AT|null[0]
-    enum entry BELOW // com.xemantic.ui.navigation/Presence.BELOW|null[0]
+final enum class com.xemantic.ui.navigation/NavigationTransition : kotlin/Enum<com.xemantic.ui.navigation/NavigationTransition> { // com.xemantic.ui.navigation/NavigationTransition|null[0]
+    enum entry BACKWARD // com.xemantic.ui.navigation/NavigationTransition.BACKWARD|null[0]
+    enum entry FORWARD // com.xemantic.ui.navigation/NavigationTransition.FORWARD|null[0]
+    enum entry TOP_LEVEL // com.xemantic.ui.navigation/NavigationTransition.TOP_LEVEL|null[0]
 
-    final val entries // com.xemantic.ui.navigation/Presence.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.ui.navigation/Presence> // com.xemantic.ui.navigation/Presence.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val entries // com.xemantic.ui.navigation/NavigationTransition.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.ui.navigation/NavigationTransition> // com.xemantic.ui.navigation/NavigationTransition.entries.<get-entries>|<get-entries>#static(){}[0]
 
-    final fun valueOf(kotlin/String): com.xemantic.ui.navigation/Presence // com.xemantic.ui.navigation/Presence.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.xemantic.ui.navigation/Presence> // com.xemantic.ui.navigation/Presence.values|values#static(){}[0]
+    final fun valueOf(kotlin/String): com.xemantic.ui.navigation/NavigationTransition // com.xemantic.ui.navigation/NavigationTransition.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.xemantic.ui.navigation/NavigationTransition> // com.xemantic.ui.navigation/NavigationTransition.values|values#static(){}[0]
 }
 
-final class com.xemantic.ui.navigation/Destination { // com.xemantic.ui.navigation/Destination|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // com.xemantic.ui.navigation/Destination.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+final class <#A: kotlin/Any> com.xemantic.ui.navigation/NavigationItem { // com.xemantic.ui.navigation/NavigationItem|null[0]
+    constructor <init>(#A, kotlin/String, kotlin/String) // com.xemantic.ui.navigation/NavigationItem.<init>|<init>(1:0;kotlin.String;kotlin.String){}[0]
 
-    final val href // com.xemantic.ui.navigation/Destination.href|{}href[0]
-        final fun <get-href>(): kotlin/String // com.xemantic.ui.navigation/Destination.href.<get-href>|<get-href>(){}[0]
-    final val icon // com.xemantic.ui.navigation/Destination.icon|{}icon[0]
-        final fun <get-icon>(): kotlin/String // com.xemantic.ui.navigation/Destination.icon.<get-icon>|<get-icon>(){}[0]
-    final val label // com.xemantic.ui.navigation/Destination.label|{}label[0]
-        final fun <get-label>(): kotlin/String // com.xemantic.ui.navigation/Destination.label.<get-label>|<get-label>(){}[0]
+    final val destination // com.xemantic.ui.navigation/NavigationItem.destination|{}destination[0]
+        final fun <get-destination>(): #A // com.xemantic.ui.navigation/NavigationItem.destination.<get-destination>|<get-destination>(){}[0]
+    final val icon // com.xemantic.ui.navigation/NavigationItem.icon|{}icon[0]
+        final fun <get-icon>(): kotlin/String // com.xemantic.ui.navigation/NavigationItem.icon.<get-icon>|<get-icon>(){}[0]
+    final val label // com.xemantic.ui.navigation/NavigationItem.label|{}label[0]
+        final fun <get-label>(): kotlin/String // com.xemantic.ui.navigation/NavigationItem.label.<get-label>|<get-label>(){}[0]
+}
+
+final class <#A: kotlin/Any> com.xemantic.ui.navigation/NavigationViewModel { // com.xemantic.ui.navigation/NavigationViewModel|null[0]
+    constructor <init>(kotlin.collections/List<com.xemantic.ui.navigation/NavigationItem<#A>>, com.xemantic.ui.storage/LocalStorage, #A = ..., kotlin/Boolean = ..., kotlin/String = ..., kotlin/Function1<#A, #A> = ...) // com.xemantic.ui.navigation/NavigationViewModel.<init>|<init>(kotlin.collections.List<com.xemantic.ui.navigation.NavigationItem<1:0>>;com.xemantic.ui.storage.LocalStorage;1:0;kotlin.Boolean;kotlin.String;kotlin.Function1<1:0,1:0>){}[0]
+
+    final val destination // com.xemantic.ui.navigation/NavigationViewModel.destination|{}destination[0]
+        final fun <get-destination>(): kotlinx.coroutines.flow/StateFlow<#A> // com.xemantic.ui.navigation/NavigationViewModel.destination.<get-destination>|<get-destination>(){}[0]
+    final val expanded // com.xemantic.ui.navigation/NavigationViewModel.expanded|{}expanded[0]
+        final fun <get-expanded>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // com.xemantic.ui.navigation/NavigationViewModel.expanded.<get-expanded>|<get-expanded>(){}[0]
+    final val items // com.xemantic.ui.navigation/NavigationViewModel.items|{}items[0]
+        final fun <get-items>(): kotlin.collections/List<com.xemantic.ui.navigation/NavigationItem<#A>> // com.xemantic.ui.navigation/NavigationViewModel.items.<get-items>|<get-items>(){}[0]
+
+    final fun active(com.xemantic.ui.navigation/NavigationItem<#A>, #A = ...): kotlin/Boolean // com.xemantic.ui.navigation/NavigationViewModel.active|active(com.xemantic.ui.navigation.NavigationItem<1:0>;1:0){}[0]
+    final fun collapse() // com.xemantic.ui.navigation/NavigationViewModel.collapse|collapse(){}[0]
+    final fun expand() // com.xemantic.ui.navigation/NavigationViewModel.expand|expand(){}[0]
+    final fun navigate(#A) // com.xemantic.ui.navigation/NavigationViewModel.navigate|navigate(1:0){}[0]
+    final fun navigateUp() // com.xemantic.ui.navigation/NavigationViewModel.navigateUp|navigateUp(){}[0]
+    final fun parent(#A = ...): #A? // com.xemantic.ui.navigation/NavigationViewModel.parent|parent(1:0){}[0]
+    final fun toggleExpanded() // com.xemantic.ui.navigation/NavigationViewModel.toggleExpanded|toggleExpanded(){}[0]
+    final fun transition(#A, #A): com.xemantic.ui.navigation/NavigationTransition // com.xemantic.ui.navigation/NavigationViewModel.transition|transition(1:0;1:0){}[0]
 }
 
 final class com.xemantic.ui.navigation/NavigationStrings { // com.xemantic.ui.navigation/NavigationStrings|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // com.xemantic.ui.navigation/NavigationStrings.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String) // com.xemantic.ui.navigation/NavigationStrings.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
 
+    final val Back // com.xemantic.ui.navigation/NavigationStrings.Back|{}Back[0]
+        final fun <get-Back>(): kotlin/String // com.xemantic.ui.navigation/NavigationStrings.Back.<get-Back>|<get-Back>(){}[0]
     final val Close menu // com.xemantic.ui.navigation/NavigationStrings.Close menu|{}Close menu[0]
         final fun <get-Close menu>(): kotlin/String // com.xemantic.ui.navigation/NavigationStrings.Close menu.<get-Close menu>|<get-Close menu>(){}[0]
     final val Main navigation // com.xemantic.ui.navigation/NavigationStrings.Main navigation|{}Main navigation[0]
@@ -40,24 +63,6 @@ final class com.xemantic.ui.navigation/NavigationStrings { // com.xemantic.ui.na
         final fun <get-Menu>(): kotlin/String // com.xemantic.ui.navigation/NavigationStrings.Menu.<get-Menu>|<get-Menu>(){}[0]
 
     final object Companion // com.xemantic.ui.navigation/NavigationStrings.Companion|null[0]
-}
-
-final class com.xemantic.ui.navigation/NavigationViewModel { // com.xemantic.ui.navigation/NavigationViewModel|null[0]
-    constructor <init>(kotlin.collections/List<com.xemantic.ui.navigation/Destination>, com.xemantic.ui.storage/LocalStorage, kotlin/String = ..., kotlin/Boolean = ..., kotlin/String = ...) // com.xemantic.ui.navigation/NavigationViewModel.<init>|<init>(kotlin.collections.List<com.xemantic.ui.navigation.Destination>;com.xemantic.ui.storage.LocalStorage;kotlin.String;kotlin.Boolean;kotlin.String){}[0]
-
-    final val destinations // com.xemantic.ui.navigation/NavigationViewModel.destinations|{}destinations[0]
-        final fun <get-destinations>(): kotlin.collections/List<com.xemantic.ui.navigation/Destination> // com.xemantic.ui.navigation/NavigationViewModel.destinations.<get-destinations>|<get-destinations>(){}[0]
-    final val expanded // com.xemantic.ui.navigation/NavigationViewModel.expanded|{}expanded[0]
-        final fun <get-expanded>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // com.xemantic.ui.navigation/NavigationViewModel.expanded.<get-expanded>|<get-expanded>(){}[0]
-    final val location // com.xemantic.ui.navigation/NavigationViewModel.location|{}location[0]
-        final fun <get-location>(): kotlinx.coroutines.flow/StateFlow<kotlin/String> // com.xemantic.ui.navigation/NavigationViewModel.location.<get-location>|<get-location>(){}[0]
-
-    final fun collapse() // com.xemantic.ui.navigation/NavigationViewModel.collapse|collapse(){}[0]
-    final fun expand() // com.xemantic.ui.navigation/NavigationViewModel.expand|expand(){}[0]
-    final fun navigate(com.xemantic.ui.navigation/Destination) // com.xemantic.ui.navigation/NavigationViewModel.navigate|navigate(com.xemantic.ui.navigation.Destination){}[0]
-    final fun navigate(kotlin/String) // com.xemantic.ui.navigation/NavigationViewModel.navigate|navigate(kotlin.String){}[0]
-    final fun presence(com.xemantic.ui.navigation/Destination): com.xemantic.ui.navigation/Presence? // com.xemantic.ui.navigation/NavigationViewModel.presence|presence(com.xemantic.ui.navigation.Destination){}[0]
-    final fun toggleExpanded() // com.xemantic.ui.navigation/NavigationViewModel.toggleExpanded|toggleExpanded(){}[0]
 }
 
 final val com.xemantic.ui.navigation.i18n/deNavigationStrings // com.xemantic.ui.navigation.i18n/deNavigationStrings|{}deNavigationStrings[0]
@@ -69,10 +74,8 @@ final val com.xemantic.ui.navigation.i18n/plNavigationStrings // com.xemantic.ui
 final val com.xemantic.ui.navigation.i18n/translations // com.xemantic.ui.navigation.i18n/translations|@com.xemantic.ui.navigation.NavigationStrings.Companion{}translations[0]
     final fun (com.xemantic.ui.navigation/NavigationStrings.Companion).<get-translations>(): com.xemantic.ui.i18n/Translations<com.xemantic.ui.navigation/NavigationStrings> // com.xemantic.ui.navigation.i18n/translations.<get-translations>|<get-translations>@com.xemantic.ui.navigation.NavigationStrings.Companion(){}[0]
 
-final fun (com.xemantic.ui.navigation/Destination).com.xemantic.ui.navigation/presence(kotlin/String): com.xemantic.ui.navigation/Presence? // com.xemantic.ui.navigation/presence|presence@com.xemantic.ui.navigation.Destination(kotlin.String){}[0]
-
 // Targets: [ios]
-final val com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop // com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop|#static{}com_xemantic_ui_navigation_Destination$stableprop[0]
+final val com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationItem$stableprop // com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationItem$stableprop|#static{}com_xemantic_ui_navigation_NavigationItem$stableprop[0]
 
 // Targets: [ios]
 final val com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationStrings$stableprop // com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationStrings$stableprop|#static{}com_xemantic_ui_navigation_NavigationStrings$stableprop[0]
@@ -81,16 +84,25 @@ final val com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationString
 final val com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationViewModel$stableprop // com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationViewModel$stableprop|#static{}com_xemantic_ui_navigation_NavigationViewModel$stableprop[0]
 
 // Targets: [ios]
-final fun com.xemantic.ui.navigation/Navigation(com.xemantic.ui.navigation/NavigationViewModel, kotlin/Function3<com.xemantic.ui.navigation/Destination, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.ui/Modifier?, com.xemantic.ui.navigation/NavigationStrings?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.navigation/Navigation|Navigation(com.xemantic.ui.navigation.NavigationViewModel;kotlin.Function3<com.xemantic.ui.navigation.Destination,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.ui.Modifier?;com.xemantic.ui.navigation.NavigationStrings?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun <#A: kotlin/Any> com.xemantic.ui.navigation/Navigation(com.xemantic.ui.navigation/NavigationViewModel<#A>, kotlin/Function4<kotlin/String, kotlin/Boolean, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.ui/Modifier?, com.xemantic.ui.navigation/NavigationStrings?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function1<#A, kotlin/String>?, kotlin/Function4<#A, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, androidx.compose.ui.unit/Dp, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function3<androidx.compose.foundation.layout/ColumnScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // com.xemantic.ui.navigation/Navigation|Navigation(com.xemantic.ui.navigation.NavigationViewModel<0:0>;kotlin.Function4<kotlin.String,kotlin.Boolean,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.ui.Modifier?;com.xemantic.ui.navigation.NavigationStrings?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function1<0:0,kotlin.String>?;kotlin.Function4<0:0,kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;androidx.compose.ui.unit.Dp;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function3<androidx.compose.foundation.layout.ColumnScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){0§<kotlin.Any>}[0]
 
 // Targets: [ios]
-final fun com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop_getter(): kotlin/Int // com.xemantic.ui.navigation/com_xemantic_ui_navigation_Destination$stableprop_getter|com_xemantic_ui_navigation_Destination$stableprop_getter(){}[0]
+final fun com.xemantic.ui.navigation/NavigationRailAction(kotlin/Boolean, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.navigation/NavigationRailAction|NavigationRailAction(kotlin.Boolean;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationItem$stableprop_getter(): kotlin/Int // com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationItem$stableprop_getter|com_xemantic_ui_navigation_NavigationItem$stableprop_getter(){}[0]
 
 // Targets: [ios]
 final fun com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationStrings$stableprop_getter(): kotlin/Int // com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationStrings$stableprop_getter|com_xemantic_ui_navigation_NavigationStrings$stableprop_getter(){}[0]
 
 // Targets: [ios]
 final fun com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationViewModel$stableprop_getter(): kotlin/Int // com.xemantic.ui.navigation/com_xemantic_ui_navigation_NavigationViewModel$stableprop_getter|com_xemantic_ui_navigation_NavigationViewModel$stableprop_getter(){}[0]
+
+// Targets: [js]
+abstract interface <#A: kotlin/Any> com.xemantic.ui.navigation/Routes { // com.xemantic.ui.navigation/Routes|null[0]
+    abstract fun destination(kotlin/String): #A // com.xemantic.ui.navigation/Routes.destination|destination(kotlin.String){}[0]
+    abstract fun location(#A): kotlin/String // com.xemantic.ui.navigation/Routes.location|location(1:0){}[0]
+}
 
 // Targets: [js]
 final class com.xemantic.ui.navigation/Navigation { // com.xemantic.ui.navigation/Navigation|null[0]
@@ -103,10 +115,13 @@ final class com.xemantic.ui.navigation/Navigation { // com.xemantic.ui.navigatio
 }
 
 // Targets: [js]
-final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.navigation/navigation(com.xemantic.ui.navigation/NavigationViewModel, kotlinx.coroutines/CoroutineScope, com.xemantic.ui.navigation/NavigationStrings = ..., kotlin/String = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLElement>, kotlin/Unit>? = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLUListElement>, kotlin/Unit>? = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlin/Unit> = ...): com.xemantic.ui.navigation/Navigation // com.xemantic.ui.navigation/navigation|navigation@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.navigation.NavigationViewModel;kotlinx.coroutines.CoroutineScope;com.xemantic.ui.navigation.NavigationStrings;kotlin.String;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLElement>,kotlin.Unit>?;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLUListElement>,kotlin.Unit>?;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlin.Unit>){}[0]
+final fun <#A: kotlin/Any> (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.navigation/navigation(com.xemantic.ui.navigation/NavigationViewModel<#A>, com.xemantic.ui.navigation/Routes<#A>, kotlinx.coroutines/CoroutineScope, com.xemantic.ui.navigation/NavigationStrings = ..., kotlin/String = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLElement>, kotlin/Unit>? = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLElement>, kotlin/Unit>? = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<org.w3c.dom/HTMLUListElement>, kotlin/Unit>? = ..., kotlin/Function1<#A, kotlin/String> = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlin/Unit> = ...): com.xemantic.ui.navigation/Navigation // com.xemantic.ui.navigation/navigation|navigation@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.navigation.NavigationViewModel<0:0>;com.xemantic.ui.navigation.Routes<0:0>;kotlinx.coroutines.CoroutineScope;com.xemantic.ui.navigation.NavigationStrings;kotlin.String;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLElement>,kotlin.Unit>?;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLElement>,kotlin.Unit>?;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<org.w3c.dom.HTMLUListElement>,kotlin.Unit>?;kotlin.Function1<0:0,kotlin.String>;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlin.Unit>){0§<kotlin.Any>}[0]
 
 // Targets: [js]
-final fun (com.xemantic.ui.navigation/NavigationViewModel).com.xemantic.ui.navigation/router(kotlinx.coroutines/CoroutineScope, org.w3c.dom/Window = ...): com.xemantic.ui.router/Router // com.xemantic.ui.navigation/router|router@com.xemantic.ui.navigation.NavigationViewModel(kotlinx.coroutines.CoroutineScope;org.w3c.dom.Window){}[0]
+final fun <#A: kotlin/Any> (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.navigation/screens(com.xemantic.ui.navigation/NavigationViewModel<#A>, kotlinx.coroutines/CoroutineScope, kotlin/Function3<com.xemantic.kotlin.js.dom/NodeBuilder<*>, #A, kotlinx.coroutines/CoroutineScope, kotlin/Unit>) // com.xemantic.ui.navigation/screens|screens@com.xemantic.kotlin.js.dom.NodeBuilder<*>(com.xemantic.ui.navigation.NavigationViewModel<0:0>;kotlinx.coroutines.CoroutineScope;kotlin.Function3<com.xemantic.kotlin.js.dom.NodeBuilder<*>,0:0,kotlinx.coroutines.CoroutineScope,kotlin.Unit>){0§<kotlin.Any>}[0]
 
 // Targets: [js]
-final fun com.xemantic.ui.navigation/browserNavigationViewModel(kotlin.collections/List<com.xemantic.ui.navigation/Destination>, com.xemantic.ui.storage/LocalStorage = ...): com.xemantic.ui.navigation/NavigationViewModel // com.xemantic.ui.navigation/browserNavigationViewModel|browserNavigationViewModel(kotlin.collections.List<com.xemantic.ui.navigation.Destination>;com.xemantic.ui.storage.LocalStorage){}[0]
+final fun <#A: kotlin/Any> (com.xemantic.ui.navigation/NavigationViewModel<#A>).com.xemantic.ui.navigation/router(com.xemantic.ui.navigation/Routes<#A>, kotlinx.coroutines/CoroutineScope, org.w3c.dom/Window = ...): com.xemantic.ui.router/Router // com.xemantic.ui.navigation/router|router@com.xemantic.ui.navigation.NavigationViewModel<0:0>(com.xemantic.ui.navigation.Routes<0:0>;kotlinx.coroutines.CoroutineScope;org.w3c.dom.Window){0§<kotlin.Any>}[0]
+
+// Targets: [js]
+final fun <#A: kotlin/Any> com.xemantic.ui.navigation/browserNavigationViewModel(kotlin.collections/List<com.xemantic.ui.navigation/NavigationItem<#A>>, com.xemantic.ui.navigation/Routes<#A>, com.xemantic.ui.storage/LocalStorage = ..., kotlin/Function1<#A, #A> = ...): com.xemantic.ui.navigation/NavigationViewModel<#A> // com.xemantic.ui.navigation/browserNavigationViewModel|browserNavigationViewModel(kotlin.collections.List<com.xemantic.ui.navigation.NavigationItem<0:0>>;com.xemantic.ui.navigation.Routes<0:0>;com.xemantic.ui.storage.LocalStorage;kotlin.Function1<0:0,0:0>){0§<kotlin.Any>}[0]

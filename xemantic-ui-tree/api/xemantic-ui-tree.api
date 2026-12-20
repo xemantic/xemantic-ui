@@ -8,3 +8,21 @@ public final class com/xemantic/ui/tree/Expandable {
 	public final fun toggle ()V
 }
 
+public abstract interface class com/xemantic/ui/tree/TreeNodeViewModel {
+	public fun getChildren ()Ljava/util/List;
+	public fun getExpandable ()Lcom/xemantic/ui/tree/Expandable;
+}
+
+public final class com/xemantic/ui/tree/TreeNodeViewModel$DefaultImpls {
+	public static fun getChildren (Lcom/xemantic/ui/tree/TreeNodeViewModel;)Ljava/util/List;
+	public static fun getExpandable (Lcom/xemantic/ui/tree/TreeNodeViewModel;)Lcom/xemantic/ui/tree/Expandable;
+}
+
+public final class com/xemantic/ui/tree/TreeNodeViewModelKt {
+	public static final fun collapseAll (Lcom/xemantic/ui/tree/TreeNodeViewModel;)V
+	public static final fun expandAll (Lcom/xemantic/ui/tree/TreeNodeViewModel;)V
+	public static final fun getAllExpanded (Lcom/xemantic/ui/tree/TreeNodeViewModel;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun getDescendants (Lcom/xemantic/ui/tree/TreeNodeViewModel;)Lkotlin/sequences/Sequence;
+	public static final fun toggleAll (Lcom/xemantic/ui/tree/TreeNodeViewModel;)V
+}
+

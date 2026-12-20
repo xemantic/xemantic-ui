@@ -6,6 +6,13 @@
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.ui:xemantic-ui-tree>
+abstract interface com.xemantic.ui.tree/TreeNodeViewModel { // com.xemantic.ui.tree/TreeNodeViewModel|null[0]
+    open val children // com.xemantic.ui.tree/TreeNodeViewModel.children|{}children[0]
+        open fun <get-children>(): kotlin.collections/List<com.xemantic.ui.tree/TreeNodeViewModel> // com.xemantic.ui.tree/TreeNodeViewModel.children.<get-children>|<get-children>(){}[0]
+    open val expandable // com.xemantic.ui.tree/TreeNodeViewModel.expandable|{}expandable[0]
+        open fun <get-expandable>(): com.xemantic.ui.tree/Expandable? // com.xemantic.ui.tree/TreeNodeViewModel.expandable.<get-expandable>|<get-expandable>(){}[0]
+}
+
 final class com.xemantic.ui.tree/Expandable { // com.xemantic.ui.tree/Expandable|null[0]
     constructor <init>(kotlin/Boolean = ...) // com.xemantic.ui.tree/Expandable.<init>|<init>(kotlin.Boolean){}[0]
 
@@ -16,6 +23,15 @@ final class com.xemantic.ui.tree/Expandable { // com.xemantic.ui.tree/Expandable
     final fun expand() // com.xemantic.ui.tree/Expandable.expand|expand(){}[0]
     final fun toggle() // com.xemantic.ui.tree/Expandable.toggle|toggle(){}[0]
 }
+
+final val com.xemantic.ui.tree/allExpanded // com.xemantic.ui.tree/allExpanded|@com.xemantic.ui.tree.TreeNodeViewModel{}allExpanded[0]
+    final fun (com.xemantic.ui.tree/TreeNodeViewModel).<get-allExpanded>(): kotlinx.coroutines.flow/Flow<kotlin/Boolean> // com.xemantic.ui.tree/allExpanded.<get-allExpanded>|<get-allExpanded>@com.xemantic.ui.tree.TreeNodeViewModel(){}[0]
+final val com.xemantic.ui.tree/descendants // com.xemantic.ui.tree/descendants|@com.xemantic.ui.tree.TreeNodeViewModel{}descendants[0]
+    final fun (com.xemantic.ui.tree/TreeNodeViewModel).<get-descendants>(): kotlin.sequences/Sequence<com.xemantic.ui.tree/TreeNodeViewModel> // com.xemantic.ui.tree/descendants.<get-descendants>|<get-descendants>@com.xemantic.ui.tree.TreeNodeViewModel(){}[0]
+
+final fun (com.xemantic.ui.tree/TreeNodeViewModel).com.xemantic.ui.tree/collapseAll() // com.xemantic.ui.tree/collapseAll|collapseAll@com.xemantic.ui.tree.TreeNodeViewModel(){}[0]
+final fun (com.xemantic.ui.tree/TreeNodeViewModel).com.xemantic.ui.tree/expandAll() // com.xemantic.ui.tree/expandAll|expandAll@com.xemantic.ui.tree.TreeNodeViewModel(){}[0]
+final fun (com.xemantic.ui.tree/TreeNodeViewModel).com.xemantic.ui.tree/toggleAll() // com.xemantic.ui.tree/toggleAll|toggleAll@com.xemantic.ui.tree.TreeNodeViewModel(){}[0]
 
 // Targets: [js]
 final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.tree/treeNode(kotlinx.coroutines/CoroutineScope, com.xemantic.ui.tree/Expandable? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlin/Unit>, kotlin/Function1<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlin/Unit>? = ..., kotlin/Function2<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlinx.coroutines/CoroutineScope, kotlin/Unit>? = ..., kotlin/Function2<com.xemantic.kotlin.js.dom/NodeBuilder<*>, kotlinx.coroutines/CoroutineScope, kotlin/Unit>? = ...): org.w3c.dom/HTMLElement // com.xemantic.ui.tree/treeNode|treeNode@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlinx.coroutines.CoroutineScope;com.xemantic.ui.tree.Expandable?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlin.Unit>;kotlin.Function1<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlin.Unit>?;kotlin.Function2<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlinx.coroutines.CoroutineScope,kotlin.Unit>?;kotlin.Function2<com.xemantic.kotlin.js.dom.NodeBuilder<*>,kotlinx.coroutines.CoroutineScope,kotlin.Unit>?){}[0]
