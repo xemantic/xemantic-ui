@@ -45,7 +45,10 @@ sealed interface Destination {
         THEME,
 
         /** xemantic-ui-tree: a tree to unroll, on the web. */
-        TREE
+        TREE,
+
+        /** xemantic-ui-beercss: the colors of the theme, and the elements made of them, on the web. */
+        BEERCSS
 
     }
 
@@ -93,6 +96,7 @@ fun Destination.title(
     Destination.Feature.NAVIGATION -> strings.Navigation
     Destination.Feature.THEME -> strings.Theme
     Destination.Feature.TREE -> strings.Tree
+    Destination.Feature.BEERCSS -> strings.BeerCSS
     is Destination.NotFound -> strings.`Not found`
 }
 
@@ -108,5 +112,6 @@ fun Destination.description(
     Destination.Feature.NAVIGATION -> strings.`Navigation description`
     Destination.Feature.THEME -> strings.`Theme description`
     Destination.Feature.TREE -> strings.`Tree description`
+    Destination.Feature.BEERCSS -> strings.`BeerCSS description`
     is Destination.NotFound -> strings.`There is nothing at`(path)
 }
