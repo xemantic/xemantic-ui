@@ -24,7 +24,7 @@ import com.xemantic.ui.navigation.NavigationItem
  */
 sealed interface Destination {
 
-    /** Where the demo starts, leading to the other sections. */
+    /** Where the demo starts: what it is, and the way to its repository. */
     data object Home : Destination
 
     /** The features, each on a screen of its own below this one, see [Feature]. */
