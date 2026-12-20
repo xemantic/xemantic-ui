@@ -24,30 +24,39 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.xemantic.ui.navigation.NavigationViewModel
 
 /**
- * The locations the user went through, the last of them being where they are:
+ * The destinations the user went through, the last of them being where they are:
  * what the history of the browser is to the web demo, kept here for Navigation 3 to display, and to go back through.
- * It follows the [navigation]: each location the user moves to is added on top.
+ * It follows the [navigation]: each destination the user moves to is added on top,
+ * unless the user moves up to the one they came down from, which is taken off instead, as when going back.
  */
 @Composable
-fun rememberBackStack(
-    navigation: NavigationViewModel
-): SnapshotStateList<String> {
-    val backStack = remember(navigation) { mutableStateListOf(navigation.location.value) }
+fun <D : Any> rememberBackStack(
+    navigation: NavigationViewModel<D>
+): SnapshotStateList<D> {
+    val backStack = remember(navigation) { mutableStateListOf(navigation.destination.value) }
     LaunchedEffect(navigation, backStack) {
-        navigation.location.collect { location ->
-            // the location gone back to is on top already
-            if (backStack.last() != location) backStack += location
+        navigation.destination.collect { destination ->
+            when {
+                // the destination gone back to is on top already
+                backStack.last() == destination -> {}
+                // going up to where the user came down from, as the back arrow does, is going back there:
+                // not one more destination to go back through
+                backStack.size > 1
+                        && backStack[backStack.lastIndex - 1] == destination
+                        && navigation.parent(backStack.last()) == destination -> backStack.removeAt(backStack.lastIndex)
+                else -> backStack += destination
+            }
         }
     }
     return backStack
 }
 
 /**
- * Goes back to the location before the current one, and moves the [navigation] there,
- * unless the user is at the first location, where there is nowhere to go back to.
+ * Goes back to the destination before the current one, and moves the [navigation] there,
+ * unless the user is at the first one, where there is nowhere to go back to.
  */
-fun SnapshotStateList<String>.back(
-    navigation: NavigationViewModel
+fun <D : Any> SnapshotStateList<D>.back(
+    navigation: NavigationViewModel<D>
 ) {
     if (size > 1) {
         removeAt(lastIndex)

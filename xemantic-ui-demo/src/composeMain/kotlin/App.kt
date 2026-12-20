@@ -16,20 +16,20 @@
 
 package com.xemantic.ui.demo
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,12 +40,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
@@ -57,7 +53,6 @@ import com.xemantic.ui.demo.features.TimeScreen
 import com.xemantic.ui.demo.home.HomeScreen
 import com.xemantic.ui.demo.i18n.translations
 import com.xemantic.ui.i18n.pickLanguage
-import com.xemantic.ui.navigation.Destination
 import com.xemantic.ui.navigation.Navigation
 import com.xemantic.ui.navigation.NavigationStrings
 import com.xemantic.ui.navigation.NavigationViewModel
@@ -65,13 +60,16 @@ import com.xemantic.ui.navigation.i18n.translations
 import com.xemantic.ui.storage.LocalStorage
 import com.xemantic.ui.storage.localStorage
 import com.xemantic.ui.theme.Theme
-import com.xemantic.ui.theme.ThemeSwitcher
+import com.xemantic.ui.theme.ThemeSwitcherItem
+import com.xemantic.ui.theme.ThemeSwitcherRailItem
 import com.xemantic.ui.theme.ThemeViewModel
+import com.xemantic.ui.theme.animateColorScheme
+import com.xemantic.ui.theme.preferred
 import com.xemantic.ui.theme.ThemeStrings
 import com.xemantic.ui.theme.i18n.translations
 
 /**
- * The demo made of Compose components: the same screens as on the web, at the same locations.
+ * The demo made of Compose components: the same screens as on the web, of the same destinations.
  *
  * @param storage where the choices of the user are kept: the preferences on the desktop, the user defaults on iOS.
  * @param language the language the demo is shown in: the one the user prefers the most, of the ones it is translated to.
@@ -84,40 +82,75 @@ fun App(
     language: String = remember { pickLanguage(supported = DemoStrings.translations.languages) }
 ) {
     // xemantic-ui-theme: the theme chosen before, or the one the system prefers
-    val preferred = if (isSystemInDarkTheme()) Theme.DARK else Theme.LIGHT
+    val preferred = Theme.preferred
     val themeViewModel = remember(storage) { ThemeViewModel(preferred, storage) }
     val theme by themeViewModel.theme.collectAsState()
 
     val strings = DemoStrings.translations[language]
 
-    // xemantic-ui-navigation: where the user is, at home at first
+    // xemantic-ui-navigation: what the user chooses from, and where the user is, at home at first
     val navigation = remember(strings, storage) {
-        NavigationViewModel(Screen.destinations(strings), storage)
+        NavigationViewModel(Destination.items(strings), storage, category = Destination::category)
     }
 
+    val colors = if (theme == Theme.DARK) DarkColors else LightColors
+
     MaterialTheme(
-        colorScheme = if (theme == Theme.DARK) darkColorScheme() else lightColorScheme()
+        // xemantic-ui-theme: all the colors go to the ones of the theme switched to together, over some time
+        colorScheme = animateColorScheme(colors)
     ) {
         Surface(Modifier.fillMaxSize()) {
 
-            // there is no address bar here, and no history of a browser: the locations gone through are kept here
+            // there is no address bar here, and no history of a browser: the destinations gone through are kept here
             val backStack = rememberBackStack(navigation)
 
             // xemantic-ui-navigation: the rail, or the menu button and the drawer, around the screen
             Navigation(
                 viewModel = navigation,
-                icon = { DestinationIcon(it) },
+                // the filled icon for the destination the user is at, as Material 3 wants it
+                icon = { icon, selected -> DestinationIcon(icon, selected) },
                 strings = NavigationStrings.translations[language],
-                brand = { Text("xemantic-ui") }
+                brand = { Logo() },
+                // the top app bar titles each screen, and leads back from a feature to the features
+                title = { it.title(strings) },
+                // but the home screen, where the logo is in its place
+                titleContent = { destination, text -> if (destination == Destination.Home) Logo() else text() },
+                // the icons of the bar, and its title, start where the screens below do
+                contentMargin = ScreenMargin,
+                // xemantic-ui-theme: the switcher is at hand on every screen, at the bottom of the rail,
+                // an item of it, naming the theme next to its icon when the rail is expanded
+                railActions = {
+                    val expanded by navigation.expanded.collectAsState()
+                    ThemeSwitcherRailItem(
+                        viewModel = themeViewModel,
+                        expanded = expanded,
+                        strings = ThemeStrings.translations[language]
+                    ) {
+                        ThemeIcon(it)
+                    }
+                },
+                // or in the drawer of a small window, where there is room for the name of the theme next to its icon
+                drawerActions = {
+                    ThemeSwitcherItem(
+                        viewModel = themeViewModel,
+                        strings = ThemeStrings.translations[language]
+                    ) {
+                        ThemeIcon(it)
+                    }
+                }
             ) {
-                // Navigation 3: shows the screen at the last location, and goes back the way of the platform,
-                // like the back of Android, or the swipe of iOS
+                // the transitions of Material 3, the same whether the user goes to a destination, or back to it
+                val transition = rememberScreenTransition(navigation)
+                // Navigation 3: shows the screen of the last destination, its key, and goes back the way of the platform,
+                // like the back of Android, or the swipe of iOS, which stays the one of the platform while it follows the finger
                 NavDisplay(
                     backStack = backStack,
-                    onBack = { backStack.back(navigation) }
-                ) { location ->
-                    NavEntry(location) {
-                        ScreenAt(location, strings, language, navigation, themeViewModel)
+                    onBack = { backStack.back(navigation) },
+                    transitionSpec = transition,
+                    popTransitionSpec = transition
+                ) { destination ->
+                    NavEntry(destination, metadata = mapOf(DestinationKey to destination)) {
+                        ScreenOf(destination, strings, theme, navigation)
                     }
                 }
             }
@@ -127,71 +160,76 @@ fun App(
 }
 
 /**
- * What is shown at the [location]: its title next to the theme switcher, and below them the screen itself.
+ * The colors of the light theme: made once, as a color scheme made anew would be another one to animate to.
+ */
+internal val LightColors = lightColorScheme()
+
+/**
+ * The colors of the dark theme.
+ */
+internal val DarkColors = darkColorScheme()
+
+/**
+ * What is left before a screen, and after it: where Material 3 has the icons of the items of the navigation drawer,
+ * so the menu button of a small window, above the screen, is in line with both.
+ */
+private val ScreenMargin = 28.dp
+
+/**
+ * What is shown at the [destination]: the screen itself, titled by the top app bar of the navigation.
  */
 @Composable
-private fun ScreenAt(
-    location: String,
+private fun ScreenOf(
+    // the destination of this screen, not where the user is: the one left is still shown while the next one comes in
+    destination: Destination,
     strings: DemoStrings,
-    language: String,
-    navigation: NavigationViewModel,
-    themeViewModel: ThemeViewModel
+    theme: Theme,
+    navigation: NavigationViewModel<Destination>
 ) {
-    // the screen of this location, not of where the user is: the one left is still shown while the next one comes in
-    val screen = Screen.at(location)
-    val feature = Screen.Feature.at(location)
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 16.dp)
+            .padding(horizontal = ScreenMargin, vertical = 16.dp)
             .widthIn(max = 840.dp)
-            .testTag("screen:$location"),
+            .testTag("screen:$destination"),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = strings.titleAt(location),
-                // what the h3 is to the web demo: a title looking like one is not yet one to a screen reader
-                modifier = Modifier.weight(1f).semantics { heading() }.testTag("title"),
-                style = MaterialTheme.typography.headlineMedium
-            )
-            ThemeSwitcher(
-                viewModel = themeViewModel,
-                modifier = Modifier.testTag("theme-switcher"),
-                strings = ThemeStrings.translations[language]
-            ) {
-                Icon(if (it == Theme.DARK) Icons.Default.DarkMode else Icons.Default.LightMode, contentDescription = null)
-            }
-        }
-        when (feature) {
-            TIME -> TimeScreen()
-            NAVIGATION -> NavigationScreen()
-            THEME -> ThemeScreen()
-            TREE -> TreeScreen()
-            null -> when (screen) {
-                HOME -> HomeScreen(strings) { navigation.navigate(it) }
-                FEATURES -> FeaturesScreen(strings) { navigation.navigate(it) }
-                null -> Text(strings.`There is nothing at`(location))
-            }
+        when (destination) {
+            Destination.Home -> HomeScreen(strings)
+            Destination.Features -> FeaturesScreen(strings, theme) { navigation.navigate(it) }
+            Destination.Feature.TIME -> TimeScreen()
+            Destination.Feature.NAVIGATION -> NavigationScreen()
+            Destination.Feature.THEME -> ThemeScreen()
+            Destination.Feature.TREE -> TreeScreen()
+            // no address leads here, and no card to BeerCSS, so nothing does: the web demo alone shows them
+            Destination.Feature.BEERCSS,
+            is Destination.NotFound -> Text(destination.description(strings))
         }
     }
 }
 
 /**
- * A section names a Material Symbols icon, which is a font on the web.
- * Here the closest of the icons coming with Compose is drawn for it:
- * a section added without one does not compile.
+ * The icon of a theme, what `light_mode` and `dark_mode` of Material Symbols are to the web demo.
  */
-private val Screen.imageVector: ImageVector get() = when (this) {
-    HOME -> Icons.Default.Home
-    FEATURES -> Icons.AutoMirrored.Filled.List
+@Composable
+private fun ThemeIcon(theme: Theme) {
+    // the switcher tells a screen reader what it does
+    Icon(if (theme == Theme.DARK) Icons.Default.DarkMode else Icons.Default.LightMode, contentDescription = null)
 }
 
+/**
+ * An item of the navigation names a Material Symbols icon, which is a font on the web.
+ * Here the closest of the icons coming with Compose is drawn for it.
+ */
 @Composable
-private fun DestinationIcon(destination: Destination) {
-    // each destination of the demo is the one of a section
-    val screen = Screen.entries.first { it.path == destination.href }
-    // the label of the destination stands next to its icon
-    Icon(screen.imageVector, contentDescription = null)
+private fun DestinationIcon(icon: String, selected: Boolean) {
+    val imageVector = when (icon) {
+        "home" -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
+        "widgets" -> if (selected) Icons.Filled.Widgets else Icons.Outlined.Widgets
+        // an item added without an icon here fails the first test showing the navigation
+        else -> error("There is no icon called $icon")
+    }
+    // the label of the item stands next to its icon
+    Icon(imageVector, contentDescription = null)
 }
