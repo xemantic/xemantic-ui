@@ -35,8 +35,8 @@ sealed interface Destination {
      */
     enum class Feature : Destination {
 
-        /** xemantic-ui-time: the same instants, told in each of the ways the module offers. */
-        TIME,
+        /** xemantic-ui-beercss: the colors of the theme, and the elements made of them, on the web. */
+        BEERCSS,
 
         /** xemantic-ui-navigation: what to look at, as the navigation itself is around the screen. */
         NAVIGATION,
@@ -47,8 +47,8 @@ sealed interface Destination {
         /** xemantic-ui-tree: a tree to unroll, on the web. */
         TREE,
 
-        /** xemantic-ui-beercss: the colors of the theme, and the elements made of them, on the web. */
-        BEERCSS
+        /** xemantic-ui-time: the same instants, told in each of the ways the module offers. */
+        TIME
 
     }
 
