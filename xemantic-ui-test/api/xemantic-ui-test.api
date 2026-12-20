@@ -1,0 +1,6 @@
+public final class com/xemantic/ui/test/TagPathKt {
+	public static final fun hasTagPath ([Ljava/lang/String;)Landroidx/compose/ui/test/SemanticsMatcher;
+	public static final fun onNodeWithTagPath (Landroidx/compose/ui/test/SemanticsNodeInteractionsProvider;[Ljava/lang/String;Z)Landroidx/compose/ui/test/SemanticsNodeInteraction;
+	public static synthetic fun onNodeWithTagPath$default (Landroidx/compose/ui/test/SemanticsNodeInteractionsProvider;[Ljava/lang/String;ZILjava/lang/Object;)Landroidx/compose/ui/test/SemanticsNodeInteraction;
+}
+

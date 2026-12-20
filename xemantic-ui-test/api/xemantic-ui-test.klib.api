@@ -1,0 +1,10 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-test>
+final fun (androidx.compose.ui.test/SemanticsNodeInteractionsProvider).com.xemantic.ui.test/onNodeWithTagPath(kotlin/Array<out kotlin/String>..., kotlin/Boolean = ...): androidx.compose.ui.test/SemanticsNodeInteraction // com.xemantic.ui.test/onNodeWithTagPath|onNodeWithTagPath@androidx.compose.ui.test.SemanticsNodeInteractionsProvider(kotlin.Array<out|kotlin.String>...;kotlin.Boolean){}[0]
+final fun com.xemantic.ui.test/hasTagPath(kotlin/Array<out kotlin/String>...): androidx.compose.ui.test/SemanticsMatcher // com.xemantic.ui.test/hasTagPath|hasTagPath(kotlin.Array<out|kotlin.String>...){}[0]
