@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <!-- for the light theme, where the color it is cut out of is the dark one: feature_theme_dark.svg is its negative -->
   <!-- the light half, with the sun -->
   <rect x="36" y="30" width="248" height="120" rx="14" fill-opacity=".08"/>
   <circle cx="98" cy="90" r="17"/>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <!-- feature_theme.svg in the negative, for the dark theme, where the color it is cut out of is the light one -->
+  <!-- the light half: the sun and its rays are holes in it -->
+  <path fill-rule="evenodd" d="M160 30H50a14 14 0 0 0-14 14v92a14 14 0 0 0 14 14h110zM81 90a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM123 92.5L131 92.5A2.5 2.5 0 0 0 131 87.5L123 87.5A2.5 2.5 0 0 0 123 92.5zM113.91 109.45L119.56 115.1A2.5 2.5 0 0 0 123.1 111.56L117.45 105.91A2.5 2.5 0 0 0 113.91 109.45zM95.5 115L95.5 123A2.5 2.5 0 0 0 100.5 123L100.5 115A2.5 2.5 0 0 0 95.5 115zM78.55 105.91L72.9 111.56A2.5 2.5 0 0 0 76.44 115.1L82.09 109.45A2.5 2.5 0 0 0 78.55 105.91zM73 87.5L65 87.5A2.5 2.5 0 0 0 65 92.5L73 92.5A2.5 2.5 0 0 0 73 87.5zM82.09 70.55L76.44 64.9A2.5 2.5 0 0 0 72.9 68.44L78.55 74.09A2.5 2.5 0 0 0 82.09 70.55zM100.5 65L100.5 57A2.5 2.5 0 0 0 95.5 57L95.5 65A2.5 2.5 0 0 0 100.5 65zM117.45 74.09L123.1 68.44A2.5 2.5 0 0 0 119.56 64.9L113.91 70.55A2.5 2.5 0 0 0 117.45 74.09z"/>
+  <!-- the dark half, with the moon and the stars -->
+  <rect x="36" y="30" width="248" height="120" rx="14" fill-opacity=".08"/>
+  <path d="M217.77 68.41A22 22 0 1 0 243.03 96.47A19 19 0 0 1 217.77 68.41zM187 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM255 116a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM194 126a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM260 56a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"/>
+  <rect x="36" y="30" width="248" height="120" rx="14" fill="none" stroke="#000" stroke-width="4"/>
+</svg>
