@@ -47,7 +47,7 @@ fun NavigationScreen() {
                 "The drawer closes when a destination is chosen, with a tap next to it, or when swiped away."
     )
     Text(
-        "The destinations, and which of them is the active one at a location, " +
+        "The items, and which of them is the active one at a destination, " +
                 "are the same code as on the web, where the navigation is made of BeerCSS elements."
     )
 }

@@ -20,13 +20,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 
 /**
- * xemantic-ui-theme: what to look at, as the switcher itself is at the top of each screen.
+ * xemantic-ui-theme: what to look at, as the switcher itself is part of the navigation.
  */
 @Composable
 fun ThemeScreen() {
     Text(
-        "The button at the top of each screen is a ThemeSwitcher(viewModel). " +
-                "It shows the icon of the theme it switches to."
+        "The item at the bottom of the navigation rail is a ThemeSwitcherRailItem(viewModel, expanded). " +
+                "It shows the icon of the theme it switches to, and the name of that theme next to it once the rail is expanded. " +
+                "In a narrow window the drawer of the menu button has a ThemeSwitcherItem(viewModel) instead."
     )
     Text(
         "The theme starts as the one the system prefers, and the color scheme of the demo follows it. " +

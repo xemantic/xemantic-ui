@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.xemantic.ui.demo.features.time.timeExamples
 import com.xemantic.ui.time.Time
@@ -45,7 +46,7 @@ fun TimeScreen() {
                 "The labels are worked out by the same code as on the web."
     )
     timeExamples(now).forEach { [label, instant] ->
-        OutlinedCard(Modifier.fillMaxWidth()) {
+        OutlinedCard(Modifier.fillMaxWidth().testTag("example:$label")) {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
