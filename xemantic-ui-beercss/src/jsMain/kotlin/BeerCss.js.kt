@@ -16,19 +16,19 @@
 
 package com.xemantic.ui.beercss
 
-@JsModule("beercss/dist/cdn/settings/dark.min.css")
+@JsModule("beercss/dist/cdn/settings/dark.css")
 private external object SettingsDark
 
-@JsModule("beercss/dist/cdn/settings/global.min.css")
+@JsModule("beercss/dist/cdn/settings/global.css")
 private external object SettingsGlobal
 
-@JsModule("beercss/dist/cdn/settings/light.min.css")
+@JsModule("beercss/dist/cdn/settings/light.css")
 private external object SettingsLight
 
-@JsModule("beercss/dist/cdn/settings/reset.min.css")
+@JsModule("beercss/dist/cdn/settings/reset.css")
 private external object SettingsReset
 
-@JsModule("beercss/dist/cdn/settings/theme.min.css")
+@JsModule("beercss/dist/cdn/settings/theme.css")
 private external object SettingsTheme
 
 /**
@@ -46,18 +46,8 @@ private external object SettingsTheme
  * All of them, as BeerCSS wants it, never some, but `settings/font`: it refers to the whole icon fonts,
  * which a font of only the icons in use stands for, see the `GenerateMaterialSymbols` task of the `com.xemantic.ui` gradle plugin.
  *
- * It is called by what adds a web component, next to the modules the component is made of, and by an application
- * using BeerCSS on its own:
- *
- * ```kotlin
- * @JsModule("beercss/dist/cdn/elements/icon.min.css")
- * private external object ElementsIcon
- *
- * internal fun iconStyles() {
- *     beerCssSettings()
- *     ElementsIcon
- * }
- * ```
+ * It is called by [beerCss], which brings the modules written on them, see [BeerCss]:
+ * only an application of the settings alone calls it itself.
  *
  * Each is an import of the script, which a bundler like webpack follows. An import is generated only for what is referred to,
  * so they are referred to here: what the application does not call brings no style sheet,

@@ -19,6 +19,8 @@ package com.xemantic.ui.beercss
 import com.xemantic.kotlin.test.assert
 import kotlinx.browser.document
 import kotlinx.browser.window
+import org.w3c.dom.events.MouseEvent
+import org.w3c.dom.events.MouseEventInit
 import kotlin.test.AfterTest
 import kotlin.test.Test
 
@@ -95,6 +97,110 @@ class BeerCssTest {
         // then
         val fonts = js("Array.from(document.fonts).length") as Int
         assert(fonts == 0)
+    }
+
+    @Test
+    fun `should tint an element of the ripple class the pointer is over`() {
+        // given
+        val element = document.createElement("div")
+        element.className = "ripple"
+        body.append(element)
+
+        // when
+        beerCssRipple()
+
+        // then
+        // the layer BeerCSS draws after the content, told apart from none by what the keyboard is at as well
+        val rules = js("Array.from(document.styleSheets).flatMap(function (sheet) { return Array.from(sheet.cssRules) }).map(function (rule) { return rule.selectorText })") as Array<String?>
+        assert("[class*=\"ripple\"]:is(:hover, :focus-visible)::after" in rules)
+        element.remove()
+    }
+
+    @Test
+    fun `should draw a ripple over an element of the ripple class when it is clicked`() {
+        // given
+        val element = document.createElement("div")
+        element.className = "ripple"
+        body.append(element)
+        beerCssRipple()
+
+        // when
+        element.dispatchEvent(MouseEvent("mousedown", MouseEventInit(bubbles = true)))
+
+        // then
+        val ripple = element.querySelector(".ripple-js > div")
+        assert(ripple != null)
+        // the animation of the settings, which the ripple spreads by
+        assert(window.getComputedStyle(ripple).animationName == "to-ripple")
+        element.remove()
+    }
+
+    @Test
+    fun `should draw one ripple for a click however often the ripple is brought`() {
+        // given
+        val element = document.createElement("div")
+        element.className = "ripple"
+        body.append(element)
+        beerCssRipple()
+        beerCssRipple()
+
+        // when
+        element.dispatchEvent(MouseEvent("mousedown", MouseEventInit(bubbles = true)))
+
+        // then
+        assert(element.querySelectorAll(".ripple-js").length == 1)
+        element.remove()
+    }
+
+
+    @Test
+    fun `should bring a helper of BeerCSS named`() {
+        // given
+        body.className = "padding"
+
+        // when
+        beerCss(BeerCss.Helpers.Padding)
+
+        // then
+        assert(window.getComputedStyle(body).paddingTop == "16px")
+    }
+
+    @Test
+    fun `should bring an element of BeerCSS named`() {
+        // given
+        val table = document.createElement("table")
+        body.appendChild(table)
+
+        // when
+        beerCss(BeerCss.Elements.Table)
+
+        // then
+        val spacing = window.getComputedStyle(table).getPropertyValue("border-spacing")
+        table.remove()
+        assert(spacing == "0px")
+    }
+
+    @Test
+    fun `should bring the settings with the modules named`() {
+        // when
+        beerCss(BeerCss.Helpers.Padding)
+
+        // then
+        assert(window.getComputedStyle(body).boxSizing == "border-box")
+    }
+
+    @Test
+    fun `should not bring a module of BeerCSS which is not named`() {
+        // when
+        beerCss(BeerCss.Elements.Table, BeerCss.Helpers.Padding)
+
+        // then
+        // the style sheets of what the tests name are in the document, each with the rules of its own
+        val selectors = js(
+            "Array.from(document.styleSheets).flatMap(function (sheet) { return Array.from(sheet.cssRules) }).map(function (rule) { return rule.selectorText || '' })"
+        ).unsafeCast<Array<String>>()
+        assert(selectors.any { it.startsWith("table") })
+        assert(selectors.none { ".slider" in it }) // of elements/slider, which no test names
     }
 
 }
