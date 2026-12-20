@@ -3,18 +3,20 @@
 kotlinTarget = "2.5"
 javaTarget = "25"
 kotlin = "2.5.0"
-xemanticKotlinJs = "0.7.0"
+xemanticKotlinCore = "0.9.0"
+xemanticKotlinJs = "0.8.2"
+markanywhere = "0.7.0"
+jetbrainsAnnotations = "26.1.0"
 xemanticKotlinTest = "1.18.0"
 kotlinxCoroutines = "1.11.0"
 # mobile and desktop
 compose = "1.13.0"
 composeMaterialIcons = "1.7.3"
 composeNavigation3 = "1.2.0"
-# web, the npm packages of the demo
+# web, the npm package of the demo
 beerCss = "5.0.3"
-cssMinimizerWebpackPlugin = "8.0.0"
 # the browser the tests of the web demo drive
-playwright = "1.65.2"
+playwright = "1.66.0"
 # plugins
 versionCatalogUpdatePlugin = "1.1.2"
 dokkaPlugin = "2.3.1"
@@ -24,7 +26,11 @@ mokkeryPlugin = "3.7.0"
 xemanticConventionsPlugin = "0.8.0"
 
 [libraries]
+xemantic-kotlin-core = { module = "com.xemantic.kotlin:xemantic-kotlin-core", version.ref = "xemanticKotlinCore" }
 xemantic-kotlin-js = { module = "com.xemantic.kotlin:xemantic-kotlin-js", version.ref = "xemanticKotlinJs" }
+markanywhere-parse = { module = "com.xemantic.markanywhere:markanywhere-parse", version.ref = "markanywhere" }
+markanywhere-js = { module = "com.xemantic.markanywhere:markanywhere-js", version.ref = "markanywhere" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrainsAnnotations" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -34,6 +40,7 @@ compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", v
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose" }
 compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "composeMaterialIcons" }
 compose-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "composeNavigation3" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
 playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
