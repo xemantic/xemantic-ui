@@ -23,7 +23,15 @@ pluginManagement {
 include(
     "xemantic-ui-time",
     "xemantic-ui-navigation",
+    "xemantic-ui-storage",
+    "xemantic-ui-i18n",
+    "xemantic-ui-theme",
     "xemantic-ui-router",
+    "xemantic-ui-beercss",
+    "xemantic-ui-icon",
+    "xemantic-ui-tree",
+    "xemantic-ui-test",
     "xemantic-ui-gradle-plugin",
-    "xemantic-ui-demo"
+    "xemantic-ui-demo",
+    "xemantic-ui-demo-e2e"
 )
