@@ -34,9 +34,6 @@ import kotlin.test.Test
 
 class NavigationViewModelTest {
 
-    private val home = NavigationItem<Place>(Place.Home, "Home", "home")
-    private val settings = NavigationItem<Place>(Place.Settings, "Settings", "settings")
-
     @Test
     fun `should start at the destination given`() {
         // given
@@ -45,33 +42,14 @@ class NavigationViewModelTest {
         }
 
         // when
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, destination = Place.Settings)
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage)
 
         // then
         viewModel should {
-            have(items == listOf(home, settings))
             have(destination.value == Place.Settings)
-            have(!active(home))
-            have(active(settings))
+            have(!active(Place.Home))
+            have(active(Place.Settings))
         }
-        verify(exhaustiveOrder) {
-            @Suppress("RETURN_VALUE_NOT_USED_COERCION")
-            storage["navigation-expanded"] // read once, when the view model is made
-        }
-    }
-
-    @Test
-    fun `should start at the destination of the first item when none is given`() {
-        // given
-        val storage = mock<LocalStorage> {
-            every { get("navigation-expanded") } returns null
-        }
-
-        // when
-        val viewModel = NavigationViewModel(listOf(settings, home), storage)
-
-        // then
-        assert(viewModel.destination.value == Place.Settings)
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
             storage["navigation-expanded"] // read once, when the view model is made
@@ -84,7 +62,7 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, destination = Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.navigate(Place.Settings)
@@ -92,8 +70,8 @@ class NavigationViewModelTest {
         // then
         viewModel should {
             have(destination.value == Place.Settings)
-            have(!active(home))
-            have(active(settings))
+            have(!active(Place.Home))
+            have(active(Place.Settings))
         }
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
@@ -107,8 +85,8 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings), storage, destination = Place.Home,
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home, storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
 
@@ -118,8 +96,8 @@ class NavigationViewModelTest {
         // then
         viewModel should {
             have(destination.value == Place.Profile("alice"))
-            have(!active(home))
-            have(active(settings))
+            have(!active(Place.Home))
+            have(active(Place.Settings))
         }
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
@@ -133,7 +111,7 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, destination = Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.navigate(Place.About)
@@ -141,7 +119,8 @@ class NavigationViewModelTest {
         // then
         viewModel should {
             have(destination.value == Place.About)
-            have(items.none { active(it) })
+            have(!active(Place.Home))
+            have(!active(Place.Settings))
         }
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
@@ -157,8 +136,8 @@ class NavigationViewModelTest {
         }
 
         // when
-        val untold = NavigationViewModel(listOf(home, settings), storage)
-        val toldExpanded = NavigationViewModel(listOf(home, settings), storage, expanded = true)
+        val untold = NavigationViewModel<Place>(Place.Home, storage)
+        val toldExpanded = NavigationViewModel<Place>(Place.Home, storage, expanded = true)
 
         // then
         assert(!untold.expanded.value)
@@ -179,7 +158,7 @@ class NavigationViewModelTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.expand()
@@ -209,7 +188,7 @@ class NavigationViewModelTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.toggleExpanded()
@@ -240,7 +219,7 @@ class NavigationViewModelTest {
         }
 
         // when
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, expanded = true)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage, expanded = true)
 
         // then
         assert(viewModel.expanded.value)
@@ -258,7 +237,7 @@ class NavigationViewModelTest {
         }
 
         // when
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // then
         assert(viewModel.expanded.value)
@@ -276,7 +255,7 @@ class NavigationViewModelTest {
         }
 
         // when
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, expanded = true)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage, expanded = true)
 
         // then
         assert(!viewModel.expanded.value)
@@ -294,7 +273,7 @@ class NavigationViewModelTest {
         }
 
         // when
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, expanded = true)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage, expanded = true)
 
         // then
         assert(viewModel.expanded.value)
@@ -311,7 +290,7 @@ class NavigationViewModelTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.toggleExpanded()
@@ -336,7 +315,7 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.collapse()
@@ -358,7 +337,7 @@ class NavigationViewModelTest {
         }
 
         // when
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, key = "rail")
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage, key = "rail")
 
         // then
         assert(viewModel.expanded.value)
@@ -383,7 +362,7 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         viewModel.navigate(Place.Settings)
@@ -402,7 +381,7 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, expanded = true)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage, expanded = true)
 
         // when
         viewModel.navigate(Place.Settings)
@@ -426,7 +405,7 @@ class NavigationViewModelTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
         val told = mutableListOf<Boolean>()
 
         // when
@@ -459,7 +438,7 @@ class NavigationViewModelTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage, destination = Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
         val told = mutableListOf<Place>()
 
         // when
