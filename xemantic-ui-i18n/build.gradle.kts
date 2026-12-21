@@ -27,8 +27,17 @@ kotlin {
 
     explicitApi()
 
-    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation()
+    // the iOS targets are built by the workflows of GitHub, or when asked for with -Pxemantic.ui.ios=true:
+    // a development build is of the web and the JVM only
+    val ios = providers.gradleProperty("xemantic.ui.ios").orNull == "true"
+    // the native macOS target, a spike, is not built unless asked for with -Pxemantic.ui.macos=true
+    val macos = providers.gradleProperty("xemantic.ui.macos").orNull == "true"
+
+    // the dump of the ABI names the iOS targets, so it is checked, and updated, only where they are built
+    if (ios) {
+        @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+        abiValidation()
+    }
 
     // the languages of the browser
     js {
@@ -38,10 +47,11 @@ kotlin {
 
     // the locale of the desktop, and the preferred languages of iOS
     jvm()
-    iosArm64()
-    iosSimulatorArm64()
-    // a spike, not built unless asked for with -Pxemantic.ui.macos=true
-    if (providers.gradleProperty("xemantic.ui.macos").orNull == "true") {
+    if (ios) {
+        iosArm64()
+        iosSimulatorArm64()
+    }
+    if (macos) {
         macosArm64()
     }
 
