@@ -29,17 +29,14 @@ import kotlin.test.Test
  */
 class ParentTest {
 
-    private val home = NavigationItem<Place>(Place.Home, "Home", "home")
-    private val settings = NavigationItem<Place>(Place.Settings, "Settings", "settings")
-
     @Test
     fun `should have a destination below its category`() {
         // given
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -61,8 +58,8 @@ class ParentTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -84,7 +81,7 @@ class ParentTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         val parent = viewModel.parent(Place.Profile("alice"))
@@ -103,8 +100,8 @@ class ParentTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -127,8 +124,8 @@ class ParentTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -151,8 +148,8 @@ class ParentTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
