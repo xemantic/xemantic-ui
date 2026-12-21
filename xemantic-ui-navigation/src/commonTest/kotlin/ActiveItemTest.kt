@@ -29,19 +29,16 @@ import kotlin.test.Test
  */
 class ActiveItemTest {
 
-    private val home = NavigationItem<Place>(Place.Home, "Home", "home")
-    private val settings = NavigationItem<Place>(Place.Settings, "Settings", "settings")
-
     @Test
     fun `should have the item active at its destination`() {
         // given
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
-        val active = viewModel.active(settings, Place.Settings)
+        val active = viewModel.active(Place.Settings, Place.Settings)
 
         // then
         assert(active)
@@ -57,14 +54,14 @@ class ActiveItemTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
 
         // when
-        val active = viewModel.active(settings, Place.Profile("alice"))
+        val active = viewModel.active(Place.Settings, Place.Profile("alice"))
 
         // then
         assert(active)
@@ -80,14 +77,14 @@ class ActiveItemTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { Place.Home }
         )
 
         // when
-        val active = viewModel.active(settings, Place.Settings)
+        val active = viewModel.active(Place.Settings, Place.Settings)
 
         // then
         assert(active)
@@ -103,14 +100,14 @@ class ActiveItemTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
 
         // when
-        val active = viewModel.active(settings, Place.About)
+        val active = viewModel.active(Place.Settings, Place.About)
 
         // then
         assert(!active)
@@ -126,14 +123,14 @@ class ActiveItemTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
 
         // when
-        val active = viewModel.active(home, Place.Profile("alice"))
+        val active = viewModel.active(Place.Home, Place.Profile("alice"))
 
         // then
         assert(!active)
@@ -149,10 +146,10 @@ class ActiveItemTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(listOf(home, settings), storage)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
-        val active = viewModel.active(settings, Place.Profile("alice"))
+        val active = viewModel.active(Place.Settings, Place.Profile("alice"))
 
         // then
         assert(!active)
