@@ -24,8 +24,17 @@ kotlin {
 
     explicitApi()
 
-    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation()
+    // the iOS targets are built by the workflows of GitHub, or when asked for with -Pxemantic.ui.ios=true:
+    // a development build is of the web and the JVM only
+    val ios = providers.gradleProperty("xemantic.ui.ios").orNull == "true"
+    // the native macOS target, a spike, is not built unless asked for with -Pxemantic.ui.macos=true
+    val macos = providers.gradleProperty("xemantic.ui.macos").orNull == "true"
+
+    // the dump of the ABI names the iOS targets, so it is checked, and updated, only where they are built
+    if (ios) {
+        @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+        abiValidation()
+    }
 
     // the local storage of the browser
     js {
@@ -35,24 +44,25 @@ kotlin {
 
     // the preferences of the user on the desktop, and the user defaults on iOS
     jvm()
-    iosArm64()
-    iosSimulatorArm64()
-    // a spike, not built unless asked for with -Pxemantic.ui.macos=true
-    if (providers.gradleProperty("xemantic.ui.macos").orNull == "true") {
+    if (ios) {
+        iosArm64()
+        iosSimulatorArm64()
+    }
+    if (macos) {
         macosArm64()
     }
 
-    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
-    applyDefaultHierarchyTemplate {
-        common {
-            group("compose") {
-                withJvm()
-                group("apple")
-            }
-        }
-    }
+    // the default hierarchy, applied again: wiring a source set by hand, as below, would otherwise cancel it
+    applyDefaultHierarchyTemplate()
 
     sourceSets {
+
+        // what the variants rendered with Compose share, the desktop one and the ones of Apple
+        val composeMain = create("composeMain") { dependsOn(commonMain.get()) }
+        jvmMain.get().dependsOn(composeMain)
+        if (ios || macos) {
+            appleMain.get().dependsOn(composeMain)
+        }
 
         commonTest {
             dependencies {
