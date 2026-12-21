@@ -26,14 +26,25 @@ import com.xemantic.ui.navigation.NavigationViewModel
 /**
  * The destinations the user went through, the last of them being where they are:
  * what the history of the browser is to the web demo, kept here for Navigation 3 to display, and to go back through.
- * It follows the [navigation]: each destination the user moves to is added on top,
- * unless the user moves up to the one they came down from, which is taken off instead, as when going back.
+ * It is kept for as long as the demo is shown, also while its navigation is made anew, see [BackStackEffect].
+ *
+ * @param start where the user is at first.
  */
 @Composable
 fun <D : Any> rememberBackStack(
+    start: D
+): SnapshotStateList<D> = remember { mutableStateListOf(start) }
+
+/**
+ * Has the [backStack] follow the [navigation]: each destination the user moves to is added on top,
+ * unless the user moves up to the one they came down from, which is taken off instead, as when going back.
+ * A navigation taking the place of another one, where that one was, adds nothing.
+ */
+@Composable
+fun <D : Any> BackStackEffect(
+    backStack: SnapshotStateList<D>,
     navigation: NavigationViewModel<D>
-): SnapshotStateList<D> {
-    val backStack = remember(navigation) { mutableStateListOf(navigation.destination.value) }
+) {
     LaunchedEffect(navigation, backStack) {
         navigation.destination.collect { destination ->
             when {
@@ -48,7 +59,6 @@ fun <D : Any> rememberBackStack(
             }
         }
     }
-    return backStack
 }
 
 /**
