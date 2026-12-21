@@ -22,10 +22,10 @@ val deThemeScreenStrings = ThemeScreenStrings(
     `On the web` = """
         Der Eintrag unten in der Navigationsleiste wird von `themeSwitcherRailItem(viewModel)` hinzugefügt.
         Er zeigt das Symbol des Designs, zu dem er wechselt, und daneben dessen Namen, sobald die Leiste ausgeklappt ist.
-        In einem schmalen Fenster wird die Schaltfläche oben auf jedem Bildschirm von `themeSwitcher(viewModel)` hinzugefügt,
-        und die Schublade der Menüschaltfläche hat eine weitere,
+        In einem schmalen Fenster hat die Schublade der Menüschaltfläche den Eintrag,
         hinzugefügt von `themeSwitcherItem(viewModel)`,
         einen Eintrag ihrer Liste, der auch den Namen dieses Designs zeigt.
+        Eine Schaltfläche nur mit dem Symbol, die überall stehen kann, wird von `themeSwitcher(viewModel)` hinzugefügt.
         
         Das Design ist anfangs das, welches dieser Browser bevorzugt,
         und wird von `viewModel.applyTo(body)` als Klasse des Body gehalten, wo BeerCSS es liest.
