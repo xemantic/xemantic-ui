@@ -27,8 +27,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -52,6 +55,7 @@ import com.xemantic.ui.demo.features.TreeScreen
 import com.xemantic.ui.demo.features.TimeScreen
 import com.xemantic.ui.demo.home.HomeScreen
 import com.xemantic.ui.demo.i18n.translations
+import com.xemantic.ui.demo.settings.SettingsScreen
 import com.xemantic.ui.i18n.pickLanguage
 import com.xemantic.ui.navigation.Navigation
 import com.xemantic.ui.navigation.NavigationStrings
@@ -72,7 +76,8 @@ import com.xemantic.ui.theme.i18n.translations
  * The demo made of Compose components: the same screens as on the web, of the same destinations.
  *
  * @param storage where the choices of the user are kept: the preferences on the desktop, the user defaults on iOS.
- * @param language the language the demo is shown in: the one the user prefers the most, of the ones it is translated to.
+ * @param language the language the demo is shown in until the user chooses one in the settings:
+ *   the one the user prefers the most, of the ones it is translated to.
  */
 @Composable
 fun App(
@@ -86,12 +91,30 @@ fun App(
     val themeViewModel = remember(storage) { ThemeViewModel(preferred, storage) }
     val theme by themeViewModel.theme.collectAsState()
 
-    val strings = DemoStrings.translations[language]
-
-    // xemantic-ui-navigation: what the user chooses from, and where the user is, at home at first
-    val navigation = remember(strings, storage) {
-        NavigationViewModel(Destination.items(strings), storage, category = Destination::category)
+    // the language chosen in the settings before, or else the one given: every text below is of the one shown,
+    // so all of them are composed again once the user chooses another one
+    val languageViewModel = remember(storage, language) {
+        LanguageViewModel(DemoStrings.translations.languages, preferred = language, storage)
     }
+    val shown by languageViewModel.language.collectAsState()
+
+    val strings = DemoStrings.translations[shown]
+
+    // there is no address bar here, and no history of a browser: the destinations gone through are kept here, home at first
+    val backStack = rememberBackStack<Destination>(start = Destination.Home)
+
+    // xemantic-ui-navigation: what the user chooses from, and where the user is.
+    // Its items are labeled in one language, so it is made anew in the one chosen, where the user is: at the settings
+    val navigation = remember(strings, storage) {
+        NavigationViewModel(
+            items = Destination.items(strings),
+            storage = storage,
+            destination = backStack.last(),
+            category = Destination::category
+        )
+    }
+    // each destination the user moves to is one more to go back through
+    BackStackEffect(backStack, navigation)
 
     val colors = if (theme == Theme.DARK) DarkColors else LightColors
 
@@ -101,15 +124,12 @@ fun App(
     ) {
         Surface(Modifier.fillMaxSize()) {
 
-            // there is no address bar here, and no history of a browser: the destinations gone through are kept here
-            val backStack = rememberBackStack(navigation)
-
             // xemantic-ui-navigation: the rail, or the menu button and the drawer, around the screen
             Navigation(
                 viewModel = navigation,
                 // the filled icon for the destination the user is at, as Material 3 wants it
                 icon = { icon, selected -> DestinationIcon(icon, selected) },
-                strings = NavigationStrings.translations[language],
+                strings = NavigationStrings.translations[shown],
                 brand = { Logo() },
                 // the top app bar titles each screen, and leads back from a feature to the features
                 title = { it.title(strings) },
@@ -124,7 +144,7 @@ fun App(
                     ThemeSwitcherRailItem(
                         viewModel = themeViewModel,
                         expanded = expanded,
-                        strings = ThemeStrings.translations[language]
+                        strings = ThemeStrings.translations[shown]
                     ) {
                         ThemeIcon(it)
                     }
@@ -133,7 +153,7 @@ fun App(
                 drawerActions = {
                     ThemeSwitcherItem(
                         viewModel = themeViewModel,
-                        strings = ThemeStrings.translations[language]
+                        strings = ThemeStrings.translations[shown]
                     ) {
                         ThemeIcon(it)
                     }
@@ -141,6 +161,9 @@ fun App(
             ) {
                 // the transitions of Material 3, the same whether the user goes to a destination, or back to it
                 val transition = rememberScreenTransition(navigation)
+                // Navigation 3 keeps the entry of a screen it shows, with what its content was given then:
+                // what changes while the screen stays, like the texts of another language, is a state the content reads
+                val screen by rememberUpdatedState(Screen(strings, theme, navigation))
                 // Navigation 3: shows the screen of the last destination, its key, and goes back the way of the platform,
                 // like the back of Android, or the swipe of iOS, which stays the one of the platform while it follows the finger
                 NavDisplay(
@@ -150,7 +173,7 @@ fun App(
                     popTransitionSpec = transition
                 ) { destination ->
                     NavEntry(destination, metadata = mapOf(DestinationKey to destination)) {
-                        ScreenOf(destination, strings, theme, navigation)
+                        ScreenOf(destination, screen.strings, screen.theme, screen.navigation, languageViewModel)
                     }
                 }
             }
@@ -176,6 +199,15 @@ internal val DarkColors = darkColorScheme()
 private val ScreenMargin = 28.dp
 
 /**
+ * What the screen of a destination is shown with, which changes while the user stays there.
+ */
+private class Screen(
+    val strings: DemoStrings,
+    val theme: Theme,
+    val navigation: NavigationViewModel<Destination>
+)
+
+/**
  * What is shown at the [destination]: the screen itself, titled by the top app bar of the navigation.
  */
 @Composable
@@ -184,7 +216,8 @@ private fun ScreenOf(
     destination: Destination,
     strings: DemoStrings,
     theme: Theme,
-    navigation: NavigationViewModel<Destination>
+    navigation: NavigationViewModel<Destination>,
+    languageViewModel: LanguageViewModel
 ) {
     Column(
         modifier = Modifier
@@ -202,6 +235,7 @@ private fun ScreenOf(
             Destination.Feature.NAVIGATION -> NavigationScreen()
             Destination.Feature.THEME -> ThemeScreen()
             Destination.Feature.TREE -> TreeScreen()
+            Destination.Settings -> SettingsScreen(strings, languageViewModel)
             // no address leads here, and no card to BeerCSS, so nothing does: the web demo alone shows them
             Destination.Feature.BEERCSS,
             is Destination.NotFound -> Text(destination.description(strings))
@@ -227,6 +261,7 @@ private fun DestinationIcon(icon: String, selected: Boolean) {
     val imageVector = when (icon) {
         "home" -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
         "widgets" -> if (selected) Icons.Filled.Widgets else Icons.Outlined.Widgets
+        "settings" -> if (selected) Icons.Filled.Settings else Icons.Outlined.Settings
         // an item added without an icon here fails the first test showing the navigation
         else -> error("There is no icon called $icon")
     }
