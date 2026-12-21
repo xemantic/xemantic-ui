@@ -50,10 +50,8 @@ kotlin {
         jsMain {
             dependencies {
                 api(libs.xemantic.kotlin.js)
-                // the settings of BeerCSS, which the modules below are written on
+                // the modules of BeerCSS the component is made of, and the settings they are written on, see IconStyles.js.kt
                 implementation(project(":xemantic-ui-beercss"))
-                // the modules of BeerCSS are imported from it, see IconStyles.js.kt
-                npm("beercss", libs.versions.beerCss.get())
             }
         }
 

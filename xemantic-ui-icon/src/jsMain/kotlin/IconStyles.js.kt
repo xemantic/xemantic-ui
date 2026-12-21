@@ -16,20 +16,16 @@
 
 package com.xemantic.ui.icon
 
-import com.xemantic.ui.beercss.beerCssSettings
-
-// the modules an icon is made of
-@JsModule("beercss/dist/cdn/elements/icon.min.css")
-private external object ElementsIcon
+import com.xemantic.ui.beercss.BeerCss
+import com.xemantic.ui.beercss.Icon
+import com.xemantic.ui.beercss.beerCss
 
 /**
  * Brings the style sheets an icon is made of into the style sheet of the application:
- * the settings of [BeerCSS](https://www.beercss.com/), and its modules above, from the `beercss` npm package.
+ * the settings of [BeerCSS](https://www.beercss.com/), and the modules of it named here, from the `beercss` npm package.
  *
- * It is called by what adds an icon: an import is generated only for what is referred to, see [beerCssSettings].
+ * It is called by what adds an icon: an import is generated only for what is referred to, see [BeerCss].
  */
-@Suppress("UNUSED_EXPRESSION")
 internal fun iconStyles() {
-    beerCssSettings()
-    ElementsIcon
+    beerCss(BeerCss.Elements.Icon)
 }
