@@ -16,32 +16,27 @@
 
 package com.xemantic.ui.theme
 
-import com.xemantic.ui.beercss.beerCssSettings
-
-// the modules the theme switcher is made of
-@JsModule("beercss/dist/cdn/helpers/wave.min.css")
-private external object HelpersWave
-
-@JsModule("beercss/dist/cdn/elements/button.min.css")
-private external object ElementsButton
-
-@JsModule("beercss/dist/cdn/elements/icon.min.css")
-private external object ElementsIcon
-
-@JsModule("beercss/dist/cdn/elements/list.min.css")
-private external object ElementsList
+import com.xemantic.ui.beercss.BeerCss
+import com.xemantic.ui.beercss.Button
+import com.xemantic.ui.beercss.Icon
+import com.xemantic.ui.beercss.List
+import com.xemantic.ui.beercss.Margin
+import com.xemantic.ui.beercss.Navigation
+import com.xemantic.ui.beercss.beerCss
 
 /**
  * Brings the style sheets the theme switcher is made of into the style sheet of the application:
- * the settings of [BeerCSS](https://www.beercss.com/), and its modules above, from the `beercss` npm package.
+ * the settings of [BeerCSS](https://www.beercss.com/), and the modules of it named here, from the `beercss` npm package.
  *
- * It is called by what adds the theme switcher: an import is generated only for what is referred to, see [beerCssSettings].
+ * It is called by what adds the theme switcher: an import is generated only for what is referred to, see [BeerCss].
  */
-@Suppress("UNUSED_EXPRESSION")
 internal fun themeStyles() {
-    beerCssSettings()
-    HelpersWave
-    ElementsButton
-    ElementsIcon
-    ElementsList
+    beerCss(
+        BeerCss.Helpers.Margin,
+        BeerCss.Elements.Button,
+        BeerCss.Elements.Icon,
+        BeerCss.Elements.List,
+        // the item of a navigation rail
+        BeerCss.Elements.Navigation
+    )
 }

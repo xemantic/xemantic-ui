@@ -96,10 +96,8 @@ kotlin {
         jsMain {
             dependencies {
                 api(libs.xemantic.kotlin.js)
-                // the settings of BeerCSS, which the modules below are written on
+                // the modules of BeerCSS the component is made of, and the settings they are written on, see ThemeStyles.js.kt
                 implementation(project(":xemantic-ui-beercss"))
-                // the modules of BeerCSS are imported from it, see ThemeStyles.js.kt
-                npm("beercss", libs.versions.beerCss.get())
                 // the icon of the switcher, hidden from a screen reader
                 implementation(project(":xemantic-ui-icon"))
             }
@@ -110,6 +108,8 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
             implementation(libs.compose.ui)
+            // the action of the rail the rail item of the switcher is: the web variant is a link of BeerCSS, and needs no navigation
+            implementation(project(":xemantic-ui-navigation"))
         }
 
         composeTest.dependencies {

@@ -62,6 +62,7 @@ class ThemeSwitcherTest {
 
         // then
         button should {
+            have("ripple" in className) // of BeerCSS, brought by the application
             have(aria.label == "Switch to dark mode")
             have(textContent == "dark_mode")
         }

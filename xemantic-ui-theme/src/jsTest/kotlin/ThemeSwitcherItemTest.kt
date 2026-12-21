@@ -18,6 +18,7 @@ package com.xemantic.ui.theme
 
 import com.xemantic.kotlin.js.dom.aria.aria
 import com.xemantic.kotlin.js.dom.aria.hidden
+import com.xemantic.kotlin.js.dom.aria.label
 import com.xemantic.kotlin.js.dom.aria.role
 import com.xemantic.kotlin.js.dom.event.keyDown
 import com.xemantic.kotlin.js.dom.nodes
@@ -64,6 +65,8 @@ class ThemeSwitcherItemTest {
             be<HTMLAnchorElement>()
             have(role == "button")
             have(tabIndex == 0)
+            // what a screen reader tells instead of the name it could read: what the item does
+            have(aria.label == "Switch to dark mode")
             firstChild should {
                 be<HTMLElement>()
                 have(textContent == "dark_mode")
@@ -132,6 +135,7 @@ class ThemeSwitcherItemTest {
         clickable.lastChild should {
             have(textContent == "Light mode")
         }
+        assert(clickable.aria.label == "Switch to light mode")
         @Suppress("ReplacePutWithAssignment")
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED")
