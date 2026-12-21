@@ -30,6 +30,7 @@ public abstract class com/xemantic/ui/gradle/GenerateWebpackConfig : org/gradle/
 	public abstract fun getConfigDirectory ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getConfigs ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getScripts ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStyleSheets ()Lorg/gradle/api/file/ConfigurableFileCollection;
 }
 
 public final class com/xemantic/ui/gradle/XemanticUiPlugin : org/gradle/api/Plugin {

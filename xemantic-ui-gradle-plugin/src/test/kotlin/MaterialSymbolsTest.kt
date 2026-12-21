@@ -18,6 +18,7 @@
 package com.xemantic.ui.gradle
 
 import com.xemantic.kotlin.test.assert
+import org.intellij.lang.annotations.Language
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 
@@ -25,6 +26,7 @@ class MaterialSymbolsTest {
 
     private val api = "https://fonts.googleapis.com/css2"
 
+    @Language("css")
     private val fontsCss = """
         /* fallback */
         @font-face {
@@ -34,7 +36,7 @@ class MaterialSymbolsTest {
           font-display: block;
           src: url(https://fonts.gstatic.com/icon/font?kit=abc&skey=def&v=v1) format('woff2');
         }
-
+        
         .material-symbols-outlined {
           font-family: 'Material Symbols Outlined';
         }

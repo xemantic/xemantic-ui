@@ -22,6 +22,7 @@ import com.xemantic.kotlin.test.assert
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
+import org.intellij.lang.annotations.Language
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import java.net.InetSocketAddress
@@ -52,6 +53,7 @@ class GenerateMaterialSymbolsTest {
         googleFonts = HttpServer.create(InetSocketAddress("localhost", 0), 0)
         googleFonts.createContext("/css2") { exchange ->
             requests += exchange.requestURI.rawQuery to exchange.requestHeaders.getFirst("User-Agent")
+            @Language("css")
             val css = """
                 @font-face {
                   font-family: 'Material Symbols Outlined';
@@ -60,7 +62,7 @@ class GenerateMaterialSymbolsTest {
                   font-display: block;
                   src: url(http://localhost:${googleFonts.address.port}/font.woff2) format('woff2');
                 }
-
+                
                 .material-symbols-outlined {
                   font-family: 'Material Symbols Outlined';
                 }
@@ -87,7 +89,7 @@ class GenerateMaterialSymbolsTest {
             plugins {
                 id("com.xemantic.ui")
             }
-
+            
             tasks.generateMaterialSymbols {
                 fontsApi = "$fontsApi"
             ${configuration.prependIndent("    ")}
@@ -113,12 +115,56 @@ class GenerateMaterialSymbolsTest {
 
         // then
         assert(result.outcome == TaskOutcome.SUCCESS)
-        val font = File(projectDir, "build/generated/xemantic-ui/fonts/material-symbols-outlined.woff2")
+        val font = File(projectDir, "build/xemantic-ui/material-symbols/material-symbols-outlined.woff2")
         assert(font.readBytes().contentEquals(fontBytes))
         val (query, userAgent) = requests.single()
         assert(query == "family=Material+Symbols+Outlined&display=block&icon_names=dark_mode,light_mode,menu")
         // otherwise Google Fonts would answer with a TrueType font
         assert(userAgent.startsWith("Mozilla/5.0") && "Chrome/" in userAgent)
+    }
+
+    @Test
+    fun `should write the font-face rule next to the font`() {
+        // given
+        buildScript("""icons = listOf("menu")""")
+
+        // when
+        runner().build()
+
+        // then
+        val css = File(projectDir, "build/xemantic-ui/material-symbols/material-symbols-outlined.css").readText()
+        assert("src: url(material-symbols-outlined.woff2) format('woff2');" in css)
+    }
+
+    @Test
+    fun `should be skipped when no icons are listed`() {
+        // given
+        buildScript("")
+
+        // when
+        val result = runner().build()
+
+        // then
+        assert(result.outcome == TaskOutcome.SKIPPED)
+        assert(requests.isEmpty())
+    }
+
+    @Test
+    fun `should have its style sheet added to what webpack bundles`() {
+        // given
+        buildScript("""icons = listOf("menu")""")
+
+        // when
+        val result = runner()
+            .withArguments("generateWebpackConfig", "--stacktrace")
+            .build()
+
+        // then
+        assert(result.outcome == TaskOutcome.SUCCESS)
+        val config = File(projectDir, "build/xemantic-ui/webpack.config.d/xemantic-ui-beercss-order.js").readText()
+        // canonical: Gradle tells the temporary folder of macOS by its real path
+        val css = File(projectDir, "build/xemantic-ui/material-symbols/material-symbols-outlined.css").canonicalPath.replace("\\", "\\\\")
+        assert(".addStyleSheets(config, [\"$css\"])" in config)
     }
 
     @Test
@@ -136,7 +182,7 @@ class GenerateMaterialSymbolsTest {
         runner().build()
 
         // then
-        assert(File(projectDir, "build/generated/xemantic-ui/fonts/material-symbols-rounded.woff2").isFile)
+        assert(File(projectDir, "build/xemantic-ui/material-symbols/material-symbols-rounded.woff2").isFile)
         assert(requests.single().first == "family=Material+Symbols+Rounded:FILL@0..1&display=block&icon_names=menu")
     }
 
@@ -170,7 +216,7 @@ class GenerateMaterialSymbolsTest {
                   font-display: block;
                   src: url(../fonts/icons.woff2) format('woff2');
                 }
-
+                
             """.trimIndent()
         )
     }
@@ -214,15 +260,31 @@ class GenerateMaterialSymbolsTest {
     }
 
     @Test
-    fun `should fail the build when no icons are listed`() {
+    fun `should fail the build when a task registered by the build script lists no icons`() {
         // given
-        buildScript("")
+        File(projectDir, "build.gradle.kts").writeText(
+            """
+            import com.xemantic.ui.gradle.GenerateMaterialSymbols
+            
+            plugins {
+                id("com.xemantic.ui")
+            }
+            
+            // not the task of the plugin, skipped without icons: nothing but the build script asks for this one
+            tasks.register<GenerateMaterialSymbols>("generateIcons") {
+                fontsApi = "$fontsApi"
+                font = layout.buildDirectory.file("icons.woff2")
+            }
+            """.trimIndent()
+        )
 
         // when
-        val result = runner().buildAndFail()
+        val result = runner()
+            .withArguments("generateIcons", "--stacktrace")
+            .buildAndFail()
 
         // then
-        assert(result.outcome == TaskOutcome.FAILED)
+        assert(result.task(":generateIcons")?.outcome == TaskOutcome.FAILED)
         assert("No icons to generate the font of" in result.output)
         assert(requests.isEmpty())
     }

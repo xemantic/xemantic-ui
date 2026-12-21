@@ -17,17 +17,23 @@
 
 package com.xemantic.ui.gradle
 
+import org.gradle.api.Action
+import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.Task
+import org.gradle.api.artifacts.Dependency
 import org.gradle.api.attributes.Attribute
 import org.gradle.api.file.FileCollection
+import org.gradle.api.file.SourceDirectorySet
 import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.PathSensitivity
 
 /**
  * Registers the tasks preparing what a user interface is made of:
  *
- * - `generateMaterialSymbols`, a [GenerateMaterialSymbols] writing its font
- *   into `build/generated/xemantic-ui/fonts`, once its icons are listed:
+ * - `generateMaterialSymbols`, a [GenerateMaterialSymbols] writing its font, and the style sheet telling it,
+ *   into `build/xemantic-ui/material-symbols`, once its icons are listed:
  *
  * ```kotlin
  * tasks.generateMaterialSymbols {
@@ -35,58 +41,199 @@ import org.gradle.api.provider.Provider
  * }
  * ```
  *
- * - `generateBeerCss`, a [GenerateBeerCss] writing its style sheet
- *   into `build/generated/xemantic-ui/css`, once its version and modules are given:
+ *   The style sheet is added to what the webpack of the application bundles, so nothing has to import it.
  *
- * ```kotlin
- * tasks.generateBeerCss {
- *     version = "5.0.3"
- *     modules = listOf("settings/global", "elements/button")
- * }
- * ```
+ * - `collectComponentStyles`, a [CollectComponentStyles] writing the style sheets of the components of the application
+ *   into `build/generated/xemantic-ui/xemantic-ui`, where the scripts of the components import them from,
+ *   once the folder above it is among the resources of the application.
  *
- * - `generateBeerCssImports`, a [GenerateBeerCssImports] writing the imports of the same modules
- *   into `build/generated/xemantic-ui/css`, for an application bundled with webpack.
+ * - `generateWebpackConfig`, a [GenerateWebpackConfig] writing the scripts of `beercss-order` into `build/xemantic-ui/beercss-order`,
+ *   and a config file setting them up, next to the ones of the `webpack.config.d` of the project, into `build/xemantic-ui/webpack.config.d`:
+ *   the config directory of each webpack task of Kotlin, so that the modules of BeerCSS are bundled in the order BeerCSS has them in,
+ *   followed by the style sheets of the components, and by the ones of the application, which win.
+ *   The config file also has the style sheets of a production bundle minified, with the `css-minimizer-webpack-plugin`
+ *   npm package, which the plugin adds to the ones of the `js` and the `wasmJs` target of an application.
  *
- * Both add the modules the components of the application are made of, the ones of xemantic-ui telling theirs.
+ * - `generateTranslations`, a [GenerateTranslations] writing the `Translations` of the strings in the `i18n` package
+ *   into `build/generated/xemantic-ui-i18n`, a source folder of the `commonMain` source set
+ *   of a Kotlin Multiplatform project, or of the `main` one of a Kotlin JVM project.
+ * - `generateTestTranslations`, the same for the strings in the `i18n` package of the tests,
+ *   into `build/generated/xemantic-ui-i18n-test`, a source folder of the `commonTest` or the `test` source set:
+ *   translations to test with, which the application does not ship.
  */
 public class XemanticUiPlugin : Plugin<Project> {
 
     override fun apply(target: Project) {
         val generatedDir = target.layout.buildDirectory.dir("generated/xemantic-ui")
-        target.tasks.register(
+        // not in generated/xemantic-ui, a resource folder of an application: webpack bundles the font, through its style sheet
+        val materialSymbolsDir = target.layout.buildDirectory.dir("xemantic-ui/material-symbols")
+        val materialSymbols = target.tasks.register(
             "generateMaterialSymbols",
             GenerateMaterialSymbols::class.java
         ) { task ->
             task.description = "Generates the Material Symbols font holding only the icons in use."
             task.font.convention(
-                generatedDir.zip(task.style) { dir, style ->
-                    dir.file("fonts/material-symbols-${style.lowercase()}.woff2")
+                materialSymbolsDir.zip(task.style) { dir, style ->
+                    dir.file("material-symbols-${style.lowercase()}.woff2")
                 }
             )
+            task.css.convention(
+                materialSymbolsDir.zip(task.style) { dir, style ->
+                    dir.file("material-symbols-${style.lowercase()}.css")
+                }
+            )
+            // an application without icons: the webpack tasks depend on this one
+            val icons = task.icons
+            task.onlyIf("icons are listed") { icons.get().isNotEmpty() }
         }
         target.tasks.register(
-            "generateBeerCss",
-            GenerateBeerCss::class.java
+            "collectComponentStyles",
+            CollectComponentStyles::class.java
         ) { task ->
-            task.description = "Generates the style sheet of only the BeerCSS modules in use."
-            task.css.convention(generatedDir.map { it.file("css/beercss.css") })
+            task.description = "Collects the style sheets of the components in use, for the bundler to find."
+            task.styles.convention(generatedDir.map { it.dir("xemantic-ui") })
             task.components.from(target.webComponents())
         }
-        target.tasks.register(
-            "generateBeerCssImports",
-            GenerateBeerCssImports::class.java
+        val webpackConfig = target.tasks.register(
+            "generateWebpackConfig",
+            GenerateWebpackConfig::class.java
         ) { task ->
-            task.description = "Generates the style sheet importing only the BeerCSS modules in use from the npm package."
-            task.css.convention(generatedDir.map { it.file("css/beercss-imports.css") })
-            task.components.from(target.webComponents())
+            task.description = "Generates the webpack config putting the modules of BeerCSS in order."
+            task.configs.from(target.fileTree("webpack.config.d") { tree -> tree.include("*.js") })
+            task.styleSheets.from(materialSymbols.flatMap { it.css })
+            // not in generated/xemantic-ui: a resource folder of an application
+            task.scripts.convention(target.layout.buildDirectory.dir("xemantic-ui/beercss-order"))
+            task.configDirectory.convention(target.layout.buildDirectory.dir("xemantic-ui/webpack.config.d"))
         }
+        target.tasks.configureEach { task ->
+            if (task.isKotlinWebpack()) {
+                val configDirectory = webpackConfig.flatMap { it.configDirectory }
+                task.inputs.dir(configDirectory)
+                    .withPropertyName("xemanticUiWebpackConfig")
+                    .withPathSensitivity(PathSensitivity.NAME_ONLY)
+                task.inputs.dir(webpackConfig.flatMap { it.scripts })
+                    .withPropertyName("xemanticUiBeerCssOrder")
+                    .withPathSensitivity(PathSensitivity.NAME_ONLY)
+                // the font and its style sheet, bundled though no script imports them
+                task.inputs.files(materialSymbols)
+                    .withPropertyName("xemanticUiMaterialSymbols")
+                    .withPathSensitivity(PathSensitivity.NAME_ONLY)
+                task.javaClass
+                    .getMethod("webpackConfigApplier", Action::class.java)
+                    .invoke(task, WebpackConfigDirectory(configDirectory))
+            }
+        }
+        // the minimizer of the style sheets, which the config file generated requires
+        target.configurations.configureEach { configuration ->
+            if (configuration.name in WEB_IMPLEMENTATIONS) {
+                // later: only then the Kotlin Gradle plugin is sure to be applied, and its webpack tasks are there to be seen.
+                // An application has them, bundling or serving it, and a library, with nothing to minify, has none
+                configuration.dependencies.addAllLater(
+                    target.provider {
+                        if (target.tasks.names.any { it.endsWith(WEBPACK_TASK) }) {
+                            listOf(target.devNpm(CSS_MINIMIZER, CSS_MINIMIZER_VERSION))
+                        } else {
+                            emptyList()
+                        }
+                    }
+                )
+            }
+        }
+        target.registerTranslations(
+            name = "generateTranslations",
+            description = "Generates the translations of the strings in the i18n package.",
+            sources = listOf("src/commonMain/kotlin", "src/main/kotlin"),
+            // not in generated/xemantic-ui: a resource folder of an application, with the style sheets of the components
+            generated = "generated/xemantic-ui-i18n",
+            sourceSets = mapOf(
+                "org.jetbrains.kotlin.multiplatform" to "commonMain",
+                "org.jetbrains.kotlin.jvm" to "main"
+            )
+        )
+        target.registerTranslations(
+            name = "generateTestTranslations",
+            description = "Generates the translations of the strings in the i18n package of the tests.",
+            sources = listOf("src/commonTest/kotlin", "src/test/kotlin"),
+            generated = "generated/xemantic-ui-i18n-test",
+            sourceSets = mapOf(
+                "org.jetbrains.kotlin.multiplatform" to "commonTest",
+                "org.jetbrains.kotlin.jvm" to "test"
+            )
+        )
     }
 
 }
 
 /**
- * The libraries of the web variant of an application, where its components tell what they are made of,
+ * Registers a [GenerateTranslations] task of the strings in the `i18n` package of the [sources],
+ * writing to the [generated] folder of the build directory: a source folder of the source set
+ * named in [sourceSets] for the Kotlin plugin applied.
+ */
+private fun Project.registerTranslations(
+    name: String,
+    description: String,
+    sources: List<String>,
+    generated: String,
+    sourceSets: Map<String, String>
+) {
+    val task = tasks.register(name, GenerateTranslations::class.java) { task ->
+        task.description = description
+        sources.forEach { folder ->
+            task.strings.from(
+                fileTree(folder) { tree -> tree.include("**/i18n/*Strings.kt") }
+            )
+        }
+        task.translations.convention(layout.buildDirectory.dir(generated))
+    }
+    sourceSets.forEach { (kotlinPlugin, sourceSet) ->
+        plugins.withId(kotlinPlugin) {
+            kotlinSourceSets().named(sourceSet).configure { kotlinSourceSet ->
+                val kotlin = kotlinSourceSet.javaClass.getMethod("getKotlin").invoke(kotlinSourceSet)
+                (kotlin as SourceDirectorySet).srcDir(task)
+            }
+        }
+    }
+}
+
+/**
+ * Whether a task is a webpack task of Kotlin, bundling or serving an application, told without the types of the Kotlin Gradle plugin.
+ * The webpack of the tests is none: Karma runs it, with the `webpack.config.d` of the project only.
+ */
+private fun Task.isKotlinWebpack(): Boolean = generateSequence<Class<*>>(javaClass) { it.superclass }
+    .any { it.name == "org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpack" }
+
+/** The configurations of what the web targets of Kotlin are made of, the npm packages of their webpack included. */
+private val WEB_IMPLEMENTATIONS = setOf("jsMainImplementation", "wasmJsMainImplementation")
+
+/** What the name of a task of Kotlin bundling an application ends with, like `jsBrowserProductionWebpack`. */
+private const val WEBPACK_TASK = "Webpack"
+
+/**
+ * An npm package of the tooling only, like `devNpm(name, version)` of a build script,
+ * made without the types of the Kotlin Gradle plugin.
+ */
+private fun Project.devNpm(name: String, version: String): Dependency {
+    val devNpm = dependencies.extensions.getByName("devNpm")
+    // the method of its interface: the class implementing it is not public
+    val invoke = generateSequence<Class<*>>(devNpm.javaClass) { it.superclass }
+        .flatMap { type -> type.interfaces.asSequence() }
+        .firstNotNullOf { type ->
+            runCatching { type.getMethod("invoke", String::class.java, String::class.java) }.getOrNull()
+        }
+    return invoke.invoke(devNpm, name, version) as Dependency
+}
+
+/**
+ * The source sets of Kotlin, found without the types of the Kotlin Gradle plugin:
+ * this plugin depends on nothing but Gradle, to be applied next to any version of Kotlin.
+ */
+private fun Project.kotlinSourceSets(): NamedDomainObjectContainer<*> {
+    val kotlin = extensions.getByName("kotlin")
+    return kotlin.javaClass.getMethod("getSourceSets").invoke(kotlin) as NamedDomainObjectContainer<*>
+}
+
+/**
+ * The libraries of the web variant of an application, where its components have their style sheets,
  * if the project has the `js` target of Kotlin.
  *
  * They are asked for as packed: a module of the same build comes as a folder of its compiled code otherwise,

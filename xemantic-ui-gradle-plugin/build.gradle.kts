@@ -23,6 +23,15 @@ plugins {
 
 description = "Gradle tasks preparing what a user interface is made of, like a font of only the icons in use"
 
+kotlin {
+
+    explicitApi()
+
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
+
+}
+
 gradlePlugin {
     website = "https://github.com/xemantic/xemantic-ui"
     vcsUrl = "https://github.com/xemantic/xemantic-ui.git"
@@ -37,6 +46,7 @@ gradlePlugin {
 }
 
 dependencies {
+    implementation(libs.xemantic.kotlin.core)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.xemantic.kotlin.test)
     testImplementation(gradleTestKit())
@@ -44,4 +54,23 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+// the tests of the scripts of beercss-order, run by the Node.js of the build
+val beerCssOrderTest = tasks.register<Exec>("beerCssOrderTest") {
+    group = "verification"
+    description = "Runs the tests of the beercss-order scripts."
+    val nodeJs = rootProject.extensions.getByType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec>()
+    dependsOn(rootProject.tasks.named("kotlinNodeJsSetup"))
+    inputs.dir("src/main/resources/beercss-order").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/test/js").withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.upToDateWhen { true }
+    // the tests are found from where node runs
+    workingDir = file("src/test/js")
+    executable = nodeJs.executable.get()
+    args("--test")
+}
+
+tasks.check {
+    dependsOn(beerCssOrderTest)
 }
