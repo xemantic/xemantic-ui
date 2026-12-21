@@ -18,12 +18,13 @@ package com.xemantic.ui.navigation
 
 /**
  * An item of the navigation, leading to a place of the application.
- * It is what the user chooses from, whatever shows it: a rail, a drawer, or a navigation of the application's own.
+ * It is what the user chooses from, whatever shows it: a rail, a drawer, or a navigation of the application's own,
+ * which is given the items next to the [NavigationViewModel], knowing nothing of them.
  *
  * @param D what a place of the application is to the application itself, like a sealed interface of its own:
  *   two instances of it are the same place when they are equal.
  * @param destination where the item leads to.
- * @param label what the item is called.
+ * @param label what the item is called (displayed in the menu, typically taken from translated strings).
  * @param icon the name of its [Material Symbols](https://fonts.google.com/icons) icon, like `settings`.
  */
 public class NavigationItem<D : Any>(

@@ -19,21 +19,20 @@ package com.xemantic.ui.navigation
 import com.xemantic.ui.storage.LocalStorage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * The navigation of an application, whatever it is displayed with: what the user chooses from, where the user is,
- * and whether its rail is expanded.
+ * The navigation of an application, whatever it is displayed with: where the user is, and whether its rail is expanded.
+ * What the user chooses from, the [NavigationItem]s with their labels and icons, is a matter of what displays it,
+ * so the view model stays the same when they change, like when they are labeled in another language.
  * It is shared by what shows the navigation, by what shows the place the user is at,
  * and by what moves the user, like a router. It knows nothing of any of them,
  * so an application can show it with a navigation of its own instead of the one of this module.
  *
  * @param D what a place of the application is to the application itself, like a sealed interface of its own:
  *   two instances of it are the same place when they are equal.
- * @param items what the user chooses from.
+ * @param initialDestination where the user is at first, see [NavigationViewModel.destination] for where they are now.
  * @param storage where the choice of the user, to have the rail expanded or not, is kept,
  *   to be how the application starts the next time. Where the user is, is not kept.
- * @param destination where the user is at first, the destination of the first of the [items] by default.
  * @param expanded whether the rail is expanded for a user who did not choose yet, see [NavigationViewModel.expanded].
  * @param key the key the choice is kept under, as `true` or `false`.
  * @param category the destination of the item a destination belongs to, like the settings for a profile nested below them,
@@ -41,36 +40,34 @@ import kotlinx.coroutines.flow.asStateFlow
  *   Each destination is a category of its own by default.
  */
 public class NavigationViewModel<D : Any>(
-    public val items: List<NavigationItem<D>>,
+    initialDestination: D,
     private val storage: LocalStorage,
-    destination: D = items.first().destination,
     expanded: Boolean = false,
     private val key: String = "navigation-expanded",
     private val category: (destination: D) -> D = { it }
 ) {
 
-    private val state = MutableStateFlow(destination)
-
     /**
      * Where the user is: the destination of now is its value,
      * and what collects it is given that one at once, and then each destination the user moves to.
      */
-    public val destination: StateFlow<D> = state.asStateFlow()
+    public val destination: StateFlow<D>
+        field = MutableStateFlow(initialDestination)
 
     /**
-     * Whether the [item] is an active one for a user at the [destination], now by default:
+     * Whether an item leading to the destination [item] is an active one for a user at the [destination], now by default:
      * it leads there, or to the category of the [destination], like the settings for a profile nested below them.
      */
     public fun active(
-        item: NavigationItem<D>,
-        destination: D = state.value
-    ): Boolean = item.destination == destination || item.destination == category(destination)
+        item: D,
+        destination: D = this.destination.value
+    ): Boolean = item == destination || item == category(destination)
 
     /**
      * Moves the user to the [destination], which does not have to be the one of an item.
      */
     public fun navigate(destination: D) {
-        state.value = destination
+        this.destination.value = destination
     }
 
     /**
@@ -79,7 +76,7 @@ public class NavigationViewModel<D : Any>(
      * It is where a back arrow leads to, shown only where there is one.
      */
     public fun parent(
-        destination: D = state.value
+        destination: D = this.destination.value
     ): D? = category(destination).takeIf { it != destination }
 
     /**
@@ -103,21 +100,20 @@ public class NavigationViewModel<D : Any>(
         else -> TOP_LEVEL
     }
 
-    // the choice according to the storage, or else what the application starts with
-    private val expandedState = MutableStateFlow(storage[key]?.toBooleanStrictOrNull() ?: expanded)
-
-    private fun choose(expanded: Boolean) {
-        if (expanded == expandedState.value) return
-        storage[key] = expanded.toString()
-        expandedState.value = expanded
-    }
-
     /**
      * Whether the rail of medium and large windows is expanded, showing the label of a destination next to its icon,
      * and the brand on top. It is the choice of the user, made with the menu button of the rail, so it is stored,
      * and has nothing to do with the drawer of small windows, which is open only until the user is done with it.
      */
-    public val expanded: StateFlow<Boolean> = expandedState.asStateFlow()
+    public val expanded: StateFlow<Boolean>
+        // the choice according to the storage, or else what the application starts with
+        field = MutableStateFlow(storage[key]?.toBooleanStrictOrNull() ?: expanded)
+
+    private fun choose(expanded: Boolean) {
+        if (expanded == this.expanded.value) return
+        storage[key] = expanded.toString()
+        this.expanded.value = expanded
+    }
 
     /**
      * Expands the rail.
@@ -137,7 +133,7 @@ public class NavigationViewModel<D : Any>(
      * Expands the collapsed rail, and collapses the expanded one, which is what its menu button does.
      */
     public fun toggleExpanded() {
-        choose(!expandedState.value)
+        choose(!expanded.value)
     }
 
 }
