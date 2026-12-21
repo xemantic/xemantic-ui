@@ -20,7 +20,7 @@ import com.xemantic.ui.navigation.NavigationItem
 
 /**
  * A place of the demo: where the user can be, whatever shows the screen there.
- * It is all the navigation knows of a place: the web demo alone has an address for each, see its `DemoRoutes`.
+ * It is all the navigation knows of a place: the web demo alone has an address for each, see its `Routes`.
  */
 sealed interface Destination {
 
@@ -41,7 +41,7 @@ sealed interface Destination {
         /** xemantic-ui-navigation: what to look at, as the navigation itself is around the screen. */
         NAVIGATION,
 
-        /** xemantic-ui-theme: what to look at, as the switcher itself is at the top of each screen. */
+        /** xemantic-ui-theme: what to look at, as the switcher itself is in the navigation of each screen. */
         THEME,
 
         /** xemantic-ui-tree: a tree to unroll, on the web. */
@@ -51,6 +51,9 @@ sealed interface Destination {
         TIME
 
     }
+
+    /** What the user sets the demo to: the language it is shown in. */
+    data object Settings : Destination
 
     /**
      * Where there is no screen: only an address can lead there, so only the web demo ever does.
@@ -68,7 +71,8 @@ sealed interface Destination {
             strings: DemoStrings
         ): List<NavigationItem<Destination>> = listOf(
             NavigationItem(Home, Home.title(strings), "home"),
-            NavigationItem(Features, Features.title(strings), "widgets")
+            NavigationItem(Features, Features.title(strings), "widgets"),
+            NavigationItem(Settings, Settings.title(strings), "settings")
         )
 
         /**
@@ -97,6 +101,7 @@ fun Destination.title(
     Destination.Feature.THEME -> strings.Theme
     Destination.Feature.TREE -> strings.Tree
     Destination.Feature.BEERCSS -> strings.BeerCSS
+    Destination.Settings -> strings.Settings
     is Destination.NotFound -> strings.`Not found`
 }
 
@@ -113,5 +118,6 @@ fun Destination.description(
     Destination.Feature.THEME -> strings.`Theme description`
     Destination.Feature.TREE -> strings.`Tree description`
     Destination.Feature.BEERCSS -> strings.`BeerCSS description`
+    Destination.Settings -> strings.`Settings description`
     is Destination.NotFound -> strings.`There is nothing at`(path)
 }
