@@ -29,17 +29,14 @@ import kotlin.test.Test
  */
 class NavigationTransitionTest {
 
-    private val home = NavigationItem<Place>(Place.Home, "Home", "home")
-    private val settings = NavigationItem<Place>(Place.Settings, "Settings", "settings")
-
     @Test
     fun `should go forward to a destination below the one left`() {
         // given
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -61,8 +58,8 @@ class NavigationTransitionTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -84,8 +81,8 @@ class NavigationTransitionTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -107,8 +104,8 @@ class NavigationTransitionTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -130,8 +127,8 @@ class NavigationTransitionTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
@@ -153,8 +150,8 @@ class NavigationTransitionTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(
-            listOf(home, settings),
+        val viewModel = NavigationViewModel<Place>(
+            Place.Home,
             storage,
             category = { if (it is Place.Profile) Place.Settings else it }
         )
