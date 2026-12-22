@@ -11,12 +11,11 @@ xemanticKotlinTest = "1.18.0"
 kotlinxCoroutines = "1.11.0"
 # mobile and desktop
 compose = "1.13.0"
-composeMaterialIcons = "1.7.3"
 composeNavigation3 = "1.2.0"
 # web, the npm package of the demo
 beerCss = "5.0.3"
 # the browser the tests of the web demo drive
-playwright = "1.66.0"
+playwright = "1.66.1"
 # plugins
 versionCatalogUpdatePlugin = "1.1.2"
 dokkaPlugin = "2.3.1"
@@ -38,7 +37,6 @@ xemantic-kotlin-test = { module = "com.xemantic.kotlin:xemantic-kotlin-test", ve
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose" }
-compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "composeMaterialIcons" }
 compose-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "composeNavigation3" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
