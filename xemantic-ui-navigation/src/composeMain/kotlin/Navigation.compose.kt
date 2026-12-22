@@ -63,12 +63,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.PathBuilder
-import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -82,6 +77,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.xemantic.ui.icon.materialSymbol
 import com.xemantic.ui.navigation.i18n.enNavigationStrings
 import kotlinx.coroutines.launch
 
@@ -99,17 +95,15 @@ import kotlinx.coroutines.launch
  *
  * ```kotlin
  * val viewModel = remember {
- *     NavigationViewModel(
- *         items = listOf(
- *             NavigationItem(Home, "Home", "home"),
- *             NavigationItem(Settings, "Settings", "settings")
- *         ),
- *         storage = storage
- *     )
+ *     NavigationViewModel<Destination>(Home, storage)
  * }
  * Navigation(
  *     viewModel = viewModel,
- *     icon = { icon, selected -> Icon(iconOf(icon, filled = selected), contentDescription = null) }
+ *     items = listOf(
+ *         NavigationItem(Home, "Home", "home"),
+ *         NavigationItem(Settings, "Settings", "settings")
+ *     ),
+ *     icon = { icon, selected -> Icon(materialSymbol(icon, outlined = !selected), contentDescription = null) }
  * ) {
  *     val destination by viewModel.destination.collectAsState()
  *     // the screen of the destination
@@ -129,9 +123,10 @@ import kotlinx.coroutines.launch
  * onNodeWithTagPath("x-ui-navigation-rail", "x-ui-navigation-item:Settings").performClick()
  * ```
  *
- * @param viewModel what the user chooses from, and where the user is: the item leading there,
+ * @param viewModel where the user is: the item leading there,
  *   or the one it is nested below, is marked as the active one, and the user is moved to the destination of the item chosen.
  *   The rail is as expanded as the view model is, which its menu button toggles.
+ * @param items what the user chooses from.
  * @param icon draws the icon of an item, given its name, like `settings`: the application decides which of its icons that is,
  *   the filled one where the item is the selected one, as Material 3 wants it. Its color, and the indicator behind it, are of Material 3.
  * @param modifier the modifier of the whole navigation, the content included.
@@ -159,12 +154,13 @@ import kotlinx.coroutines.launch
 @Composable
 public fun <D : Any> Navigation(
     viewModel: NavigationViewModel<D>,
+    items: List<NavigationItem<D>>,
     icon: @Composable (icon: String, selected: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     strings: NavigationStrings = enNavigationStrings,
     brand: @Composable () -> Unit = {},
     title: (destination: D) -> String = { destination ->
-        viewModel.items.firstOrNull { it.destination == destination }?.label.orEmpty()
+        items.firstOrNull { it.destination == destination }?.label.orEmpty()
     },
     titleContent: @Composable (destination: D, text: @Composable () -> Unit) -> Unit = { _, text -> text() },
     contentMargin: Dp = DrawerIconInset,
@@ -175,9 +171,9 @@ public fun <D : Any> Navigation(
     val destination by viewModel.destination.collectAsState()
     BoxWithConstraints(modifier) {
         if (maxWidth < SmallWindow) {
-            Drawer(viewModel, destination, icon, strings, brand, title, titleContent, contentMargin, drawerActions, content)
+            Drawer(viewModel, items, destination, icon, strings, brand, title, titleContent, contentMargin, drawerActions, content)
         } else {
-            Rail(viewModel, destination, icon, strings, brand, title, titleContent, contentMargin, railActions, content)
+            Rail(viewModel, items, destination, icon, strings, brand, title, titleContent, contentMargin, railActions, content)
         }
     }
 }
@@ -185,6 +181,7 @@ public fun <D : Any> Navigation(
 @Composable
 private fun <D : Any> Rail(
     viewModel: NavigationViewModel<D>,
+    items: List<NavigationItem<D>>,
     destination: D,
     icon: @Composable (icon: String, selected: Boolean) -> Unit,
     strings: NavigationStrings,
@@ -233,7 +230,7 @@ private fun <D : Any> Rail(
                             modifier = Modifier.zIndex(1f).testTag("x-ui-navigation-menu")
                         ) {
                             // as on the web: the icon tells that the same button collapses the rail again
-                            Icon(if (expanded) MenuOpen else Menu, contentDescription = strings.Menu)
+                            Icon(materialSymbol(if (expanded) "menu_open" else "menu"), contentDescription = strings.Menu)
                         }
                         if (branded) {
                             RailLabel(
@@ -248,8 +245,8 @@ private fun <D : Any> Rail(
                     }
                 }
             ) {
-                viewModel.items.forEach { item ->
-                    val selected = viewModel.active(item, destination)
+                items.forEach { item ->
+                    val selected = viewModel.active(item.destination, destination)
                     WideNavigationRailItem(
                         selected = selected,
                         onClick = { viewModel.navigate(item.destination) },
@@ -273,6 +270,7 @@ private fun <D : Any> Rail(
 @Composable
 private fun <D : Any> Drawer(
     viewModel: NavigationViewModel<D>,
+    items: List<NavigationItem<D>>,
     destination: D,
     icon: @Composable (icon: String, selected: Boolean) -> Unit,
     strings: NavigationStrings,
@@ -298,8 +296,8 @@ private fun <D : Any> Drawer(
                 ) {
                     Brand(brand)
                 }
-                viewModel.items.forEach { item ->
-                    val selected = viewModel.active(item, destination)
+                items.forEach { item ->
+                    val selected = viewModel.active(item.destination, destination)
                     NavigationDrawerItem(
                         label = { Text(item.label) },
                         selected = selected,
@@ -330,7 +328,7 @@ private fun <D : Any> Drawer(
                     onClick = { scope.launch { drawer.open() } },
                     modifier = Modifier.testTag("x-ui-navigation-menu")
                 ) {
-                    Icon(Menu, contentDescription = strings.Menu)
+                    Icon(materialSymbol("menu"), contentDescription = strings.Menu)
                 }
             },
             content = content
@@ -404,7 +402,7 @@ private fun <D : Any> BarAbove(
                             onClick = { viewModel.navigateUp() },
                             modifier = Modifier.testTag("x-ui-navigation-back")
                         ) {
-                            Icon(ArrowBack, contentDescription = strings.Back)
+                            Icon(materialSymbol("arrow_back"), contentDescription = strings.Back)
                         }
                         menu != null -> menu()
                         // no button: the title starts at the margin of the content, the space after a button included
@@ -506,75 +504,3 @@ private val SlideDistance = 30.dp
 
 /** How far the icon of a button, of 24 dp, is from the edge of the 48 dp the button is laid out in, to be touched. */
 private val IconInset = 12.dp
-
-/**
- * The Material Symbols `arrow_back` icon, pointing the other way where the language is written from the right.
- */
-private val ArrowBack: ImageVector by lazy {
-    ImageVector.Builder(
-        name = "ArrowBack",
-        defaultWidth = 24.dp,
-        defaultHeight = 24.dp,
-        viewportWidth = 24f,
-        viewportHeight = 24f,
-        autoMirror = true
-    ).apply {
-        // the color is the one of the Icon drawing it
-        path(fill = SolidColor(Color.Black)) {
-            moveTo(20f, 11f)
-            horizontalLineTo(7.83f)
-            lineToRelative(5.59f, -5.59f)
-            lineTo(12f, 4f)
-            lineToRelative(-8f, 8f)
-            lineToRelative(8f, 8f)
-            lineToRelative(1.41f, -1.41f)
-            lineTo(7.83f, 13f)
-            horizontalLineTo(20f)
-            close()
-        }
-    }.build()
-}
-
-/** The Material Symbols `menu` icon, drawn here for the navigation to need no icon library. */
-private val Menu: ImageVector by lazy { menuIcon("Menu", bars = listOf(21f, 21f, 21f)) }
-
-/** The Material Symbols `menu_open` icon: shorter bars, and an arrow pointing where the expanded rail collapses to. */
-private val MenuOpen: ImageVector by lazy {
-    menuIcon("MenuOpen", bars = listOf(16f, 13f, 16f)) {
-        moveTo(21f, 15.59f)
-        lineTo(17.42f, 12f)
-        lineTo(21f, 8.41f)
-        lineTo(19.59f, 7f)
-        lineToRelative(-5f, 5f)
-        lineToRelative(5f, 5f)
-        close()
-    }
-}
-
-/**
- * An icon of three bars, each ending at one of the [bars], and of the [arrow] next to them, if any.
- */
-private fun menuIcon(
-    name: String,
-    bars: List<Float>,
-    arrow: (PathBuilder.() -> Unit)? = null
-): ImageVector = ImageVector.Builder(
-    name = name,
-    defaultWidth = 24.dp,
-    defaultHeight = 24.dp,
-    viewportWidth = 24f,
-    viewportHeight = 24f
-).apply {
-    // the color is the one of the Icon drawing it
-    val fill = SolidColor(Color.Black)
-    listOf(6f, 11f, 16f).zip(bars).forEach { [top, end] ->
-        path(fill = fill) {
-            moveTo(3f, top)
-            horizontalLineTo(end)
-            verticalLineTo(top + 2f)
-            horizontalLineTo(3f)
-            close()
-        }
-    }
-    if (arrow != null) path(fill = fill, pathBuilder = arrow)
-}.build()
