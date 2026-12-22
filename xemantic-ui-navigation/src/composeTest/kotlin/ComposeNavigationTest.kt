@@ -86,6 +86,7 @@ class ComposeNavigationTest {
         Box(Modifier.requiredSize(width = width, height = 600.dp)) {
             Navigation(
                 viewModel = viewModel,
+                items = items,
                 icon = { icon, selected -> Text(if (selected) "selected icon of $icon" else "icon of $icon") },
                 railActions = { Text("A rail action", Modifier.testTag("rail-action")) },
                 drawerActions = { Text("A drawer action", Modifier.testTag("drawer-action").clickable {}) },
@@ -103,7 +104,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -127,7 +128,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, destination = Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
         val colors = lightColorScheme(surface = Color.Blue, surfaceContainer = Color.Red)
 
         // when
@@ -151,7 +152,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -172,7 +173,7 @@ class ComposeNavigationTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
 
         // when
@@ -203,7 +204,7 @@ class ComposeNavigationTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
         // an icon is nothing but its pixels to a test: the ones of the same button, drawn on the same machine, are compared
         val collapsed = onNodeWithTagPath("x-ui-navigation-rail", "x-ui-navigation-menu").captureToImage().pixels()
@@ -240,7 +241,7 @@ class ComposeNavigationTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
 
         // when
@@ -273,7 +274,7 @@ class ComposeNavigationTest {
             every { get("navigation-expanded") } returns null
             every { put(any(), any()) } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
         setContent { NavigationOf(viewModel, width = 900.dp) }
         fun brand() = onNodeWithTagPath("x-ui-navigation-rail", "brand").getUnclippedBoundsInRoot().left
         // the time of the animations is the one of the test
@@ -310,7 +311,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -330,7 +331,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
 
         // when
@@ -351,7 +352,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
 
         // when
@@ -371,7 +372,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -391,7 +392,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         setContent { NavigationOf(viewModel, width = 400.dp) }
@@ -411,7 +412,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -437,7 +438,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 400.dp) }
@@ -462,13 +463,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent {
             Box(Modifier.requiredSize(width = 400.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, selected -> Text(if (selected) "selected icon of $icon" else "icon of $icon") },
                     strings = deNavigationStrings
                 ) {
@@ -491,7 +493,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
 
         // when
@@ -512,11 +514,12 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent {
             Box(Modifier.requiredSize(width = 400.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, _ -> Text("icon of $icon", Modifier.testTag("icon:$icon")) },
                     brand = { Text("xemantic-ui", Modifier.testTag("brand")) },
                     // not the one of the drawer, whose headline starts where Material 3 has it
@@ -553,7 +556,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
         onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-menu").performClick()
         val drawer = onNodeWithTagPath("x-ui-navigation-drawer").getUnclippedBoundsInRoot()
@@ -577,7 +580,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
         onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-menu").performClick()
 
@@ -599,7 +602,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
 
         // when
@@ -623,7 +626,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -642,7 +645,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
         onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-menu").performClick()
 
@@ -665,7 +668,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -698,13 +701,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings)
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage)
 
         // when
         setContent {
             Box(Modifier.requiredSize(width = 900.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, _ -> Text("icon of $icon") }
                 ) {
                     Text("The content")
@@ -732,7 +736,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
 
         // when
@@ -752,7 +756,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -775,7 +779,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
 
         // when
@@ -796,7 +800,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
         val menu = onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-menu").getUnclippedBoundsInRoot()
 
@@ -825,13 +829,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Profile("alice"), category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Profile("alice"), storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent {
             Box(Modifier.requiredSize(width = 900.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, _ -> Text("icon of $icon") },
                     strings = deNavigationStrings
                 ) {
@@ -854,7 +859,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent { NavigationOf(viewModel, width = 900.dp) }
@@ -884,13 +889,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
 
         // when
         setContent {
             Box(Modifier.requiredSize(width = 400.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, _ -> Text("icon of $icon") },
                     contentMargin = 16.dp
                 ) {
@@ -916,11 +922,12 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent {
             Box(Modifier.requiredSize(width = 400.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, _ -> Text("icon of $icon", Modifier.testTag("icon:$icon")) }
                 ) {
                     Text("The content")
@@ -952,13 +959,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         val colors = lightColorScheme(surface = Color.Blue, surfaceContainer = Color.Red)
         setContent {
             MaterialTheme(colors) {
                 Box(Modifier.requiredSize(width = 900.dp, height = 600.dp)) {
                     Navigation(
                         viewModel = viewModel,
+                        items = items,
                         icon = { icon, _ -> Text("icon of $icon") }
                     ) {
                         // longer than the window
@@ -1006,7 +1014,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         var colors by mutableStateOf(lightColorScheme(surface = Color.Blue, surfaceContainer = Color.Red))
         setContent {
             MaterialTheme(colors) { NavigationOf(viewModel, width = 900.dp) }
@@ -1035,13 +1043,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         val colors = lightColorScheme(surface = Color.Blue, surfaceContainer = Color.Red)
         setContent {
             MaterialTheme(colors) {
                 Box(Modifier.requiredSize(width = 900.dp, height = 600.dp)) {
                     Navigation(
                         viewModel = viewModel,
+                        items = items,
                         icon = { icon, _ -> Text("icon of $icon") }
                     ) {
                         // longer than the window
@@ -1088,7 +1097,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
         // the time of the animations is the one of the test
         mainClock.autoAdvance = false
@@ -1112,7 +1121,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
         fun back() = onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-back").getUnclippedBoundsInRoot().left
         fun title() = onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-title").getUnclippedBoundsInRoot().left
@@ -1153,7 +1162,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 400.dp) }
         fun menu() = onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-menu").getUnclippedBoundsInRoot().left
         fun title() = onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-title").getUnclippedBoundsInRoot().left
@@ -1194,7 +1203,7 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Settings, category = { if (it is Place.Profile) Place.Settings else it })
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage, category = { if (it is Place.Profile) Place.Settings else it })
         setContent { NavigationOf(viewModel, width = 900.dp) }
         fun title() = onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-title")
         val settled = title().getUnclippedBoundsInRoot().left
@@ -1220,13 +1229,14 @@ class ComposeNavigationTest {
         val storage = mock<LocalStorage> {
             every { get("navigation-expanded") } returns null
         }
-        val viewModel = NavigationViewModel(items, storage, Place.Home)
+        val viewModel = NavigationViewModel<Place>(Place.Home, storage)
 
         // when
         setContent {
             Box(Modifier.requiredSize(width = 900.dp, height = 600.dp)) {
                 Navigation(
                     viewModel = viewModel,
+                    items = items,
                     icon = { icon, _ -> Text("icon of $icon") },
                     title = { "Title of $it" },
                     titleContent = { destination, text ->
@@ -1255,6 +1265,43 @@ class ComposeNavigationTest {
         onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-title")
             .assertTextEquals("Title of Settings")
             .assert(isHeading())
+        verify(exhaustiveOrder) {
+            @Suppress("RETURN_VALUE_NOT_USED_COERCION")
+            storage["navigation-expanded"] // read once, when the view model is made
+        }
+    }
+
+    @Test
+    fun `should label the items anew when given other ones while the view model stays the same`() = runComposeUiTest {
+        // given
+        val storage = mock<LocalStorage> {
+            every { get("navigation-expanded") } returns null
+        }
+        val viewModel = NavigationViewModel<Place>(Place.Settings, storage)
+        var shown by mutableStateOf(items)
+        setContent {
+            Box(Modifier.requiredSize(width = 900.dp, height = 600.dp)) {
+                Navigation(
+                    viewModel = viewModel,
+                    items = shown,
+                    icon = { icon, _ -> Text("icon of $icon") }
+                ) {
+                    Text("The content")
+                }
+            }
+        }
+
+        // when
+        shown = listOf(
+            NavigationItem(Place.Home, "Start", "home"),
+            NavigationItem(Place.Settings, "Einstellungen", "settings")
+        )
+
+        // then
+        onNodeWithTagPath("x-ui-navigation-rail", "x-ui-navigation-item:Home").assertTextContains("Start").assertIsNotSelected()
+        onNodeWithTagPath("x-ui-navigation-rail", "x-ui-navigation-item:Settings").assertTextContains("Einstellungen").assertIsSelected()
+        // the label of the item is also the title, unless given one
+        onNodeWithTagPath("x-ui-navigation-bar", "x-ui-navigation-title").assertTextEquals("Einstellungen")
         verify(exhaustiveOrder) {
             @Suppress("RETURN_VALUE_NOT_USED_COERCION")
             storage["navigation-expanded"] // read once, when the view model is made
