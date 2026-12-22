@@ -21,6 +21,8 @@ import com.xemantic.kotlin.js.dom.invoke
 import com.xemantic.ui.beercss.beerCssRipple
 import com.xemantic.ui.demo.features.beercss.BeerCssScreenStrings
 import com.xemantic.ui.demo.features.beercss.i18n.translations
+import com.xemantic.ui.demo.features.filament.FilamentScreenStrings
+import com.xemantic.ui.demo.features.filament.i18n.translations
 import com.xemantic.ui.demo.features.navigation.NavigationScreenStrings
 import com.xemantic.ui.demo.features.navigation.i18n.translations
 import com.xemantic.ui.demo.features.theme.ThemeScreenStrings
@@ -105,6 +107,7 @@ fun main() {
             timeScreenStrings = TimeScreenStrings.translations[language],
             navigationScreenStrings = NavigationScreenStrings.translations[language],
             themeScreenStrings = ThemeScreenStrings.translations[language],
+            filamentScreenStrings = FilamentScreenStrings.translations[language],
             beerCssScreenStrings = BeerCssScreenStrings.translations[language],
             navigationViewModel = navigationViewModel,
             themeViewModel = themeViewModel,

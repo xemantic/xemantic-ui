@@ -24,6 +24,7 @@ package com.xemantic.ui.demo
  *
  * @param `Home description` what is at home, like the other descriptions a whole sentence,
  *   so named after what it describes, not after its English text.
+ * @param Locomotive what the last scene of the Filament screen is called, the only one which illustrates no feature.
  * @param Language what the choice of the settings screen is called: the languages themselves are not translated,
  *   each calling itself, see [languageName].
  * @param `Introduction on the web` what xemantic-ui is, told at home by the demo made of BeerCSS elements.
@@ -42,7 +43,9 @@ class DemoStrings(
     val Navigation: String,
     val Theme: String,
     val Tree: String,
+    val Filament: String,
     val BeerCSS: String,
+    val Locomotive: String,
     val Settings: String,
     val Language: String,
     val `Home description`: String,
@@ -51,6 +54,7 @@ class DemoStrings(
     val `Navigation description`: String,
     val `Theme description`: String,
     val `Tree description`: String,
+    val `Filament description`: String,
     val `BeerCSS description`: String,
     val `Settings description`: String,
     val `Introduction on the web`: String,

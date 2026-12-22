@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <!-- the light, and its rays -->
+  <circle cx="84" cy="44" r="12"/>
+  <path fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" d="M84 18v6M84 64v6M58 44h6M104 44h6M65.600 25.600l4.200 4.200M98.200 58.200l4.200 4.200M65.600 62.400l4.200-4.200M98.200 29.800l4.200-4.200"/>
+  <!-- the three faces of a cube, the one turned to the light the lightest -->
+  <path fill-opacity=".3" d="M176 38l52 28l-52 28l-52-28z"/>
+  <path fill-opacity=".6" d="M122 70l52 28v56l-52-28z"/>
+  <path d="M230 70l-52 28v56l52-28z"/>
+</svg>

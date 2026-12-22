@@ -54,6 +54,10 @@ import java.util.concurrent.Callable
  *   into `build/generated/xemantic-ui/xemantic-ui`: the folder above it is among the resources of an application
  *   with the `js` target, where the scripts of the components import them from.
  *
+ * - `downloadFilamentRuntime`, a [DownloadFilamentRuntime] writing the WebAssembly the `filamentView` of `xemantic-ui-filament`
+ *   renders with into `build/generated/xemantic-ui-filament`, a resource folder of an application with the `js` target:
+ *   of the version of filament-kmp the application depends on, and nothing where it depends on none.
+ *
  * - `generateWebpackConfig`, a [GenerateWebpackConfig] writing the scripts of `beercss-order` into `build/xemantic-ui/beercss-order`,
  *   and a config file setting them up, next to the ones of the `webpack.config.d` of the project, into `build/xemantic-ui/webpack.config.d`:
  *   the config directory of each webpack task of Kotlin, so that the modules of BeerCSS are bundled in the order BeerCSS has them in,
@@ -115,6 +119,16 @@ public class XemanticUiPlugin : Plugin<Project> {
             task.components.from(target.webComponents())
         }
         target.addComponentStyles(componentStyles)
+        val filamentRuntime = target.tasks.register(
+            "downloadFilamentRuntime",
+            DownloadFilamentRuntime::class.java
+        ) { task ->
+            task.description = "Downloads the WebAssembly of Filament, for the applications showing 3D scenes on the web."
+            task.version.convention(target.filamentVersion())
+            // not in generated/xemantic-ui: that one is written to by another task
+            task.resources.convention(target.layout.buildDirectory.dir("generated/xemantic-ui-filament"))
+        }
+        target.addWebResources(target.files(filamentRuntime))
         val webpackConfig = target.tasks.register(
             "generateWebpackConfig",
             GenerateWebpackConfig::class.java
@@ -247,6 +261,11 @@ private fun Project.addComposeResources(task: TaskProvider<*>) {
 private fun Project.addComponentStyles(task: TaskProvider<CollectComponentStyles>) {
     // built by the task, instead of mapped from its output: that one Gradle maps only once the task is done
     val folder = files(provider { task.get().styles.get().asFile.parentFile }).builtBy(task)
+    addWebResources(folder)
+}
+
+/** Adds the [folder] to the resources of the web variant of an application, and never to the ones of a library. */
+private fun Project.addWebResources(folder: FileCollection) {
     // told only when the resources are asked for: the binaries of the target are declared after its source set is there
     val resources = files(Callable { if (isWebApplication()) folder else files() })
     plugins.withId("org.jetbrains.kotlin.multiplatform") {
@@ -256,6 +275,20 @@ private fun Project.addComponentStyles(task: TaskProvider<CollectComponentStyles
             }
         }
     }
+}
+
+/**
+ * The version of filament-kmp the `js` target of the project depends on, if it does, and usually through `xemantic-ui-filament`:
+ * its WebAssembly fits only the libraries of the very same version.
+ */
+private fun Project.filamentVersion(): Provider<String> = provider {
+    configurations.findByName("jsRuntimeClasspath")
+        ?.incoming
+        ?.resolutionResult
+        ?.allComponents
+        ?.firstNotNullOfOrNull { component ->
+            component.moduleVersion?.takeIf { it.group == FILAMENT_GROUP }?.version
+        }
 }
 
 /** Whether the project bundles a web application, unlike a library: only then Kotlin has registered the webpack tasks. */
@@ -279,6 +312,9 @@ private fun Task.isKotlinWebpack(): Boolean = generateSequence<Class<*>>(javaCla
 
 /** The configurations of what the web targets of Kotlin are made of, the npm packages of their webpack included. */
 private val WEB_IMPLEMENTATIONS = setOf("jsMainImplementation", "wasmJsMainImplementation")
+
+/** The group of the libraries of filament-kmp. */
+private const val FILAMENT_GROUP = "io.github.erkko68.filament"
 
 /** What the name of a task of Kotlin bundling an application ends with, like `jsBrowserProductionWebpack`. */
 private const val WEBPACK_TASK = "Webpack"

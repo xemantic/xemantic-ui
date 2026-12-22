@@ -5,6 +5,14 @@ public abstract class com/xemantic/ui/gradle/CollectComponentStyles : org/gradle
 	public abstract fun getStyles ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
+public abstract class com/xemantic/ui/gradle/DownloadFilamentRuntime : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun download ()V
+	public abstract fun getReleases ()Lorg/gradle/api/provider/Property;
+	public abstract fun getResources ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getVersion ()Lorg/gradle/api/provider/Property;
+}
+
 public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbolDrawables : org/gradle/api/DefaultTask {
 	public fun <init> ()V
 	public final fun generate ()V

@@ -30,6 +30,8 @@ include(
     "xemantic-ui-beercss",
     "xemantic-ui-icon",
     "xemantic-ui-tree",
+    "xemantic-ui-filament",
+    "xemantic-ui-mesh",
     "xemantic-ui-test",
     "xemantic-ui-gradle-plugin",
     "xemantic-ui-demo",

@@ -68,6 +68,15 @@ kotlin {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(javaTarget)
             freeCompilerArgs.add("-Xjdk-release=$javaTarget")
         }
+        // what compiles the materials of Filament while the demo is built, and is no part of it
+        compilations.create("materials") {
+            defaultSourceSet.dependencies {
+                implementation(libs.filament.filamat)
+                // the compiler plugin of Compose runs over each compilation of the target, and fails without it
+                compileOnly(libs.compose.runtime)
+                implementation(libs.jetbrains.annotations)
+            }
+        }
     }
 
     // the variants below are not built unless asked for, until they are stable: the demo is the web and the desktop one
@@ -111,6 +120,25 @@ kotlin {
         jvmMain.get().dependsOn(composeMain)
         if (ios || macos) {
             appleMain.get().dependsOn(composeMain)
+        }
+
+        // the scenes of the Filament screen are common code of the web and of the desktop variant:
+        // openrndr-math, which xemantic-ui-mesh works them out with, is not published for the targets of Apple
+        val filamentMain = create("filamentMain") { dependsOn(commonMain.get()) }
+        jsMain.get().dependsOn(filamentMain)
+        jvmMain.get().dependsOn(filamentMain)
+        val filamentTest = create("filamentTest") { dependsOn(commonTest.get()) }
+        jsTest.get().dependsOn(filamentTest)
+        jvmTest.get().dependsOn(filamentTest)
+
+        filamentMain.dependencies {
+            implementation(project(":xemantic-ui-filament"))
+            // the glTF models of Filament
+            implementation(libs.filament.gltfio)
+            // the blurring of the sky reflected by the models
+            implementation(libs.filament.utils)
+            // the shapes the models are made of, with the vectors and the matrices of openrndr-math placing them
+            implementation(project(":xemantic-ui-mesh"))
         }
 
         commonMain {
@@ -185,6 +213,28 @@ composeCompiler {
         org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.jvm,
         org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.native
     )
+}
+
+// the shaders of the glass and of the grid, compiled into a source for each variant, see src/jvmMaterials
+val materialsCompiler = kotlin.jvm().compilations.named("materials")
+val compileFilamentMaterials = tasks.register<JavaExec>("compileFilamentMaterials") {
+    group = "xemantic-ui"
+    description = "Compiles the Filament materials of the demo into Kotlin sources"
+    val sources = layout.buildDirectory.dir("generated/filament-materials")
+    classpath(materialsCompiler.map { it.output.allOutputs }, materialsCompiler.map { it.runtimeDependencyFiles!! })
+    mainClass = "com.xemantic.ui.demo.materials.CompileMaterialsKt"
+    // the compiler is a native library
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    args(listOf("js", "jvm").map { sources.get().dir(it).asFile.path })
+    outputs.dir(sources)
+}
+
+kotlin.sourceSets {
+    listOf("js", "jvm").forEach { variant ->
+        named("${variant}Main") {
+            kotlin.srcDir(compileFilamentMaterials.map { layout.buildDirectory.dir("generated/filament-materials/$variant").get() })
+        }
+    }
 }
 
 // the drawings of the demo, src/brand/*.svg, are the same files for both variants: the web one has the folder among its resources,

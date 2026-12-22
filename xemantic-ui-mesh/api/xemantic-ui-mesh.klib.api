@@ -1,0 +1,101 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-mesh>
+final class com.xemantic.ui.mesh/Bytes { // com.xemantic.ui.mesh/Bytes|null[0]
+    constructor <init>() // com.xemantic.ui.mesh/Bytes.<init>|<init>(){}[0]
+
+    final var size // com.xemantic.ui.mesh/Bytes.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // com.xemantic.ui.mesh/Bytes.size.<get-size>|<get-size>(){}[0]
+
+    final fun byte(kotlin/Int) // com.xemantic.ui.mesh/Bytes.byte|byte(kotlin.Int){}[0]
+    final fun float(kotlin/Double) // com.xemantic.ui.mesh/Bytes.float|float(kotlin.Double){}[0]
+    final fun int(kotlin/Int) // com.xemantic.ui.mesh/Bytes.int|int(kotlin.Int){}[0]
+    final fun short(kotlin/Int) // com.xemantic.ui.mesh/Bytes.short|short(kotlin.Int){}[0]
+    final fun toByteArray(): kotlin/ByteArray // com.xemantic.ui.mesh/Bytes.toByteArray|toByteArray(){}[0]
+    final fun vector(org.openrndr.math/Vector3) // com.xemantic.ui.mesh/Bytes.vector|vector(org.openrndr.math.Vector3){}[0]
+}
+
+final class com.xemantic.ui.mesh/Material { // com.xemantic.ui.mesh/Material|null[0]
+    constructor <init>(kotlin/Int, kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Boolean = ..., kotlin/String? = ...) // com.xemantic.ui.mesh/Material.<init>|<init>(kotlin.Int;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Boolean;kotlin.String?){}[0]
+
+    final val alpha // com.xemantic.ui.mesh/Material.alpha|{}alpha[0]
+        final fun <get-alpha>(): kotlin/Double // com.xemantic.ui.mesh/Material.alpha.<get-alpha>|<get-alpha>(){}[0]
+    final val color // com.xemantic.ui.mesh/Material.color|{}color[0]
+        final fun <get-color>(): kotlin/Int // com.xemantic.ui.mesh/Material.color.<get-color>|<get-color>(){}[0]
+    final val glow // com.xemantic.ui.mesh/Material.glow|{}glow[0]
+        final fun <get-glow>(): kotlin/Double // com.xemantic.ui.mesh/Material.glow.<get-glow>|<get-glow>(){}[0]
+    final val light // com.xemantic.ui.mesh/Material.light|{}light[0]
+        final fun <get-light>(): kotlin.collections/List<kotlin/Double> // com.xemantic.ui.mesh/Material.light.<get-light>|<get-light>(){}[0]
+    final val metallic // com.xemantic.ui.mesh/Material.metallic|{}metallic[0]
+        final fun <get-metallic>(): kotlin/Double // com.xemantic.ui.mesh/Material.metallic.<get-metallic>|<get-metallic>(){}[0]
+    final val name // com.xemantic.ui.mesh/Material.name|{}name[0]
+        final fun <get-name>(): kotlin/String? // com.xemantic.ui.mesh/Material.name.<get-name>|<get-name>(){}[0]
+    final val roughness // com.xemantic.ui.mesh/Material.roughness|{}roughness[0]
+        final fun <get-roughness>(): kotlin/Double // com.xemantic.ui.mesh/Material.roughness.<get-roughness>|<get-roughness>(){}[0]
+    final val varnish // com.xemantic.ui.mesh/Material.varnish|{}varnish[0]
+        final fun <get-varnish>(): kotlin/Boolean // com.xemantic.ui.mesh/Material.varnish.<get-varnish>|<get-varnish>(){}[0]
+
+    final fun component1(): kotlin/Int // com.xemantic.ui.mesh/Material.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // com.xemantic.ui.mesh/Material.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // com.xemantic.ui.mesh/Material.component3|component3(){}[0]
+    final fun component4(): kotlin/Double // com.xemantic.ui.mesh/Material.component4|component4(){}[0]
+    final fun component5(): kotlin/Double // com.xemantic.ui.mesh/Material.component5|component5(){}[0]
+    final fun component6(): kotlin/Boolean // com.xemantic.ui.mesh/Material.component6|component6(){}[0]
+    final fun component7(): kotlin/String? // com.xemantic.ui.mesh/Material.component7|component7(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Boolean = ..., kotlin/String? = ...): com.xemantic.ui.mesh/Material // com.xemantic.ui.mesh/Material.copy|copy(kotlin.Int;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Boolean;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.ui.mesh/Material.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.ui.mesh/Material.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.ui.mesh/Material.toString|toString(){}[0]
+}
+
+final class com.xemantic.ui.mesh/Mesh { // com.xemantic.ui.mesh/Mesh|null[0]
+    constructor <init>(kotlin.collections/List<org.openrndr.math/Vector3>, kotlin.collections/List<org.openrndr.math/Vector3>, kotlin.collections/List<kotlin/Int>) // com.xemantic.ui.mesh/Mesh.<init>|<init>(kotlin.collections.List<org.openrndr.math.Vector3>;kotlin.collections.List<org.openrndr.math.Vector3>;kotlin.collections.List<kotlin.Int>){}[0]
+
+    final val indices // com.xemantic.ui.mesh/Mesh.indices|{}indices[0]
+        final fun <get-indices>(): kotlin.collections/List<kotlin/Int> // com.xemantic.ui.mesh/Mesh.indices.<get-indices>|<get-indices>(){}[0]
+    final val normals // com.xemantic.ui.mesh/Mesh.normals|{}normals[0]
+        final fun <get-normals>(): kotlin.collections/List<org.openrndr.math/Vector3> // com.xemantic.ui.mesh/Mesh.normals.<get-normals>|<get-normals>(){}[0]
+    final val positions // com.xemantic.ui.mesh/Mesh.positions|{}positions[0]
+        final fun <get-positions>(): kotlin.collections/List<org.openrndr.math/Vector3> // com.xemantic.ui.mesh/Mesh.positions.<get-positions>|<get-positions>(){}[0]
+}
+
+final class com.xemantic.ui.mesh/ModelBuilder { // com.xemantic.ui.mesh/ModelBuilder|null[0]
+    constructor <init>() // com.xemantic.ui.mesh/ModelBuilder.<init>|<init>(){}[0]
+
+    final fun group(kotlin/String? = ..., org.openrndr.math/Matrix44 = ..., kotlin/Function1<com.xemantic.ui.mesh/ModelBuilder, kotlin/Unit>) // com.xemantic.ui.mesh/ModelBuilder.group|group(kotlin.String?;org.openrndr.math.Matrix44;kotlin.Function1<com.xemantic.ui.mesh.ModelBuilder,kotlin.Unit>){}[0]
+    final fun part(com.xemantic.ui.mesh/Mesh, com.xemantic.ui.mesh/Material, org.openrndr.math/Matrix44 = ...) // com.xemantic.ui.mesh/ModelBuilder.part|part(com.xemantic.ui.mesh.Mesh;com.xemantic.ui.mesh.Material;org.openrndr.math.Matrix44){}[0]
+}
+
+final val com.xemantic.ui.mesh/columns // com.xemantic.ui.mesh/columns|@org.openrndr.math.Matrix44{}columns[0]
+    final fun (org.openrndr.math/Matrix44).<get-columns>(): kotlin/DoubleArray // com.xemantic.ui.mesh/columns.<get-columns>|<get-columns>@org.openrndr.math.Matrix44(){}[0]
+
+final fun (kotlin.collections/List<org.openrndr.math/Vector2>).com.xemantic.ui.mesh/crisp(): kotlin.collections/List<org.openrndr.math/Vector2> // com.xemantic.ui.mesh/crisp|crisp@kotlin.collections.List<org.openrndr.math.Vector2>(){}[0]
+final fun (kotlin.collections/List<org.openrndr.math/Vector2>).com.xemantic.ui.mesh/grown(kotlin/Double): kotlin.collections/List<org.openrndr.math/Vector2> // com.xemantic.ui.mesh/grown|grown@kotlin.collections.List<org.openrndr.math.Vector2>(kotlin.Double){}[0]
+final fun (kotlin.collections/List<org.openrndr.math/Vector2>).com.xemantic.ui.mesh/rounded(kotlin/Double): kotlin.collections/List<org.openrndr.math/Vector2> // com.xemantic.ui.mesh/rounded|rounded@kotlin.collections.List<org.openrndr.math.Vector2>(kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/arc(kotlin/Double, kotlin/Double = ..., kotlin/Double = ..., kotlin/Int = ...): kotlin.collections/List<org.openrndr.math/Vector3> // com.xemantic.ui.mesh/arc|arc(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Int){}[0]
+final fun com.xemantic.ui.mesh/arc(org.openrndr.math/Vector2, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Int = ...): kotlin.collections/List<org.openrndr.math/Vector2> // com.xemantic.ui.mesh/arc|arc(org.openrndr.math.Vector2;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Int){}[0]
+final fun com.xemantic.ui.mesh/box(kotlin/Double, kotlin/Double, kotlin/Double): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/box|box(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/circle(kotlin/Double, kotlin/Int = ...): kotlin.collections/List<org.openrndr.math/Vector2> // com.xemantic.ui.mesh/circle|circle(kotlin.Double;kotlin.Int){}[0]
+final fun com.xemantic.ui.mesh/cog(kotlin/Int, kotlin/Double): kotlin.collections/List<org.openrndr.math/Vector2> // com.xemantic.ui.mesh/cog|cog(kotlin.Int;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/facets(kotlin/Array<out kotlin.collections/List<org.openrndr.math/Vector3>>...): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/facets|facets(kotlin.Array<out|kotlin.collections.List<org.openrndr.math.Vector3>>...){}[0]
+final fun com.xemantic.ui.mesh/frame(kotlin/Double, kotlin/Double, kotlin/Double): kotlin.collections/List<org.openrndr.math/Vector3> // com.xemantic.ui.mesh/frame|frame(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/matrixOf(kotlin/DoubleArray): org.openrndr.math/Matrix44 // com.xemantic.ui.mesh/matrixOf|matrixOf(kotlin.DoubleArray){}[0]
+final fun com.xemantic.ui.mesh/meshed(kotlin/Double, kotlin/Int, kotlin/Int, kotlin/Double): kotlin/Double // com.xemantic.ui.mesh/meshed|meshed(kotlin.Double;kotlin.Int;kotlin.Int;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/model(kotlin/Function1<com.xemantic.ui.mesh/ModelBuilder, kotlin/Unit>): kotlin/ByteArray // com.xemantic.ui.mesh/model|model(kotlin.Function1<com.xemantic.ui.mesh.ModelBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.ui.mesh/move(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.openrndr.math/Matrix44 // com.xemantic.ui.mesh/move|move(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/move(org.openrndr.math/Vector2, kotlin/Double = ...): org.openrndr.math/Matrix44 // com.xemantic.ui.mesh/move|move(org.openrndr.math.Vector2;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/plate(kotlin.collections/List<org.openrndr.math/Vector2>, kotlin/Double, kotlin.collections/List<kotlin.collections/List<org.openrndr.math/Vector2>> = ..., kotlin/Double = ..., kotlin/Double = ...): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/plate|plate(kotlin.collections.List<org.openrndr.math.Vector2>;kotlin.Double;kotlin.collections.List<kotlin.collections.List<org.openrndr.math.Vector2>>;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/plate(kotlin.collections/List<org.openrndr.math/Vector2>, kotlin/Double, kotlin/Double, kotlin/Double = ..., kotlin/Double = ...): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/plate|plate(kotlin.collections.List<org.openrndr.math.Vector2>;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/point(kotlin/Double, kotlin/Double, kotlin/Double = ...): org.openrndr.math/Vector3 // com.xemantic.ui.mesh/point|point(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/polar(kotlin/Double, kotlin/Double): org.openrndr.math/Vector2 // com.xemantic.ui.mesh/polar|polar(kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/slab(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double = ..., kotlin/Double = ...): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/slab|slab(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/sphere(kotlin/Double): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/sphere|sphere(kotlin.Double){}[0]
+final fun com.xemantic.ui.mesh/spiral(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Int = ...): kotlin.collections/List<org.openrndr.math/Vector3> // com.xemantic.ui.mesh/spiral|spiral(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Int){}[0]
+final fun com.xemantic.ui.mesh/turned(kotlin.collections/List<org.openrndr.math/Vector2>, kotlin/Int = ...): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/turned|turned(kotlin.collections.List<org.openrndr.math.Vector2>;kotlin.Int){}[0]
+final fun com.xemantic.ui.mesh/wire(kotlin.collections/List<org.openrndr.math/Vector3>, kotlin/Boolean = ..., org.openrndr.math/Vector3 = ..., kotlin/Function1<kotlin/Double, kotlin/Double>): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/wire|wire(kotlin.collections.List<org.openrndr.math.Vector3>;kotlin.Boolean;org.openrndr.math.Vector3;kotlin.Function1<kotlin.Double,kotlin.Double>){}[0]
+final fun com.xemantic.ui.mesh/wire(kotlin.collections/List<org.openrndr.math/Vector3>, kotlin/Double, kotlin/Boolean = ..., org.openrndr.math/Vector3 = ...): com.xemantic.ui.mesh/Mesh // com.xemantic.ui.mesh/wire|wire(kotlin.collections.List<org.openrndr.math.Vector3>;kotlin.Double;kotlin.Boolean;org.openrndr.math.Vector3){}[0]

@@ -1,0 +1,84 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.ui:xemantic-ui-filament>
+abstract interface com.xemantic.ui.filament/FilamentContent { // com.xemantic.ui.filament/FilamentContent|null[0]
+    open val camera // com.xemantic.ui.filament/FilamentContent.camera|{}camera[0]
+        open fun <get-camera>(): com.xemantic.ui.filament/FilamentCamera // com.xemantic.ui.filament/FilamentContent.camera.<get-camera>|<get-camera>(){}[0]
+
+    abstract fun destroy() // com.xemantic.ui.filament/FilamentContent.destroy|destroy(){}[0]
+    open fun update(kotlin.time/Duration) // com.xemantic.ui.filament/FilamentContent.update|update(kotlin.time.Duration){}[0]
+}
+
+final class com.xemantic.ui.filament/FilamentCamera { // com.xemantic.ui.filament/FilamentCamera|null[0]
+    constructor <init>(com.xemantic.ui.filament/Point = ..., com.xemantic.ui.filament/Point = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double? = ...) // com.xemantic.ui.filament/FilamentCamera.<init>|<init>(com.xemantic.ui.filament.Point;com.xemantic.ui.filament.Point;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double?){}[0]
+
+    final val eye // com.xemantic.ui.filament/FilamentCamera.eye|{}eye[0]
+        final fun <get-eye>(): com.xemantic.ui.filament/Point // com.xemantic.ui.filament/FilamentCamera.eye.<get-eye>|<get-eye>(){}[0]
+    final val far // com.xemantic.ui.filament/FilamentCamera.far|{}far[0]
+        final fun <get-far>(): kotlin/Double // com.xemantic.ui.filament/FilamentCamera.far.<get-far>|<get-far>(){}[0]
+    final val fieldOfView // com.xemantic.ui.filament/FilamentCamera.fieldOfView|{}fieldOfView[0]
+        final fun <get-fieldOfView>(): kotlin/Double // com.xemantic.ui.filament/FilamentCamera.fieldOfView.<get-fieldOfView>|<get-fieldOfView>(){}[0]
+    final val near // com.xemantic.ui.filament/FilamentCamera.near|{}near[0]
+        final fun <get-near>(): kotlin/Double // com.xemantic.ui.filament/FilamentCamera.near.<get-near>|<get-near>(){}[0]
+    final val parallelHeight // com.xemantic.ui.filament/FilamentCamera.parallelHeight|{}parallelHeight[0]
+        final fun <get-parallelHeight>(): kotlin/Double? // com.xemantic.ui.filament/FilamentCamera.parallelHeight.<get-parallelHeight>|<get-parallelHeight>(){}[0]
+    final val target // com.xemantic.ui.filament/FilamentCamera.target|{}target[0]
+        final fun <get-target>(): com.xemantic.ui.filament/Point // com.xemantic.ui.filament/FilamentCamera.target.<get-target>|<get-target>(){}[0]
+
+    final fun component1(): com.xemantic.ui.filament/Point // com.xemantic.ui.filament/FilamentCamera.component1|component1(){}[0]
+    final fun component2(): com.xemantic.ui.filament/Point // com.xemantic.ui.filament/FilamentCamera.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // com.xemantic.ui.filament/FilamentCamera.component3|component3(){}[0]
+    final fun component4(): kotlin/Double // com.xemantic.ui.filament/FilamentCamera.component4|component4(){}[0]
+    final fun component5(): kotlin/Double // com.xemantic.ui.filament/FilamentCamera.component5|component5(){}[0]
+    final fun component6(): kotlin/Double? // com.xemantic.ui.filament/FilamentCamera.component6|component6(){}[0]
+    final fun copy(com.xemantic.ui.filament/Point = ..., com.xemantic.ui.filament/Point = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double? = ...): com.xemantic.ui.filament/FilamentCamera // com.xemantic.ui.filament/FilamentCamera.copy|copy(com.xemantic.ui.filament.Point;com.xemantic.ui.filament.Point;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.ui.filament/FilamentCamera.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.ui.filament/FilamentCamera.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.ui.filament/FilamentCamera.toString|toString(){}[0]
+}
+
+final class com.xemantic.ui.filament/Point { // com.xemantic.ui.filament/Point|null[0]
+    constructor <init>(kotlin/Float, kotlin/Float, kotlin/Float) // com.xemantic.ui.filament/Point.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val x // com.xemantic.ui.filament/Point.x|{}x[0]
+        final fun <get-x>(): kotlin/Float // com.xemantic.ui.filament/Point.x.<get-x>|<get-x>(){}[0]
+    final val y // com.xemantic.ui.filament/Point.y|{}y[0]
+        final fun <get-y>(): kotlin/Float // com.xemantic.ui.filament/Point.y.<get-y>|<get-y>(){}[0]
+    final val z // com.xemantic.ui.filament/Point.z|{}z[0]
+        final fun <get-z>(): kotlin/Float // com.xemantic.ui.filament/Point.z.<get-z>|<get-z>(){}[0]
+
+    final fun component1(): kotlin/Float // com.xemantic.ui.filament/Point.component1|component1(){}[0]
+    final fun component2(): kotlin/Float // com.xemantic.ui.filament/Point.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // com.xemantic.ui.filament/Point.component3|component3(){}[0]
+    final fun copy(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...): com.xemantic.ui.filament/Point // com.xemantic.ui.filament/Point.copy|copy(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.ui.filament/Point.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.ui.filament/Point.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.ui.filament/Point.toString|toString(){}[0]
+}
+
+// Targets: [ios]
+final val com.xemantic.ui.filament/com_xemantic_ui_filament_FilamentCamera$stableprop // com.xemantic.ui.filament/com_xemantic_ui_filament_FilamentCamera$stableprop|#static{}com_xemantic_ui_filament_FilamentCamera$stableprop[0]
+
+// Targets: [ios]
+final val com.xemantic.ui.filament/com_xemantic_ui_filament_Point$stableprop // com.xemantic.ui.filament/com_xemantic_ui_filament_Point$stableprop|#static{}com_xemantic_ui_filament_Point$stableprop[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.filament/FilamentView(androidx.compose.ui/Modifier?, kotlin/String?, kotlin/Boolean, io.github.erkko68.filament/Engine?, kotlin/Function2<io.github.erkko68.filament/Engine, io.github.erkko68.filament/Scene, com.xemantic.ui.filament/FilamentContent>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.xemantic.ui.filament/FilamentView|FilamentView(androidx.compose.ui.Modifier?;kotlin.String?;kotlin.Boolean;io.github.erkko68.filament.Engine?;kotlin.Function2<io.github.erkko68.filament.Engine,io.github.erkko68.filament.Scene,com.xemantic.ui.filament.FilamentContent>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.filament/com_xemantic_ui_filament_FilamentCamera$stableprop_getter(): kotlin/Int // com.xemantic.ui.filament/com_xemantic_ui_filament_FilamentCamera$stableprop_getter|com_xemantic_ui_filament_FilamentCamera$stableprop_getter(){}[0]
+
+// Targets: [ios]
+final fun com.xemantic.ui.filament/com_xemantic_ui_filament_Point$stableprop_getter(): kotlin/Int // com.xemantic.ui.filament/com_xemantic_ui_filament_Point$stableprop_getter|com_xemantic_ui_filament_Point$stableprop_getter(){}[0]
+
+// Targets: [js]
+final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.filament/filamentView(kotlinx.coroutines/CoroutineScope, kotlin/String? = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin/Function2<io.github.erkko68.filament/Engine, io.github.erkko68.filament/Scene, com.xemantic.ui.filament/FilamentContent>): org.w3c.dom/HTMLCanvasElement // com.xemantic.ui.filament/filamentView|filamentView@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlinx.coroutines.CoroutineScope;kotlin.String?;kotlin.String?;kotlin.Boolean;kotlin.Function2<io.github.erkko68.filament.Engine,io.github.erkko68.filament.Scene,com.xemantic.ui.filament.FilamentContent>){}[0]
+
+// Targets: [js]
+final suspend fun com.xemantic.ui.filament/loadFilamentRuntime(kotlin/String = ...) // com.xemantic.ui.filament/loadFilamentRuntime|loadFilamentRuntime(kotlin.String){}[0]

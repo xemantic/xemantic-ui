@@ -59,6 +59,8 @@ dependencies {
     dokka(project(":xemantic-ui-beercss"))
     dokka(project(":xemantic-ui-icon"))
     dokka(project(":xemantic-ui-tree"))
+    dokka(project(":xemantic-ui-filament"))
+    dokka(project(":xemantic-ui-mesh"))
     dokka(project(":xemantic-ui-test"))
     dokka(project(":xemantic-ui-gradle-plugin"))
 }

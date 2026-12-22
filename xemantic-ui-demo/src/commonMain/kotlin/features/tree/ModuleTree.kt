@@ -101,6 +101,10 @@ private fun moduleGroups() = listOf(
                     1. a click on the label asks the `Expandable` of the node to toggle,
                     2. the body of the node is rendered *once it is shown*.
                 """.trimIndent()
+            ),
+            Module(
+                name = "xemantic-ui-filament",
+                description = "A **3D scene**, rendered by Google Filament: a `FilamentContent` of common code."
             )
         )
     ),

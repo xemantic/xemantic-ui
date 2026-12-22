@@ -91,6 +91,18 @@ body.dark .x-app-illustration-theme::before {
     mask-image: url("../feature_tree.svg");
 }
 
+.x-app-illustration-filament::before {
+    mask-image: url("../feature_filament.svg");
+}
+
 .x-app-illustration-beercss::before {
     mask-image: url("../feature_beercss.svg");
+}
+
+/*
+ * The scene at the top of the home screen, wider than the other ones: all the illustrations are in it.
+ */
+.x-app-home-scene {
+    aspect-ratio: 2;
+    border-radius: 1.75rem;
 }

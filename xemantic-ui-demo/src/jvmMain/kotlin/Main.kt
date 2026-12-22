@@ -18,12 +18,13 @@ package com.xemantic.ui.demo
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
+import com.xemantic.ui.demo.home.HomeIllustration
 
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = "xemantic-ui demo"
     ) {
-        App()
+        App(homeScene = { HomeIllustration() })
     }
 }

@@ -25,10 +25,12 @@ import com.microsoft.playwright.Playwright
 import com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat
 import com.microsoft.playwright.options.AriaRole
 import com.microsoft.playwright.options.ColorScheme
+import com.microsoft.playwright.options.ReducedMotion
 import com.xemantic.kotlin.test.assert
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.TestInstance
+import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import java.nio.file.Path
@@ -62,7 +64,12 @@ class DemoTest {
         playwright = Playwright.create(
             Playwright.CreateOptions().setEnv(mapOf("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD" to "1"))
         )
-        browser = playwright.chromium().launch(BrowserType.LaunchOptions().setChannel("chrome"))
+        browser = playwright.chromium().launch(
+            BrowserType.LaunchOptions()
+                .setChannel("chrome")
+                // WebGL drawn by the processor where there is no graphics card, as on the machines the workflows run on
+                .setArgs(listOf("--enable-unsafe-swiftshader"))
+        )
     }
 
     @AfterAll
@@ -981,7 +988,7 @@ class DemoTest {
     fun `should unroll what is nested under a node of the tree when its label is clicked`() = demo(location = "/features/tree") {
         // given
         // the count of what is under the node follows its name, whether the node is open or not
-        val label = getByText("Components (3)", Page.GetByTextOptions().setExact(true))
+        val label = getByText("Components (4)", Page.GetByTextOptions().setExact(true))
         // what is clicked: BeerCSS takes the pointer away from the label within it
         val summary = locator("summary").filter(Locator.FilterOptions().setHas(label))
         val nested = getByText("xemantic-ui-time", Page.GetByTextOptions().setExact(true))
@@ -1128,6 +1135,148 @@ class DemoTest {
 
         // then
         assertThat(action).isHidden()
+    }
+
+    @Test
+    fun `should render an illustration of each feature with Filament loaded only once its screen is shown`() = demo(location = "/features") {
+        // given
+        val loaded = mutableListOf<String>()
+        onRequest { loaded += it.url() }
+        reload()
+        assertThat(getByRole(AriaRole.LINK, Page.GetByRoleOptions().setName("Filament"))).isVisible()
+        val loadedBefore = loaded.filter { "filament-kmp" in it }
+
+        // when
+        getByRole(AriaRole.LINK, Page.GetByRoleOptions().setName("Filament")).click()
+
+        // then
+        listOf("BeerCSS", "Navigation", "Theme", "Tree", "Time", "Filament", "Locomotive").forEach { feature ->
+            val card = locator("article").filter(
+                Locator.FilterOptions().setHas(getByRole(AriaRole.HEADING, Page.GetByRoleOptions().setName(feature).setExact(true)))
+            )
+            val illustration = card.locator("canvas")
+            // one scrolled out of the window is not rendered
+            illustration.scrollIntoViewIfNeeded()
+            // empty until Filament is loaded, and the shaders are compiled
+            var drawing: BufferedImage
+            var points: Int
+            val deadline = System.nanoTime() + 30_000_000_000
+            do {
+                waitForTimeout(100.0)
+                drawing = ImageIO.read(ByteArrayInputStream(illustration.screenshot()))
+                val nothing = lightness(drawing.getRGB(2, 2))
+                points = (0 until drawing.width step 4).sumOf { x ->
+                    (0 until drawing.height step 4).count { y -> abs(lightness(drawing.getRGB(x, y)) - nothing) > 0.1 }
+                }
+            } while (points < 500 && System.nanoTime() < deadline)
+            assert(points >= 500) { "Nothing is drawn of $feature" }
+            // the sky is seen where there is nothing of the model, and not the card, which is all there is right below the canvas
+            val behind = ImageIO.read(ByteArrayInputStream(card.screenshot())).let { it.getRGB(it.width / 2, it.height - 4) }
+            val top = drawing.getRGB(drawing.width / 2, 2)
+            val bottom = drawing.getRGB(drawing.width / 2, drawing.height - 3)
+            assert(abs(lightness(top) - lightness(behind)) > 0.1)
+            // the land below it is darker
+            assert(lightness(top) - lightness(bottom) > 0.1)
+        }
+        assert(loadedBefore.isEmpty())
+        assert(loaded.count { it.endsWith("/xemantic-ui-filament/filament-kmp.wasm") } == 1)
+    }
+
+    @Test
+    fun `should have the clouds of the illustrations moving unless less motion is asked for`() = demo(location = "/features/filament") {
+        // given
+        val illustration = locator("article canvas").first()
+        // how much the sky above the model changes within a few seconds, on average, from 0 to 1
+        fun change(): Double {
+            fun sky() = ImageIO.read(ByteArrayInputStream(illustration.screenshot())).let { drawing ->
+                // on average over each piece of it: Filament dithers each frame another way, so each pixel changes all the time
+                (32..drawing.width - 64 step 32).map { left ->
+                    (left until left + 32).flatMap { x -> (4 until 36).map { y -> lightness(drawing.getRGB(x, y)) } }.average()
+                }
+            }
+            // the card alone is all of a single color, until the shaders are compiled
+            val deadline = System.nanoTime() + 30_000_000_000
+            while (sky().let { it.max() - it.min() } < 0.02 && System.nanoTime() < deadline) waitForTimeout(100.0)
+            val before = sky()
+            waitForTimeout(3000.0)
+            return sky().zip(before) { now, then -> abs(now - then) }.average()
+        }
+
+        // when
+        val moving = change()
+        emulateMedia(Page.EmulateMediaOptions().setReducedMotion(ReducedMotion.REDUCE))
+        reload()
+        val still = change()
+
+        // then
+        assert(moving > 0.005)
+        assert(still < 0.001)
+    }
+
+    @Test
+    fun `should have the light bulb shining on what is around it until it is screwed out`() = demo(location = "/features/filament") {
+        // given
+        val illustration = locator("article").filter(
+            Locator.FilterOptions().setHas(getByRole(AriaRole.HEADING, Page.GetByRoleOptions().setName("Filament").setExact(true)))
+        ).locator("canvas")
+        // how much redder than blue the foot of the lamp is, left of the socket: the light of the bulb is a warm one
+        fun warmth(): Double {
+            val drawing = ImageIO.read(ByteArrayInputStream(illustration.screenshot()))
+            return (-20..-5).flatMap { x ->
+                (83..90).map { y ->
+                    val color = Color(drawing.getRGB(drawing.width / 2 + drawing.height * x / 100, drawing.height * y / 100))
+                    (color.red - color.blue) / 255.0
+                }
+            }.average()
+        }
+
+        // when
+        // its time begins once it is seen, and the bulb is there for 6 seconds
+        illustration.scrollIntoViewIfNeeded()
+        waitForTimeout(3500.0)
+        val warmths = List(10) {
+            waitForTimeout(400.0)
+            warmth()
+        }
+
+        // then
+        // gone at once, while the lamp is only slowly seen from another side
+        // the bulb may be going out while one of them is taken, so each is compared with the one after the next:
+        // three of these differences may have some of the drop, and one of them has all of it
+        val drops = warmths.zip(warmths.drop(2)) { before, after -> before - after }.sortedDescending()
+        assert(drops.first() > 0.03)
+        assert(drops.first() > 2 * drops[3])
+    }
+
+    @Test
+    fun `should render the illustrations of all the features in a single scene at the top of home`() = demo {
+        // given
+        val scene = locator("main canvas")
+        val introduction = getByText("xemantic-ui is a set of Kotlin multiplatform components")
+
+        // when
+        // of a single color until Filament is loaded, and the shaders are compiled
+        var lights: List<Double>
+        var edges: List<Double>
+        val deadline = System.nanoTime() + 30_000_000_000
+        do {
+            waitForTimeout(100.0)
+            val drawing = ImageIO.read(ByteArrayInputStream(scene.screenshot()))
+            lights = (8 until drawing.width - 8 step 8).flatMap { x ->
+                (8 until drawing.height - 8 step 8).map { y -> lightness(drawing.getRGB(x, y)) }
+            }
+            // nothing stands at the upper edge: only the grid, or a sky, is there
+            edges = (40 until drawing.width - 40).map { x -> lightness(drawing.getRGB(x, 4)) }
+        } while (lights.max() - lights.min() < 0.5 && System.nanoTime() < deadline)
+
+        // then
+        assertThat(scene).hasCount(1)
+        assert(lights.max() - lights.min() >= 0.5)
+        // the lines of the grid go on to the very edge, and there is no sky
+        assert(edges.max() - edges.min() > 0.1)
+        val box = scene.boundingBox()!!
+        assert(abs(box.width / box.height - 2) < 0.02)
+        assert(box.y + box.height <= introduction.boundingBox()!!.y)
     }
 
     @Test

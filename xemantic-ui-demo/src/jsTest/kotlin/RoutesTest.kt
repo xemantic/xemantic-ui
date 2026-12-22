@@ -97,6 +97,7 @@ class RoutesTest {
             "/features/theme",
             "/features/tree",
             "/features/time",
+            "/features/filament",
             "/settings",
             "/nowhere"
         ))

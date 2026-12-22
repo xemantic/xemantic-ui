@@ -48,7 +48,10 @@ sealed interface Destination {
         TREE,
 
         /** xemantic-ui-time: the same instants, told in each of the ways the module offers. */
-        TIME
+        TIME,
+
+        /** xemantic-ui-filament: a 3D scene, the same on the web and with Compose. */
+        FILAMENT
 
     }
 
@@ -100,6 +103,7 @@ fun Destination.title(
     Destination.Feature.NAVIGATION -> strings.Navigation
     Destination.Feature.THEME -> strings.Theme
     Destination.Feature.TREE -> strings.Tree
+    Destination.Feature.FILAMENT -> strings.Filament
     Destination.Feature.BEERCSS -> strings.BeerCSS
     Destination.Settings -> strings.Settings
     is Destination.NotFound -> strings.`Not found`
@@ -117,6 +121,7 @@ fun Destination.description(
     Destination.Feature.NAVIGATION -> strings.`Navigation description`
     Destination.Feature.THEME -> strings.`Theme description`
     Destination.Feature.TREE -> strings.`Tree description`
+    Destination.Feature.FILAMENT -> strings.`Filament description`
     Destination.Feature.BEERCSS -> strings.`BeerCSS description`
     Destination.Settings -> strings.`Settings description`
     is Destination.NotFound -> strings.`There is nothing at`(path)

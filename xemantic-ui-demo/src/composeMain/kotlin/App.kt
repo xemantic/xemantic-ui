@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import com.xemantic.ui.demo.features.FeaturesScreen
+import com.xemantic.ui.demo.features.FilamentScreen
 import com.xemantic.ui.demo.features.NavigationScreen
 import com.xemantic.ui.demo.features.ThemeScreen
 import com.xemantic.ui.demo.features.TreeScreen
@@ -70,13 +71,16 @@ import com.xemantic.ui.theme.i18n.translations
  * @param storage where the choices of the user are kept: the preferences on the desktop, the user defaults on iOS.
  * @param language the language the demo is shown in until the user chooses one in the settings:
  *   the one the user prefers the most, of the ones it is translated to.
+ * @param homeScene what is at the top of the home screen: only the desktop has a scene for it,
+ *   and a test has none, as it would need a graphics card, and never be idle.
  */
 @Composable
 fun App(
     // xemantic-ui-storage: what the local storage is to the web demo
     storage: LocalStorage = remember { localStorage("com.xemantic.ui.demo") },
     // xemantic-ui-i18n: picked once, and asked of the translations of each module, and of the demo itself
-    language: String = remember { pickLanguage(supported = DemoStrings.translations.languages) }
+    language: String = remember { pickLanguage(supported = DemoStrings.translations.languages) },
+    homeScene: @Composable () -> Unit = {}
 ) {
     // xemantic-ui-theme: the theme chosen before, or the one the system prefers
     val preferred = Theme.preferred
@@ -166,7 +170,7 @@ fun App(
                     popTransitionSpec = transition
                 ) { destination ->
                     NavEntry(destination, metadata = mapOf(DestinationKey to destination)) {
-                        ScreenOf(destination, screen.strings, screen.theme, screen.navigation, languageViewModel)
+                        ScreenOf(destination, screen.strings, screen.theme, screen.navigation, languageViewModel, homeScene)
                     }
                 }
             }
@@ -210,7 +214,8 @@ private fun ScreenOf(
     strings: DemoStrings,
     theme: Theme,
     navigation: NavigationViewModel<Destination>,
-    languageViewModel: LanguageViewModel
+    languageViewModel: LanguageViewModel,
+    homeScene: @Composable () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -222,12 +227,13 @@ private fun ScreenOf(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         when (destination) {
-            Destination.Home -> HomeScreen(strings)
+            Destination.Home -> HomeScreen(strings, homeScene)
             Destination.Features -> FeaturesScreen(strings, theme) { navigation.navigate(it) }
             Destination.Feature.TIME -> TimeScreen()
             Destination.Feature.NAVIGATION -> NavigationScreen()
             Destination.Feature.THEME -> ThemeScreen()
             Destination.Feature.TREE -> TreeScreen()
+            Destination.Feature.FILAMENT -> FilamentScreen(strings)
             Destination.Settings -> SettingsScreen(strings, languageViewModel)
             // no address leads here, and no card to BeerCSS, so nothing does: the web demo alone shows them
             Destination.Feature.BEERCSS,

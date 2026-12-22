@@ -287,6 +287,48 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   an e2e test compares the drawings (`drawnFrom()` in `DemoTest`), the boxes being equal while the eye sees a step.
 - The backdrop of a BeerCSS dialog opened as a popover is styled by `elements/overlay`, not by `elements/dialog` —
   without that module the page behind a drawer is not dimmed.
+- All the views of `filamentView` share one engine (`FilamentStage`), as a browser takes the oldest WebGL context of a page away once there are more than some 16:
+  the canvas in the page is a two-dimensional one, and asking it for `webgl2` gives `null`.
+  The WebGL one is empty once the browser has shown its frame, so it is copied from within the same animation frame callback.
+- On the JVM a failed precondition of Filament aborts the process instead of throwing, so a test run ends with exit value 134, and the reason only in its output:
+  met with an engine used from another thread than the one it was made on (`This thread has not been adopted`).
+- A `FilamentView` asks for a frame after each frame, so a Compose test showing one is never idle: it sets `mainClock.autoAdvance = false`,
+  and gives the view an engine of `Backend.NOOP`, as the machines of the workflows have no graphics card — so no test of the demo opens its Filament screen.
+- The scene at the top of the home screen of the Compose demo is given to `App` by the `main` of the desktop (`homeScene`), never a default of `App`:
+  each test of `AppTest` starts at home, and none would ever be idle.
+- Filament fades the reflections of a glTF material of `alphaMode` `BLEND` as much as its color, so glass has no shine of its own:
+  the glass of the demo has shaders of ours (`Glass.kt`), put on the parts of the models by the names of their materials.
+- The shaders are written in `src/jvmMaterials` of the demo, and compiled by the build (`compileFilamentMaterials`) into Kotlin sources, one for each variant:
+  a compiled material is of one version of Filament, and of the graphics APIs named, the web needing `MOBILE` and `OPENGL`.
+  A variant left out by `variantFilter` is missing only once a scene needs it, like fog.
+- Glass of `RefractionMode.SCREEN_SPACE` shows only what is opaque behind it: other glass there is gone, also what blends.
+  So the wall of the bulb, with more glass within, is a `TRANSPARENT` one, bending nothing.
+- `TransformManager.getChildren` of filament-kmp ends the process when given an empty array: ask `getChildCount` before.
+- What is in the group of a `Lamp` casts no shadow, not even in the sun: so close to the light it would darken the whole scene.
+  The sun of the demo casts shadows, on the web and the desktop: in the iOS simulator those turned the whole scene black.
+- `Renderer.readPixels` gives the rows from the top with Metal, and from the bottom with OpenGL: a picture upside down is no bug of the scene.
+- A skybox seen by a camera in parallel (`parallelHeight`) is drawn as if it was on the near plane:
+  the closer that one, the wider the piece of the sky (`near` of `isometric` in `Illustration.kt`), while the models only have to be behind it.
+- A scene without a skybox leaves what it does not cover of a render target as it was, and such a pixel may be no number, which blending keeps even under what is opaque:
+  the renderer of `SkyStage` clears it. A color of `gltfio` not told (`baseColorFactor`) is black, not white,
+  and the colors of vertices are to be multiplied by their alpha already, or a soft edge shines.
+- The irradiance of an `IndirectLight` cannot be changed, only its intensity: another one is to be made.
+- Filament takes a single directional light: a second one is ignored, while a point light, like the one of the bulb, is no such one.
+- The ground of the home scene reflects nothing (`reflectance` of 0 in the `grid` material), or all of it would change at once with a cloud passing by: seen in parallel, it reflects a single point of the sky.
+- A flat metal seen in parallel reflects a single point of the sky, so it is of a single color:
+  the normals of a `plate` are bent a bit (`dome`), or it looks like cardboard.
+- The triangulation of `openrndr-shape` does not fail on outlines crossing each other: it takes a point nearby for the crossing, giving wrong triangles.
+  `plate` compares the areas and throws, which usually means a `bevel` wider than half of the teeth of a `cog`, or of the wall around a hole.
+- What is rendered into a side of a cube map is upside down everywhere but with OpenGL, so on the desktop and not on the web:
+  the camera is scaled by -1 there (`SkyStage` of the demo), and a change to it is to be looked at on both.
+- The `baseColorUvMatrix` of the materials of `gltfio` is given row by row, unlike the other matrices of Filament:
+  the other way round a shift is silently ignored, while the scale still works.
+- Filament dithers each frame in another way, so no two screenshots of a scene standing still are equal: a test compares averages of areas.
+- filament-kmp has no `macosArm64` target, and openrndr-math no target of Apple at all, not even iOS:
+  so `xemantic-ui-mesh` has no iOS targets even with `-Pxemantic.ui.ios=true`, and its ABI is validated in every build,
+  and what uses them in the demo is in `filamentMain`, of the web and the desktop variant alone, never in `commonMain` or `composeMain`.
+- `Matrix44` of openrndr-math goes row by row in `toDoubleArray()`, and its angles are in degrees,
+  while glTF and Filament have a matrix column by column (`columns` of `xemantic-ui-mesh`).
 
 ## Anti-patterns to avoid
 

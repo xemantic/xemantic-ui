@@ -1,0 +1,111 @@
+public final class com/xemantic/ui/mesh/Bytes {
+	public fun <init> ()V
+	public final fun byte (I)V
+	public final fun float (D)V
+	public final fun getSize ()I
+	public final fun int (I)V
+	public final fun short (I)V
+	public final fun toByteArray ()[B
+	public final fun vector (Lorg/openrndr/math/Vector3;)V
+}
+
+public final class com/xemantic/ui/mesh/CogsKt {
+	public static final fun cog (ID)Ljava/util/List;
+	public static final fun meshed (DIID)D
+}
+
+public final class com/xemantic/ui/mesh/Material {
+	public fun <init> (IDDDDZLjava/lang/String;)V
+	public synthetic fun <init> (IDDDDZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (IDDDDZLjava/lang/String;)Lcom/xemantic/ui/mesh/Material;
+	public static synthetic fun copy$default (Lcom/xemantic/ui/mesh/Material;IDDDDZLjava/lang/String;ILjava/lang/Object;)Lcom/xemantic/ui/mesh/Material;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()D
+	public final fun getColor ()I
+	public final fun getGlow ()D
+	public final fun getLight ()Ljava/util/List;
+	public final fun getMetallic ()D
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRoughness ()D
+	public final fun getVarnish ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/ui/mesh/Mesh {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public final fun getIndices ()Ljava/util/List;
+	public final fun getNormals ()Ljava/util/List;
+	public final fun getPositions ()Ljava/util/List;
+}
+
+public final class com/xemantic/ui/mesh/ModelBuilder {
+	public fun <init> ()V
+	public final fun group (Ljava/lang/String;Lorg/openrndr/math/Matrix44;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun group$default (Lcom/xemantic/ui/mesh/ModelBuilder;Ljava/lang/String;Lorg/openrndr/math/Matrix44;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun part (Lcom/xemantic/ui/mesh/Mesh;Lcom/xemantic/ui/mesh/Material;Lorg/openrndr/math/Matrix44;)V
+	public static synthetic fun part$default (Lcom/xemantic/ui/mesh/ModelBuilder;Lcom/xemantic/ui/mesh/Mesh;Lcom/xemantic/ui/mesh/Material;Lorg/openrndr/math/Matrix44;ILjava/lang/Object;)V
+}
+
+public final class com/xemantic/ui/mesh/ModelKt {
+	public static final fun getColumns (Lorg/openrndr/math/Matrix44;)[D
+	public static final fun matrixOf ([D)Lorg/openrndr/math/Matrix44;
+	public static final fun model (Lkotlin/jvm/functions/Function1;)[B
+}
+
+public final class com/xemantic/ui/mesh/OutlinesKt {
+	public static final fun arc (Lorg/openrndr/math/Vector2;DDDI)Ljava/util/List;
+	public static synthetic fun arc$default (Lorg/openrndr/math/Vector2;DDDIILjava/lang/Object;)Ljava/util/List;
+	public static final fun circle (DI)Ljava/util/List;
+	public static synthetic fun circle$default (DIILjava/lang/Object;)Ljava/util/List;
+	public static final fun polar (DD)Lorg/openrndr/math/Vector2;
+	public static final fun rounded (Ljava/util/List;D)Ljava/util/List;
+}
+
+public final class com/xemantic/ui/mesh/PathsKt {
+	public static final fun arc (DDDI)Ljava/util/List;
+	public static synthetic fun arc$default (DDDIILjava/lang/Object;)Ljava/util/List;
+	public static final fun frame (DDD)Ljava/util/List;
+	public static final fun spiral (DDDI)Ljava/util/List;
+	public static synthetic fun spiral$default (DDDIILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class com/xemantic/ui/mesh/PlacesKt {
+	public static final fun move (DDD)Lorg/openrndr/math/Matrix44;
+	public static final fun move (Lorg/openrndr/math/Vector2;D)Lorg/openrndr/math/Matrix44;
+	public static synthetic fun move$default (DDDILjava/lang/Object;)Lorg/openrndr/math/Matrix44;
+	public static synthetic fun move$default (Lorg/openrndr/math/Vector2;DILjava/lang/Object;)Lorg/openrndr/math/Matrix44;
+	public static final fun point (DDD)Lorg/openrndr/math/Vector3;
+	public static synthetic fun point$default (DDDILjava/lang/Object;)Lorg/openrndr/math/Vector3;
+}
+
+public final class com/xemantic/ui/mesh/PlateKt {
+	public static final fun grown (Ljava/util/List;D)Ljava/util/List;
+	public static final fun plate (Ljava/util/List;DDDD)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun plate (Ljava/util/List;DLjava/util/List;DD)Lcom/xemantic/ui/mesh/Mesh;
+	public static synthetic fun plate$default (Ljava/util/List;DDDDILjava/lang/Object;)Lcom/xemantic/ui/mesh/Mesh;
+	public static synthetic fun plate$default (Ljava/util/List;DLjava/util/List;DDILjava/lang/Object;)Lcom/xemantic/ui/mesh/Mesh;
+}
+
+public final class com/xemantic/ui/mesh/SolidsKt {
+	public static final fun box (DDD)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun crisp (Ljava/util/List;)Ljava/util/List;
+	public static final fun facets ([Ljava/util/List;)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun slab (DDDDD)Lcom/xemantic/ui/mesh/Mesh;
+	public static synthetic fun slab$default (DDDDDILjava/lang/Object;)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun sphere (D)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun turned (Ljava/util/List;I)Lcom/xemantic/ui/mesh/Mesh;
+	public static synthetic fun turned$default (Ljava/util/List;IILjava/lang/Object;)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun wire (Ljava/util/List;DZLorg/openrndr/math/Vector3;)Lcom/xemantic/ui/mesh/Mesh;
+	public static final fun wire (Ljava/util/List;ZLorg/openrndr/math/Vector3;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/ui/mesh/Mesh;
+	public static synthetic fun wire$default (Ljava/util/List;DZLorg/openrndr/math/Vector3;ILjava/lang/Object;)Lcom/xemantic/ui/mesh/Mesh;
+	public static synthetic fun wire$default (Ljava/util/List;ZLorg/openrndr/math/Vector3;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/xemantic/ui/mesh/Mesh;
+}
+

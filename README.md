@@ -33,6 +33,7 @@ Here each of them is a module of its own, tested once, and made for the platform
 | [xemantic-ui-theme](xemantic-ui-theme)           | ✓   | ✓       | the button switching between the light and the dark theme |
 | [xemantic-ui-icon](xemantic-ui-icon)             | ✓   | ✓       | an icon by its name: hidden from a screen reader, or told to it by a label, on the web, and an `ImageVector` with Compose |
 | [xemantic-ui-tree](xemantic-ui-tree)             | ✓   |         | a tree of nodes, each unrolling the nodes nested under it |
+| [xemantic-ui-filament](xemantic-ui-filament)     | ✓   | ✓       | a 3D scene, rendered by [Google Filament](https://github.com/google/filament) |
 
 and what none of them displays, but an application of a single page needs:
 
@@ -42,6 +43,7 @@ and what none of them displays, but an application of a single page needs:
 | [xemantic-ui-router](xemantic-ui-router) | ✓   |         | follows the links, and the history, without reloading the page      |
 | [xemantic-ui-storage](xemantic-ui-storage) | ✓ | ✓       | keeps a map of texts on the device, like the local storage of a browser |
 | [xemantic-ui-i18n](xemantic-ui-i18n)     | ✓   | ✓       | picks the language of the user, and the translations of the texts to it |
+| [xemantic-ui-mesh](xemantic-ui-mesh)     | ✓   | ✓       | works out the shapes of a 3D model, and writes it as a glTF binary, on the web and the JVM only |
 | [xemantic-ui-test](xemantic-ui-test)     |     | ✓       | finds a node in a test of a Compose user interface, by a path of test tags |
 
 Each component has two variants, of the same name, and built on the same logic:
@@ -68,6 +70,8 @@ dependencies {
     implementation("com.xemantic.ui:xemantic-ui-theme:0.1.0")
     implementation("com.xemantic.ui:xemantic-ui-icon:0.1.0")
     implementation("com.xemantic.ui:xemantic-ui-tree:0.1.0")
+    implementation("com.xemantic.ui:xemantic-ui-filament:0.1.0")
+    implementation("com.xemantic.ui:xemantic-ui-mesh:0.1.0")
     implementation("com.xemantic.ui:xemantic-ui-beercss:0.1.0")
     implementation("com.xemantic.ui:xemantic-ui-router:0.1.0")
     implementation("com.xemantic.ui:xemantic-ui-storage:0.1.0")
@@ -577,6 +581,107 @@ Its measures are custom properties, for an application to change:
 
 There is no Compose variant yet.
 
+### xemantic-ui-filament
+
+A 3D scene rendered by [Google Filament](https://github.com/google/filament), written once, in common code, as a `FilamentContent`:
+it is given the engine and an empty scene, puts lights and things into it, moves them before each frame, and destroys them at the end.
+
+```kotlin
+class Planet(private val engine: Engine, private val scene: Scene) : FilamentContent {
+
+    private val sun = engine.entityManager.create()
+
+    init {
+        LightManager.Builder(LightManager.Type.SUN).direction(0.5f, -1f, -0.5f).build(engine, sun)
+        scene.addEntity(sun)
+    }
+
+    override val camera = FilamentCamera(eye = Point(0f, 1f, 5f))
+
+    override fun update(time: Duration) {
+        // move what moves
+    }
+
+    override fun destroy() {
+        scene.remove(sun)
+        engine.destroy(sun)
+        engine.entityManager.destroy(sun)
+    }
+
+}
+```
+
+On the web it is shown in a canvas, as wide as what it is in, and rendered until the scope is cancelled:
+
+```kotlin
+filamentView(scope, label = "A planet", content = ::Planet)
+```
+
+and with Compose in a view of the size its modifier gives it, rendered for as long as it is in the composition:
+
+```kotlin
+FilamentView(Modifier.fillMaxWidth().aspectRatio(16f / 9f), label = "A planet", content = ::Planet)
+```
+
+The camera sees in perspective, unless it is given a `parallelHeight`, how many meters high what it sees is:
+then nothing gets smaller the farther away it is, as in an isometric drawing.
+
+Both take `transparent = true` to let what is behind the view be seen where the scene has nothing.
+The view makes and destroys all the scene is rendered with, and with Compose also the engine, unless it is given one.
+
+On the web there may be any number of views, although a browser lets a page have only some 16 WebGL contexts:
+all of them are rendered by a single engine, each into a region of a single WebGL canvas, which is not in the page,
+and copied from there to the canvases which are, two-dimensional ones.
+So a view is scrolled, clipped and covered like any other element, and one scrolled out of the window is not rendered.
+
+[FeatureScene.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/FeatureScene.kt) of the demo is a complete example,
+glTF models worked out with [xemantic-ui-mesh](#xemantic-ui-mesh), like the pocket watch of [Watch.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/Watch.kt), coming apart into its wheels, or the steam locomotive of [Locomotive.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/Locomotive.kt), its rods and its valve gear at work, and loaded with `io.github.erkko68.filament:gltfio`, which an application adds to its dependencies on its own.
+The home screen has the ones of all the features in a single scene, around the light bulb in the middle, [HomeScene.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/HomeScene.kt).
+They stand on an endless grid of lines, worked out by a shader, see [Grid.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/Grid.kt).
+The light bulb is a lamp for all the others, casting their shadows, see `Lamp` of [Illustration.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/Illustration.kt).
+The camera turns to one of them after another, in a random order, see [Tour.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/Tour.kt),
+with a light of its own on what it looks at, see [Headlight.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/Headlight.kt).
+Its glass, the one of the beer mug, and the grid have [materials](https://google.github.io/filament/Materials.md.html) written for them, in [CompileMaterials.kt](xemantic-ui-demo/src/jvmMaterials/kotlin/CompileMaterials.kt), which the build compiles with `io.github.erkko68.filament:filamat`.
+The sky around the models, seen behind them on the feature screens, and reflected by their metals, has clouds drifting by: [SkyStage.kt](xemantic-ui-demo/src/filamentMain/kotlin/features/filament/SkyStage.kt) renders it into a cube map, given to both the `Skybox` and the `IndirectLight` of a scene, once blurred by the `IBLPrefilterContext` of `io.github.erkko68.filament:filament-utils`.
+
+The API of Filament comes from [filament-kmp](https://github.com/Erkko68/filament-kmp), a library of its community, not of Google:
+its version decides which one of Filament there is, 1.82 for now, the same on each platform.
+It renders with WebGL 2 on the web, with Metal on macOS and iOS, and with Vulkan on Linux and Windows.
+There is none for native macOS, so a project with the `macosArm64` target cannot depend on this module there.
+
+On the web Filament is a WebAssembly of some 3 MB, loaded once the first scene is shown.
+It is in no library, so [the gradle plugin](#the-runtime-of-filament) downloads it when the application is built.
+
+### xemantic-ui-mesh
+
+A 3D model needs no file: its shapes are worked out in common code, and written as a [glTF](https://www.khronos.org/gltf/) binary,
+which Filament loads with its `gltfio`, and any other engine knowing glTF with its own loader:
+
+```kotlin
+val gold = Material(0xFFC44D, roughness = 0.14, metallic = 1.0)
+val steel = Material(0xD5D6DE, roughness = 0.34, metallic = 1.0)
+
+val glb: ByteArray = model {
+    // what has a name is moved by it, once the model is loaded
+    group("wheel") {
+        part(plate(cog(teeth = 48, radius = 0.5), depth = 0.05, hole = 0.1, bevel = 0.006), gold)
+    }
+    part(slab(0.1, 0.1, 0.3), steel)
+}
+```
+
+- `plate` is cut out along an outline of any shape, with `holes` of any shape, and its edges taken away by a `bevel` to catch the light.
+  It throws an `IllegalArgumentException` if they cross each other, instead of making a broken shape.
+- `slab` is a board with round corners, up to a coin or a pill, and `box`, `sphere` and `facets` are what they are called.
+- `turned` is a profile turned around an axis, with a sharp edge at each point of a `crisp()` one.
+- `wire` is bent along a path, as thick as it is told to be at each part of it.
+- `cog` is the outline of a cogwheel, and `meshed` tells its angle from the one of the wheel turning it, so that the teeth are in the gaps.
+- `circle`, `arc`, `rounded` and `grown` help with the outlines, `arc`, `frame` and `spiral` with the paths, `point`, `polar` and `move` with the places.
+
+The vectors and the matrices are the ones of [openrndr-math](https://github.com/openrndr/openrndr), and the triangles of a plate come from its `openrndr-shape`.
+Neither is published for iOS, so this module is not either.
+There are no texture coordinates yet: a material is of a single color.
+
 ### xemantic-ui-storage
 
 A `LocalStorage` is what an application keeps on the device of its user, to find it there the next time it starts.
@@ -975,6 +1080,20 @@ A library, with no `binaries.executable()`, does not get them: it would ship the
 | `styles`     | `build/generated/xemantic-ui/xemantic-ui`        | the folder to write them to, which the task owns |
 
 Without the plugin webpack fails with `Module not found` on the style sheet of the component.
+
+#### The runtime of Filament
+
+What [xemantic-ui-filament](#xemantic-ui-filament) runs on in a browser, a WebAssembly and its script,
+is published only among the files of the [releases of filament-kmp](https://github.com/Erkko68/filament-kmp/releases),
+and has to be of the very version of the library.
+`downloadFilamentRuntime` downloads both files from there, and the plugin has them among the resources of the application,
+with nothing to set up. Without the component in the application nothing is downloaded.
+
+| Property    | Default                                                      | What it is                                     |
+|-------------|--------------------------------------------------------------|------------------------------------------------|
+| `version`   | the one of filament-kmp on the runtime classpath of the `js` target, if any | the release to download         |
+| `releases`  | `https://github.com/Erkko68/filament-kmp/releases/download`  | where the releases are, or a mirror of it      |
+| `resources` | `build/generated/xemantic-ui-filament`                       | the resource folder to write to, which the task owns |
 
 #### Translations
 

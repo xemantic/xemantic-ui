@@ -36,9 +36,12 @@ import com.xemantic.ui.icon.materialSymbol
 
 /**
  * Where the demo starts: what it is, and the way to its repository.
+ *
+ * @param scene what is above all the rest, if anything.
  */
 @Composable
-fun HomeScreen(strings: DemoStrings) {
+fun HomeScreen(strings: DemoStrings, scene: @Composable () -> Unit = {}) {
+    scene()
     Paragraph(strings.`Introduction in Compose`, Modifier.testTag("introduction"))
     // the call to action: a button bigger than any other of the demo, opening the repository the way of the platform
     val uriHandler = LocalUriHandler.current

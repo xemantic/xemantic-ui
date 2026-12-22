@@ -28,6 +28,8 @@ import com.xemantic.kotlin.js.dom.html.p
 import com.xemantic.ui.demo.features.beerCssScreen
 import com.xemantic.ui.demo.features.beercss.BeerCssScreenStrings
 import com.xemantic.ui.demo.features.featuresScreen
+import com.xemantic.ui.demo.features.filament.FilamentScreenStrings
+import com.xemantic.ui.demo.features.filamentScreen
 import com.xemantic.ui.demo.features.navigation.NavigationScreenStrings
 import com.xemantic.ui.demo.features.navigationScreen
 import com.xemantic.ui.demo.features.theme.ThemeScreenStrings
@@ -57,6 +59,7 @@ import kotlinx.coroutines.CoroutineScope
  * @param timeScreenStrings xemantic-ui-i18n: the texts of the time screen, kept next to it.
  * @param navigationScreenStrings xemantic-ui-i18n: the texts of the navigation screen, kept next to it.
  * @param themeScreenStrings xemantic-ui-i18n: the texts of the theme screen, kept next to it.
+ * @param filamentScreenStrings xemantic-ui-i18n: the texts of the Filament screen, kept next to it.
  * @param beerCssScreenStrings xemantic-ui-i18n: the texts of the BeerCSS screen, kept next to it.
  * @param navigationViewModel xemantic-ui-navigation: where the user is.
  * @param themeViewModel xemantic-ui-theme: the theme of the demo, which the switcher changes.
@@ -71,6 +74,7 @@ fun NodeBuilder<*>.app(
     timeScreenStrings: TimeScreenStrings,
     navigationScreenStrings: NavigationScreenStrings,
     themeScreenStrings: ThemeScreenStrings,
+    filamentScreenStrings: FilamentScreenStrings,
     beerCssScreenStrings: BeerCssScreenStrings,
     navigationViewModel: NavigationViewModel<Destination>,
     themeViewModel: ThemeViewModel,
@@ -137,12 +141,13 @@ fun NodeBuilder<*>.app(
             // each screen is a BeerCSS page of its own, replacing the one before: titled by the top app bar of the navigation
             div("page active$side") {
                 when (destination) {
-                    Destination.Home -> homeScreen(strings)
+                    Destination.Home -> homeScreen(strings, screenScope)
                     Destination.Features -> featuresScreen(strings, navigationViewModel)
                     Destination.Feature.TIME -> timeScreen(timeScreenStrings)
                     Destination.Feature.NAVIGATION -> navigationScreen(navigationScreenStrings)
                     Destination.Feature.THEME -> themeScreen(themeScreenStrings)
                     Destination.Feature.TREE -> treeScreen(screenScope)
+                    Destination.Feature.FILAMENT -> filamentScreen(filamentScreenStrings, strings, screenScope)
                     Destination.Feature.BEERCSS -> beerCssScreen(beerCssScreenStrings)
                     Destination.Settings -> settingsScreen(strings, languageViewModel)
                     is Destination.NotFound -> p { +destination.description(strings) }

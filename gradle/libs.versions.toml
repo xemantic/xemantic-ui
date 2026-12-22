@@ -12,6 +12,10 @@ kotlinxCoroutines = "1.11.0"
 # mobile and desktop
 compose = "1.13.0"
 composeNavigation3 = "1.2.0"
+# Google Filament for Kotlin: 0.12.0 is of Filament 1.82.0
+filamentKmp = "0.12.0"
+# the vectors and the matrices of the 3D models of the demo
+openrndr = "0.5.0"
 # web, the npm package of the demo
 beerCss = "5.0.3"
 # the browser the tests of the web demo drive
@@ -41,6 +45,13 @@ compose-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigati
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
+filament = { module = "io.github.erkko68.filament:filament", version.ref = "filamentKmp" }
+filament-compose = { module = "io.github.erkko68.filament:filament-compose", version.ref = "filamentKmp" }
+filament-utils = { module = "io.github.erkko68.filament:filament-utils", version.ref = "filamentKmp" }
+filament-filamat = { module = "io.github.erkko68.filament:filamat", version.ref = "filamentKmp" }
+filament-gltfio = { module = "io.github.erkko68.filament:gltfio", version.ref = "filamentKmp" }
+openrndr-math = { module = "org.openrndr:openrndr-math", version.ref = "openrndr" }
+openrndr-shape = { module = "org.openrndr:openrndr-shape", version.ref = "openrndr" }
 playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
 # build-logic plugins
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }

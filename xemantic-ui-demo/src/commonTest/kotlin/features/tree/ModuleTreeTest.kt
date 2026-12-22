@@ -37,7 +37,7 @@ class ModuleTreeTest {
         tree should {
             have(expandable.expanded.value)
             have(children.map { it.name } == listOf("Components", "Tools"))
-            have(descendants.count() == 7) // the two groups, and the five modules in them
+            have(descendants.count() == 8) // the two groups, and the six modules in them
             have(descendants.none { it.expandable!!.expanded.value })
         }
     }
