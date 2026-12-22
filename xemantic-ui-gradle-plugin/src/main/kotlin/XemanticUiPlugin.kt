@@ -18,6 +18,7 @@
 package com.xemantic.ui.gradle
 
 import org.gradle.api.Action
+import org.gradle.api.DomainObjectCollection
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -28,24 +29,30 @@ import org.gradle.api.file.FileCollection
 import org.gradle.api.file.SourceDirectorySet
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskProvider
+import java.util.concurrent.Callable
 
 /**
  * Registers the tasks preparing what a user interface is made of:
  *
  * - `generateMaterialSymbols`, a [GenerateMaterialSymbols] writing its font, and the style sheet telling it,
- *   into `build/xemantic-ui/material-symbols`, once its icons are listed:
+ *   into `build/xemantic-ui/material-symbols`, once the icons are listed, see [XemanticUiExtension]:
  *
  * ```kotlin
- * tasks.generateMaterialSymbols {
+ * xemanticUi {
  *     icons = listOf("menu", "dark_mode", "light_mode")
  * }
  * ```
  *
  *   The style sheet is added to what the webpack of the application bundles, so nothing has to import it.
  *
+ * - `generateMaterialSymbolDrawables`, a [GenerateMaterialSymbolDrawables] writing the same icons as vector drawables,
+ *   for the `materialSymbol` of `xemantic-ui-icon`, into `build/generated/xemantic-ui-material-symbols`:
+ *   a resource folder of each JVM and native target of a Kotlin Multiplatform project, or of the `main` source set of a Kotlin JVM project.
+ *
  * - `collectComponentStyles`, a [CollectComponentStyles] writing the style sheets of the components of the application
- *   into `build/generated/xemantic-ui/xemantic-ui`, where the scripts of the components import them from,
- *   once the folder above it is among the resources of the application.
+ *   into `build/generated/xemantic-ui/xemantic-ui`: the folder above it is among the resources of an application
+ *   with the `js` target, where the scripts of the components import them from.
  *
  * - `generateWebpackConfig`, a [GenerateWebpackConfig] writing the scripts of `beercss-order` into `build/xemantic-ui/beercss-order`,
  *   and a config file setting them up, next to the ones of the `webpack.config.d` of the project, into `build/xemantic-ui/webpack.config.d`:
@@ -64,6 +71,7 @@ import org.gradle.api.tasks.PathSensitivity
 public class XemanticUiPlugin : Plugin<Project> {
 
     override fun apply(target: Project) {
+        val xemanticUi = target.extensions.create("xemanticUi", XemanticUiExtension::class.java)
         val generatedDir = target.layout.buildDirectory.dir("generated/xemantic-ui")
         // not in generated/xemantic-ui, a resource folder of an application: webpack bundles the font, through its style sheet
         val materialSymbolsDir = target.layout.buildDirectory.dir("xemantic-ui/material-symbols")
@@ -82,11 +90,23 @@ public class XemanticUiPlugin : Plugin<Project> {
                     dir.file("material-symbols-${style.lowercase()}.css")
                 }
             )
+            task.icons.convention(xemanticUi.icons)
             // an application without icons: the webpack tasks depend on this one
             val icons = task.icons
             task.onlyIf("icons are listed") { icons.get().isNotEmpty() }
         }
-        target.tasks.register(
+        val drawables = target.tasks.register(
+            "generateMaterialSymbolDrawables",
+            GenerateMaterialSymbolDrawables::class.java
+        ) { task ->
+            task.description = "Generates the vector drawables of the Material Symbols in use, for Compose."
+            task.icons.convention(xemanticUi.icons)
+            task.style.convention(materialSymbols.flatMap { it.style })
+            // not in generated/xemantic-ui: a resource folder of the web variant
+            task.resources.convention(target.layout.buildDirectory.dir("generated/xemantic-ui-material-symbols"))
+        }
+        target.addComposeResources(drawables)
+        val componentStyles = target.tasks.register(
             "collectComponentStyles",
             CollectComponentStyles::class.java
         ) { task ->
@@ -94,6 +114,7 @@ public class XemanticUiPlugin : Plugin<Project> {
             task.styles.convention(generatedDir.map { it.dir("xemantic-ui") })
             task.components.from(target.webComponents())
         }
+        target.addComponentStyles(componentStyles)
         val webpackConfig = target.tasks.register(
             "generateWebpackConfig",
             GenerateWebpackConfig::class.java
@@ -130,7 +151,7 @@ public class XemanticUiPlugin : Plugin<Project> {
                 // An application has them, bundling or serving it, and a library, with nothing to minify, has none
                 configuration.dependencies.addAllLater(
                     target.provider {
-                        if (target.tasks.names.any { it.endsWith(WEBPACK_TASK) }) {
+                        if (target.isWebApplication()) {
                             listOf(target.devNpm(CSS_MINIMIZER, CSS_MINIMIZER_VERSION))
                         } else {
                             emptyList()
@@ -194,6 +215,60 @@ private fun Project.registerTranslations(
         }
     }
 }
+
+/**
+ * Adds what the [task] writes to the resources of each target Compose may draw on, never to the ones of the web:
+ * Compose reads them from the class path on the JVM, and its gradle plugin copies the ones of the source sets
+ * next to a framework, or a test, of Apple.
+ */
+private fun Project.addComposeResources(task: TaskProvider<*>) {
+    plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        val kotlin = extensions.getByName("kotlin")
+        (kotlin.call("getTargets") as DomainObjectCollection<*>).all { target ->
+            if (target.call("getPlatformType").toString() in COMPOSE_PLATFORMS) {
+                (target.call("getCompilations") as DomainObjectCollection<*>).all { compilation ->
+                    if (compilation.call("getCompilationName") == "main") {
+                        compilation.call("getDefaultSourceSet").resources().srcDir(task)
+                    }
+                }
+            }
+        }
+    }
+    plugins.withId("org.jetbrains.kotlin.jvm") {
+        kotlinSourceSets().named("main").configure { it.resources().srcDir(task) }
+    }
+}
+
+/**
+ * Adds the folder above the style sheets of the components to the resources of the web variant of an application,
+ * where the bundler finds them as `./xemantic-ui/<name>.css`.
+ * Never to the ones of a library, which would ship the style sheets of the components it depends on.
+ */
+private fun Project.addComponentStyles(task: TaskProvider<CollectComponentStyles>) {
+    // built by the task, instead of mapped from its output: that one Gradle maps only once the task is done
+    val folder = files(provider { task.get().styles.get().asFile.parentFile }).builtBy(task)
+    // told only when the resources are asked for: the binaries of the target are declared after its source set is there
+    val resources = files(Callable { if (isWebApplication()) folder else files() })
+    plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        kotlinSourceSets().configureEach { sourceSet ->
+            if (sourceSet.call("getName") == "jsMain") {
+                sourceSet.resources().srcDir(resources)
+            }
+        }
+    }
+}
+
+/** Whether the project bundles a web application, unlike a library: only then Kotlin has registered the webpack tasks. */
+private fun Project.isWebApplication(): Boolean = tasks.names.any { it.endsWith(WEBPACK_TASK) }
+
+/** The `KotlinPlatformType`s of the targets `xemantic-ui-icon` has a Compose variant for. */
+private val COMPOSE_PLATFORMS = setOf("jvm", "native")
+
+/** The resources of a source set of Kotlin. */
+private fun Any?.resources() = call("getResources") as SourceDirectorySet
+
+/** Calls a [getter] of the Kotlin Gradle plugin, without its types. */
+private fun Any?.call(getter: String): Any? = this!!.javaClass.getMethod(getter).invoke(this)
 
 /**
  * Whether a task is a webpack task of Kotlin, bundling or serving an application, told without the types of the Kotlin Gradle plugin.

@@ -32,22 +32,8 @@ import java.util.zip.ZipFile
  *
  * What a component needs on top of [BeerCSS](https://www.beercss.com/) is a style sheet of its own,
  * the `xemantic-ui/<name>.css` resource of its library, which the script of the component imports as `./xemantic-ui/<name>.css`.
- * A bundler like webpack does not look into the libraries, so the style sheets are written into a folder
- * to be added to the resources of the application:
- *
- * ```kotlin
- * kotlin {
- *     sourceSets {
- *         jsMain {
- *             resources.srcDir(layout.buildDirectory.dir("generated/xemantic-ui"))
- *         }
- *     }
- * }
- *
- * tasks.named("jsProcessResources") {
- *     dependsOn(tasks.collectComponentStyles)
- * }
- * ```
+ * A bundler like webpack does not look into the libraries, so the style sheets are written into a folder,
+ * which the plugin adds to the resources of an application with the `js` target.
  *
  * The modules of BeerCSS a component is made of need no task: the script of the component imports them
  * from the `beercss` npm package its library depends on.
@@ -62,7 +48,10 @@ public abstract class CollectComponentStyles : DefaultTask() {
     @get:Classpath
     public abstract val components: ConfigurableFileCollection
 
-    /** The folder to write the style sheets to, which the task owns: any other file there is deleted. */
+    /**
+     * The folder to write the style sheets to, which the task owns: any other file there is deleted.
+     * The one above it is the resource folder, so its name stays `xemantic-ui`, as the scripts import them.
+     */
     @get:OutputDirectory
     public abstract val styles: DirectoryProperty
 

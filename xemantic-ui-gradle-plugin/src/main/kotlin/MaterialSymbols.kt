@@ -27,6 +27,14 @@ private val fontFaceRule = Regex("""@font-face\s*\{[^}]*}""")
 
 private val woff2Source = Regex("""url\(([^)]+)\) format\('woff2'\)""")
 
+/** Fails unless each of the [icons] is a name, before it becomes a part of a URL or of a path. */
+internal fun requireIconNames(icons: Collection<String>) {
+    val invalid = icons.filterNot { iconName.matches(it) }
+    require(invalid.isEmpty()) {
+        "Not the names of Material Symbols icons, like dark_mode: ${invalid.joinToString()}"
+    }
+}
+
 /**
  * The URL of the Google Fonts CSS describing the [family] font
  * reduced to the [icons] and the [axes].
@@ -40,11 +48,7 @@ internal fun materialSymbolsUrl(
     require(icons.isNotEmpty()) {
         "No icons to generate the font of, list them in the icons property of the task"
     }
-    icons.filterNot { iconName.matches(it) }.let { invalid ->
-        require(invalid.isEmpty()) {
-            "Not the names of Material Symbols icons, like dark_mode: ${invalid.joinToString()}"
-        }
-    }
+    requireIconNames(icons)
     axes.forEach { (tag, value) ->
         require(axisTag.matches(tag) && axisValue.matches(value)) {
             "Not an axis of a font, like FILL of 0..1: $tag of $value"
