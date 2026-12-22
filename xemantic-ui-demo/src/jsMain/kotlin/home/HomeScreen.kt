@@ -29,7 +29,7 @@ import com.xemantic.ui.icon.icon
 fun NodeBuilder<*>.homeScreen(strings: DemoStrings) {
     p { +strings.`Introduction on the web` }
     // the call to action: the biggest button of BeerCSS, a plain link, so where it opens is up to the visitor
-    a("button extra", href = REPOSITORY) {
+    a("button extra ripple", href = REPOSITORY) {
         icon("open_in_new")
         span { +strings.`Open on GitHub` }
     }

@@ -26,7 +26,7 @@ import com.xemantic.ui.navigation.NavigationViewModel
 /**
  * The destinations the user went through, the last of them being where they are:
  * what the history of the browser is to the web demo, kept here for Navigation 3 to display, and to go back through.
- * It is kept for as long as the demo is shown, also while its navigation is made anew, see [BackStackEffect].
+ * It is kept for as long as the demo is shown, see [BackStackEffect].
  *
  * @param start where the user is at first.
  */

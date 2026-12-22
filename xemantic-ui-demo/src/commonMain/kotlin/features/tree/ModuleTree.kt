@@ -20,7 +20,6 @@ import com.xemantic.ui.tree.Expandable
 import com.xemantic.ui.tree.TreeNodeViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.intellij.lang.annotations.Language
 
@@ -65,14 +64,13 @@ class Module(
 
     override val expandable = Expandable()
 
-    private val _raw = MutableStateFlow(false)
-
     /** Whether the description is shown as it was written, and not as what the Markdown stands for. */
-    val raw: StateFlow<Boolean> = _raw.asStateFlow()
+    val raw: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     /** Shows the description as it was written, or rendered again. */
     fun toggleRaw() {
-        _raw.update { !it }
+        raw.update { !it }
     }
 
 }

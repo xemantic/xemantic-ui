@@ -124,6 +124,33 @@ class GenerateMaterialSymbolsTest {
     }
 
     @Test
+    fun `should download the font of the icons listed for all the variants of the application`() {
+        // given
+        buildScript("")
+        File(projectDir, "build.gradle.kts").appendText("\n\nxemanticUi { icons = listOf(\"menu\", \"home\") }\n")
+
+        // when
+        val result = runner().build()
+
+        // then
+        assert(result.outcome == TaskOutcome.SUCCESS)
+        assert(requests.single().first == "family=Material+Symbols+Outlined&display=block&icon_names=home,menu")
+    }
+
+    @Test
+    fun `should download the font of a list of its own when there is one`() {
+        // given
+        buildScript("""icons = listOf("menu")""")
+        File(projectDir, "build.gradle.kts").appendText("\n\nxemanticUi { icons = listOf(\"home\") }\n")
+
+        // when
+        runner().build()
+
+        // then
+        assert(requests.single().first == "family=Material+Symbols+Outlined&display=block&icon_names=menu")
+    }
+
+    @Test
     fun `should write the font-face rule next to the font`() {
         // given
         buildScript("""icons = listOf("menu")""")

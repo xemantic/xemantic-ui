@@ -22,10 +22,10 @@ val enThemeScreenStrings = ThemeScreenStrings(
     `On the web` = """
         The item at the bottom of the navigation rail is added by `themeSwitcherRailItem(viewModel)`.
         It shows the icon of the theme it switches to, and the name of that theme next to it once the rail is expanded.
-        In a narrow window the button at the top of each screen is added by `themeSwitcher(viewModel)`,
-        and the drawer of the menu button has one more,
+        In a narrow window the drawer of the menu button has the one
         added by `themeSwitcherItem(viewModel)`,
         an item of its list showing also the name of that theme.
+        A button of the icon alone, to be put anywhere, is added by `themeSwitcher(viewModel)`.
         
         The theme starts as the one this browser prefers,
         and is kept as the class of the body, where BeerCSS reads it, by `viewModel.applyTo(body)`.

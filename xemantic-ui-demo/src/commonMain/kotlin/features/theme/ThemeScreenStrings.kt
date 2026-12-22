@@ -21,7 +21,7 @@ import org.intellij.lang.annotations.Language
 /**
  * The texts of the theme screen, kept next to it, and not among the ones of the whole demo.
  *
- * @param `On the web` what to look at, as the switcher itself is at the top of each screen,
+ * @param `On the web` what to look at, as the switcher itself is in the navigation of each screen,
  *   told by the demo made of BeerCSS elements. Paragraphs of Markdown, marking what is code,
  *   so named after what it is, not after its English text.
  */

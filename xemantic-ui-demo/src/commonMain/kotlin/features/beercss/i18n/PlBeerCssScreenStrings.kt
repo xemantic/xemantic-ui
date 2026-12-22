@@ -21,11 +21,11 @@ import com.xemantic.ui.demo.features.beercss.BeerCssScreenStrings
 val plBeerCssScreenStrings = BeerCssScreenStrings(
     `On the web` = """
         Każdy komponent xemantic-ui w przeglądarce jest zbudowany z elementów BeerCSS, tak jak to demo.
-        Ustawienia BeerCSS, na których opierają się wszystkie pozostałe jego moduły, wnosi `beerCssSettings()` z xemantic-ui-beercss:
+        Ustawienia BeerCSS, na których opierają się wszystkie pozostałe jego moduły, wnosi `beerCss(…)` z xemantic-ui-beercss:
         wymiary i czcionki, kolory jasnego i ciemnego motywu oraz klasy tych kolorów.
         Każdy komponent wywołuje je sam, więc musi to zrobić tylko aplikacja, która używa BeerCSS samodzielnie.
         
-        Każdy inny moduł BeerCSS jest importem skryptu, który go używa, tak jak `elements/button` tego ekranu,
+        Każdy inny moduł BeerCSS jest wnoszony przez wymienienie go tam, tak jak `BeerCss.Elements.Button` tego ekranu,
         więc arkusz stylów aplikacji zawiera tylko używane moduły,
         a wtyczka Gradle zachowuje je w kolejności, w jakiej ma je BeerCSS.
     """.trimIndent(),

@@ -22,10 +22,10 @@ val plThemeScreenStrings = ThemeScreenStrings(
     `On the web` = """
         Element u dołu paska nawigacji jest dodany przez `themeSwitcherRailItem(viewModel)`.
         Pokazuje ikonę motywu, na który przełącza, a obok niej nazwę tego motywu, gdy pasek jest rozwinięty.
-        W wąskim oknie przycisk u góry każdego ekranu jest dodany przez `themeSwitcher(viewModel)`,
-        a szuflada przycisku menu ma jeszcze jeden,
+        W wąskim oknie szuflada przycisku menu ma przełącznik
         dodany przez `themeSwitcherItem(viewModel)`,
         element jej listy pokazujący także nazwę tego motywu.
+        Przycisk z samą ikoną, do umieszczenia gdziekolwiek, jest dodawany przez `themeSwitcher(viewModel)`.
         
         Motyw jest na początku tym, który preferuje ta przeglądarka,
         a `viewModel.applyTo(body)` utrzymuje go jako klasę elementu body, skąd odczytuje go BeerCSS.

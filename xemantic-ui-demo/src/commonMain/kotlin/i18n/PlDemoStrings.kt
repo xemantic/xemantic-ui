@@ -25,6 +25,8 @@ val plDemoStrings = DemoStrings(
     Theme = "Motyw",
     Tree = "Drzewo",
     BeerCSS = "BeerCSS",
+    Settings = "Ustawienia",
+    Language = "Język",
     `Home description` = "Czym jest xemantic-ui i dokąd można stąd pójść.",
     `Features description` = "Funkcje xemantic-ui, każda pokazana w działaniu.",
     `Time description` = "Chwila podana w strefie czasowej i w języku użytkownika.",
@@ -32,6 +34,7 @@ val plDemoStrings = DemoStrings(
     `Theme description` = "Przycisk przełączający między jasnym a ciemnym motywem, z zapamiętaniem wyboru.",
     `Tree description` = "Drzewo węzłów, z których każdy rozwija węzły w nim zagnieżdżone.",
     `BeerCSS description` = "To, z czego zbudowane są komponenty w przeglądarce: kolory motywu i elementy w tych kolorach.",
+    `Settings description` = "Ustawienia demo: język, w którym jest wyświetlane.",
     `Introduction on the web` = """
         xemantic-ui to zestaw wieloplatformowych komponentów Kotlina,
         zbudowanych z elementów BeerCSS w przeglądarce, tak jak tutaj,

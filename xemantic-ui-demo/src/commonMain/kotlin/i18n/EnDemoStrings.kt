@@ -25,6 +25,8 @@ val enDemoStrings = DemoStrings(
     Theme = "Theme",
     Tree = "Tree",
     BeerCSS = "BeerCSS",
+    Settings = "Settings",
+    Language = "Language",
     `Home description` = "What xemantic-ui is, and where to go from here.",
     `Features description` = "The features of xemantic-ui, each of them shown at work.",
     `Time description` = "An instant told in the time zone, and in the language, of the user.",
@@ -32,6 +34,7 @@ val enDemoStrings = DemoStrings(
     `Theme description` = "A button switching between the light and the dark theme, the choice being kept.",
     `Tree description` = "A tree of nodes, each unrolling the nodes nested under it.",
     `BeerCSS description` = "What the web components are made of: the colors of the theme, and elements in these colors.",
+    `Settings description` = "What the demo is set to: the language it is shown in.",
     `Introduction on the web` = """
         xemantic-ui is a set of Kotlin multiplatform components,
         made of BeerCSS elements on the web, as they are here,

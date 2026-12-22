@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.xemantic.ui.demo.DemoStrings
 import com.xemantic.ui.demo.REPOSITORY
 import com.xemantic.ui.demo.common.Paragraph
+import com.xemantic.ui.icon.materialSymbol
 
 /**
  * Where the demo starts: what it is, and the way to its repository.
@@ -48,7 +47,7 @@ fun HomeScreen(strings: DemoStrings) {
         modifier = Modifier.heightIn(min = 56.dp).testTag("open-repository"),
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 16.dp)
     ) {
-        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
+        Icon(materialSymbol("open_in_new"), contentDescription = null)
         Spacer(Modifier.width(12.dp))
         Text(strings.`Open on GitHub`, style = MaterialTheme.typography.titleMedium)
     }

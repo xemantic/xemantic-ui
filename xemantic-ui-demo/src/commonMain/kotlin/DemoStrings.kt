@@ -24,6 +24,8 @@ package com.xemantic.ui.demo
  *
  * @param `Home description` what is at home, like the other descriptions a whole sentence,
  *   so named after what it describes, not after its English text.
+ * @param Language what the choice of the settings screen is called: the languages themselves are not translated,
+ *   each calling itself, see [languageName].
  * @param `Introduction on the web` what xemantic-ui is, told at home by the demo made of BeerCSS elements.
  *   A whole paragraph, so named after what it is, not after its English text.
  * @param `Introduction in Compose` the same, told by the demo made of Compose components:
@@ -41,6 +43,8 @@ class DemoStrings(
     val Theme: String,
     val Tree: String,
     val BeerCSS: String,
+    val Settings: String,
+    val Language: String,
     val `Home description`: String,
     val `Features description`: String,
     val `Time description`: String,
@@ -48,6 +52,7 @@ class DemoStrings(
     val `Theme description`: String,
     val `Tree description`: String,
     val `BeerCSS description`: String,
+    val `Settings description`: String,
     val `Introduction on the web`: String,
     val `Introduction in Compose`: String,
     val `Open on GitHub`: String,

@@ -19,7 +19,6 @@ package com.xemantic.ui.theme
 import com.xemantic.ui.storage.LocalStorage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * How an application looks: light, or dark.
@@ -60,28 +59,27 @@ public class ThemeViewModel(
         Theme.entries.find { it.name == name }
     } ?: preferred
 
-    private val state = MutableStateFlow(stored())
-
     /**
      * The theme the application is to be shown in: the one of now is its value,
      * and what collects it is given that one at once, and then each theme it changes to.
      */
-    public val theme: StateFlow<Theme> = state.asStateFlow()
+    public val theme: StateFlow<Theme>
+        field = MutableStateFlow(stored())
 
     /**
      * Shows the application in the [theme], which is the choice of the user, so it is stored.
      */
     public fun choose(theme: Theme) {
-        if (theme == state.value) return
+        if (theme == this.theme.value) return
         storage[key] = theme.name
-        state.value = theme
+        this.theme.value = theme
     }
 
     /**
      * Switches to the [Theme.opposite] theme.
      */
     public fun toggle() {
-        choose(state.value.opposite)
+        choose(theme.value.opposite)
     }
 
 }

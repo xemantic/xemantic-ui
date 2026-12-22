@@ -1,0 +1,35 @@
+/*
+ * The styles of the navigation, on top of BeerCSS, which it is made of.
+ * Here is only what BeerCSS has none of: the ripple of an item of the collapsed rail being of the shape of its icon,
+ * and the headline of the drawer starting where the icons of its items do.
+ * Collected by the com.xemantic.ui gradle plugin of the application using it.
+ * Every class starts with x-ui-navigation, not to meet the ones of the application.
+ */
+
+/*
+ * An item of the collapsed rail is told the pointer is over, and that it was clicked, on the pill of its icon, at the top of the item,
+ * as in Material 3: the layer of the ripple of BeerCSS, and the ripple of a click, added by BeerCSS to the item it fills,
+ * would be a square over the icon and the label.
+ * They are as high as the icon (1.5rem) with its padding (0.25rem), and as round, where the item itself has no round corners.
+ * The expanded rail has both on the whole item, the pill it is then.
+ * A button of the rail, like the theme switcher of xemantic-ui-theme, has no label: its ripple is of its own shape, as BeerCSS has it.
+ */
+.x-ui-navigation-rail:not(.max) > a:not(.button, .chip)[class*=ripple]::after,
+.x-ui-navigation-rail:not(.max) > a:not(.button, .chip) > .ripple-js {
+  inset-block-end: auto;
+  block-size: 2rem;
+  border-radius: 2rem;
+}
+
+/*
+ * The headline of the drawer, the brand, starts where the icons of the items below it are drawn, as in Material 3:
+ * an item of a BeerCSS list is padded by 1rem, which the header of a dialog is not,
+ * and the glyph of a Material Symbol starts 3 pixels (0.1875rem) within the box of its icon, which a logo, or a text, does not.
+ * It is as far from the top of the drawer as from the items: the header alone leaves less above it than there is below,
+ * so it is higher by 1rem, all of it above the headline, instead of the headline moving toward the items.
+ */
+nav.x-ui-navigation-headline {
+  padding-inline: 1.1875rem;
+  padding-block-start: 1rem;
+  min-block-size: 5rem;
+}

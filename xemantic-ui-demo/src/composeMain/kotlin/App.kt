@@ -23,15 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Widgets
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -57,6 +48,7 @@ import com.xemantic.ui.demo.home.HomeScreen
 import com.xemantic.ui.demo.i18n.translations
 import com.xemantic.ui.demo.settings.SettingsScreen
 import com.xemantic.ui.i18n.pickLanguage
+import com.xemantic.ui.icon.materialSymbol
 import com.xemantic.ui.navigation.Navigation
 import com.xemantic.ui.navigation.NavigationStrings
 import com.xemantic.ui.navigation.NavigationViewModel
@@ -103,13 +95,11 @@ fun App(
     // there is no address bar here, and no history of a browser: the destinations gone through are kept here, home at first
     val backStack = rememberBackStack<Destination>(start = Destination.Home)
 
-    // xemantic-ui-navigation: what the user chooses from, and where the user is.
-    // Its items are labeled in one language, so it is made anew in the one chosen, where the user is: at the settings
-    val navigation = remember(strings, storage) {
+    // xemantic-ui-navigation: where the user is, whatever the language: the items to choose from are given to what displays them
+    val navigation = remember(storage) {
         NavigationViewModel(
-            items = Destination.items(strings),
+            initialDestination = backStack.last(),
             storage = storage,
-            destination = backStack.last(),
             category = Destination::category
         )
     }
@@ -127,8 +117,11 @@ fun App(
             // xemantic-ui-navigation: the rail, or the menu button and the drawer, around the screen
             Navigation(
                 viewModel = navigation,
-                // the filled icon for the destination the user is at, as Material 3 wants it
-                icon = { icon, selected -> DestinationIcon(icon, selected) },
+                // what the user chooses from, labeled in the language shown
+                items = remember(strings) { Destination.items(strings) },
+                // xemantic-ui-icon: the icon by its name, as on the web, the filled one for the destination the user is at,
+                // as Material 3 wants it. The label of the item stands next to it
+                icon = { icon, selected -> Icon(materialSymbol(icon, outlined = !selected), contentDescription = null) },
                 strings = NavigationStrings.translations[shown],
                 brand = { Logo() },
                 // the top app bar titles each screen, and leads back from a feature to the features
@@ -249,22 +242,5 @@ private fun ScreenOf(
 @Composable
 private fun ThemeIcon(theme: Theme) {
     // the switcher tells a screen reader what it does
-    Icon(if (theme == Theme.DARK) Icons.Default.DarkMode else Icons.Default.LightMode, contentDescription = null)
-}
-
-/**
- * An item of the navigation names a Material Symbols icon, which is a font on the web.
- * Here the closest of the icons coming with Compose is drawn for it.
- */
-@Composable
-private fun DestinationIcon(icon: String, selected: Boolean) {
-    val imageVector = when (icon) {
-        "home" -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
-        "widgets" -> if (selected) Icons.Filled.Widgets else Icons.Outlined.Widgets
-        "settings" -> if (selected) Icons.Filled.Settings else Icons.Outlined.Settings
-        // an item added without an icon here fails the first test showing the navigation
-        else -> error("There is no icon called $icon")
-    }
-    // the label of the item stands next to its icon
-    Icon(imageVector, contentDescription = null)
+    Icon(materialSymbol(if (theme == Theme.DARK) "dark_mode" else "light_mode", outlined = false), contentDescription = null)
 }

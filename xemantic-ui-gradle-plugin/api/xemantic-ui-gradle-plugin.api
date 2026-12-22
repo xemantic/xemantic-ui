@@ -5,6 +5,15 @@ public abstract class com/xemantic/ui/gradle/CollectComponentStyles : org/gradle
 	public abstract fun getStyles ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
+public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbolDrawables : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getDrawablesApi ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIcons ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getResources ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStyle ()Lorg/gradle/api/provider/Property;
+}
+
 public abstract class com/xemantic/ui/gradle/GenerateMaterialSymbols : org/gradle/api/DefaultTask {
 	public fun <init> ()V
 	public final fun generate ()V
@@ -31,6 +40,11 @@ public abstract class com/xemantic/ui/gradle/GenerateWebpackConfig : org/gradle/
 	public abstract fun getConfigs ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getScripts ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getStyleSheets ()Lorg/gradle/api/file/ConfigurableFileCollection;
+}
+
+public abstract class com/xemantic/ui/gradle/XemanticUiExtension {
+	public fun <init> ()V
+	public abstract fun getIcons ()Lorg/gradle/api/provider/ListProperty;
 }
 
 public final class com/xemantic/ui/gradle/XemanticUiPlugin : org/gradle/api/Plugin {

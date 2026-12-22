@@ -31,7 +31,7 @@ Here each of them is a module of its own, tested once, and made for the platform
 | [xemantic-ui-time](xemantic-ui-time)             | ✓   | ✓       | a `kotlin.time.Instant`                                  |
 | [xemantic-ui-navigation](xemantic-ui-navigation) | ✓   | ✓       | the destinations of an application, in a window of any size |
 | [xemantic-ui-theme](xemantic-ui-theme)           | ✓   | ✓       | the button switching between the light and the dark theme |
-| [xemantic-ui-icon](xemantic-ui-icon)             | ✓   |         | an icon, hidden from a screen reader, or told to it by a label |
+| [xemantic-ui-icon](xemantic-ui-icon)             | ✓   | ✓       | an icon by its name: hidden from a screen reader, or told to it by a label, on the web, and an `ImageVector` with Compose |
 | [xemantic-ui-tree](xemantic-ui-tree)             | ✓   |         | a tree of nodes, each unrolling the nodes nested under it |
 
 and what none of them displays, but an application of a single page needs:
@@ -132,17 +132,12 @@ sealed interface Destination {
 }
 ```
 
-What the user chooses from are the items of its `NavigationViewModel`, each leading to a destination.
-The view model also knows where the user is, and whether they expanded the rail, whatever the navigation is displayed with:
+Its `NavigationViewModel` knows where the user is, and whether they expanded the rail, whatever the navigation is displayed with:
 
 ```kotlin
 val viewModel = NavigationViewModel<Destination>(
-    items = listOf(
-        NavigationItem(Home, label = "Home", icon = "home"),
-        NavigationItem(Settings, label = "Settings", icon = "settings")
-    ),
+    initialDestination = Home, // where the user is at first
     storage = storage, // where the rail being expanded is kept
-    destination = Profile("alice"), // the one of the first item by default
     expanded = true, // the rail of a user who did not choose yet, collapsed by default
     // the item a destination belongs to, staying the active one there: each its own by default
     category = { if (it is Profile) Settings else it }
@@ -151,16 +146,26 @@ val viewModel = NavigationViewModel<Destination>(
 
 | Member                  | What it is                                                                                      |
 |-------------------------|-------------------------------------------------------------------------------------------------|
-| `items`                 | what the user chooses from: a destination, its label, and the name of its Material Symbols icon |
 | `destination`           | where the user is, a `StateFlow` to collect, for showing what is there                          |
 | `navigate(destination)` | moves the user to a destination, also to one no item leads to                                   |
-| `active(item)`          | whether an item is an active one: it leads where the user is, or to the category of that place  |
+| `active(destination)`   | whether the item leading there is an active one: the user is there, or at a place below it      |
 | `expanded`              | whether the rail is expanded, a `StateFlow` to collect, the choice of the user being stored     |
 | `expand()`, `collapse()`, `toggleExpanded()` | expands the rail, collapses it, or does what its menu button does          |
 
 The choice of the rail is kept in the [storage](#xemantic-ui-storage) under the `navigation-expanded` key,
 so the rail is as the user left it the next time the application starts. Where the user is, is not kept.
 
+What the user chooses from are the items, each leading to a destination,
+with a label, and the name of its Material Symbols icon:
+
+```kotlin
+val items = listOf<NavigationItem<Destination>>(
+    NavigationItem(Home, label = "Home", icon = "home"),
+    NavigationItem(Settings, label = "Settings", icon = "settings")
+)
+```
+
+They are given to what shows the navigation, not to the view model, which stays the same when they are labeled in another language.
 The view model knows nothing of what shows it,
 so an application can replace the navigation of this module with one of its own, and keep the view model.
 
@@ -183,11 +188,11 @@ There is a destination at each location, so an application has one of its own fo
 
 The navigation is shown in the way fitting the window. On the web,
 where the view model starts at what the routes find at the location of the page, and keeps the choice in the local storage of the browser,
-with `browserNavigationViewModel(items, AppRoutes)`:
+with `browserNavigationViewModel(AppRoutes)`:
 
 ```kotlin
 document.body!! + {
-    navigation(viewModel, AppRoutes, scope) {
+    navigation(viewModel, items, AppRoutes, scope) {
         h6 { +"My application" }
     }
     main("responsive") {
@@ -216,7 +221,7 @@ Where that destination is below another, as its `category` tells, a back arrow b
 and the transition between two screens is told by what their destinations are to each other:
 
 ```kotlin
-val viewModel = browserNavigationViewModel(items, AppRoutes) { if (it is Profile) Settings else it }
+val viewModel = browserNavigationViewModel(AppRoutes) { if (it is Profile) Settings else it }
 viewModel.parent(Profile("alice")) // Settings, where the back arrow leads to
 viewModel.transition(from = Settings, to = Profile("alice")) // FORWARD, and BACKWARD the other way round
 viewModel.transition(from = Home, to = Settings) // TOP_LEVEL
@@ -239,7 +244,7 @@ viewModel.expand()
 ```
 
 What the user can do wherever they are, like [switching the theme](#xemantic-ui-theme), are the `railActions`,
-added at the bottom of the rail, and the `barActions`, added at the end of the top app bar.
+added at the bottom of the rail.
 A link with an icon looks like an item of the rail there,
 and `viewModel.expanded` tells it when there is room for a label next to the icon:
 
@@ -248,8 +253,7 @@ navigation(
     viewModel = viewModel,
     routes = AppRoutes,
     scope = scope,
-    railActions = { themeSwitcherRailItem(theme, strings, viewModel.expanded, scope) },
-    barActions = { themeSwitcher(theme, strings, scope) }
+    railActions = { themeSwitcherRailItem(theme, strings, viewModel.expanded, scope) }
 ) {
     h6 { +"My application" }
 }
@@ -263,7 +267,6 @@ navigation(
     viewModel = viewModel,
     routes = AppRoutes,
     scope = scope,
-    barActions = { themeSwitcher(theme, strings, scope) },
     drawerActions = { themeSwitcherItem(theme, strings, scope) }
 ) {
     h6 { +"My application" }
@@ -300,7 +303,7 @@ What a screen reader calls the navigation and its buttons are the `strings` of i
 in English unless given in another language, see [xemantic-ui-i18n](#xemantic-ui-i18n):
 
 ```kotlin
-navigation(viewModel, AppRoutes, scope, strings = NavigationStrings.translations[language])
+navigation(viewModel, items, AppRoutes, scope, strings = NavigationStrings.translations[language])
 ```
 
 The labels of the items are the texts of the application, so it is the one to translate them.
@@ -308,11 +311,11 @@ The labels of the items are the texts of the application, so it is the one to tr
 With Compose, where there are no routes, the navigation is around the content, and moves the view model to the destination of the item chosen:
 
 ```kotlin
-val viewModel = remember { NavigationViewModel(items, storage) }
+val viewModel = remember { NavigationViewModel<Destination>(Home, storage) }
 Navigation(
     viewModel = viewModel,
     // given the name of the icon, and whether its item is the selected one, whose icon Material 3 wants filled
-    icon = { icon, selected -> Icon(iconOf(icon, filled = selected), contentDescription = null) },
+    icon = { icon, selected -> Icon(materialSymbol(icon, outlined = !selected), contentDescription = null) },
     brand = { Text("My application") }
 ) {
     val destination by viewModel.destination.collectAsState()
@@ -332,7 +335,8 @@ An application draws something else as the title of a destination with `titleCon
 and the `text` given to it for the others.
 `NavDisplay` of Navigation 3 replaces a screen with no transition at all on the desktop, and with the push of iOS there:
 the demo gives it the transitions of Material 3 instead, chosen by `viewModel.transition(from, to)`, see its `ScreenTransition.kt`.
-The `icon` of an item is drawn by the application, as Compose has no font of Material Symbols to name an icon of.
+The `icon` of an item is drawn by the application, as Compose has no font of Material Symbols:
+`materialSymbol` of [xemantic-ui-icon](#xemantic-ui-icon) finds the icon by its name.
 
 What the user can do wherever they are is a `NavigationRailAction` among the `railActions`, at the bottom of the rail:
 a round button of an icon, becoming an item looking like a destination while the rail is expanded,
@@ -342,7 +346,8 @@ The rail item of the [theme switcher](#xemantic-ui-theme) is one, and an applica
 ```kotlin
 Navigation(
     viewModel = viewModel,
-    icon = { icon, selected -> Icon(iconOf(icon, filled = selected), contentDescription = null) },
+    items = items,
+    icon = { icon, selected -> Icon(materialSymbol(icon, outlined = !selected), contentDescription = null) },
     railActions = {
         val expanded by viewModel.expanded.collectAsState()
         NavigationRailAction(
@@ -444,7 +449,18 @@ icon("warning", label = "Warning") // the only thing telling it
 
 The `klass` parameter gives the element the classes of BeerCSS, like `fill` or `large`.
 The icons of the [navigation](#xemantic-ui-navigation), and of the [theme switcher](#xemantic-ui-theme), are added this way.
-The font has to hold the icon, see [generateMaterialSymbols](#xemantic-ui-gradle-plugin).
+The font has to hold the icon, see [xemantic-ui-gradle-plugin](#xemantic-ui-gradle-plugin).
+
+With Compose, `materialSymbol` finds the icon by the same name, as an `ImageVector`, the outlined one or the filled one:
+
+```kotlin
+Icon(materialSymbol("settings"), contentDescription = null) // outlined, as the font has it by default
+Icon(materialSymbol("settings", outlined = false), contentDescription = null)
+```
+
+It is a composable, knowing the icons listed in the build script of the application, the same list the font is made of,
+and any other name fails the composition, see [generateMaterialSymbolDrawables](#compose-icons).
+The icons of the components are to be listed as well: `menu`, `menu_open` and `arrow_back` of the [navigation](#xemantic-ui-navigation).
 
 The modules of BeerCSS an icon is made of, the [settings](#xemantic-ui-beercss) and `elements/icon`, are imported by the module itself,
 see [BeerCSS](#beercss).
@@ -455,19 +471,22 @@ With Compose there is nothing to add: an `Icon` is given its `contentDescription
 
 The settings of [BeerCSS](https://www.beercss.com/) are what all its other modules are written on:
 the measures and the fonts, the colors of the light and of the dark theme, the reset of the elements, and the classes of the colors.
-`beerCssSettings()` brings them into the style sheet of the application, from the `beercss` npm package:
+`beerCss(…)` brings them into the style sheet of the application, from the `beercss` npm package,
+with the modules it is given, each named as `BeerCss.Elements.…` or `BeerCss.Helpers.…`:
 
 ```kotlin
 fun main() {
-    beerCssSettings()
+    beerCss(BeerCss.Elements.Table, BeerCss.Helpers.Padding)
     // ...
 }
 ```
 
-Each web component of xemantic-ui calls it itself, so only an application using BeerCSS on its own has to,
-next to the modules it imports, see [BeerCSS](#beercss).
-It brings all the settings, as BeerCSS wants it, but `settings/font`:
-that one refers to the whole icon fonts, which the font of [generateMaterialSymbols](#xemantic-ui-gradle-plugin) stands for.
+Each web component of xemantic-ui calls it itself, with the modules it is made of,
+so only an application using BeerCSS on its own has to, see [BeerCSS](#beercss).
+A module nothing names is not in the style sheet of the application.
+The settings alone are brought by `beerCssSettings()`: all of them, as BeerCSS wants it, but `settings/font`,
+which refers to the whole icon fonts, the font of [generateMaterialSymbols](#xemantic-ui-gradle-plugin) standing for them.
+The ripple, a script next to its style sheet, is brought by `beerCssRipple()`, once, by the application.
 
 ### xemantic-ui-tree
 
@@ -597,7 +616,7 @@ and the component is given an instance of it, its `strings`, knowing nothing abo
 Each property is named after its English text, so the code using it reads as what is shown:
 
 ```kotlin
-aria.label = strings.`Close menu`
+aria.label = strings.`Main navigation`
 ```
 
 Each language is an instance of its own, in a file of its own, in the `i18n` package of the module,
@@ -648,10 +667,8 @@ val language = pickLanguage(supported = AppStrings.translations.languages)
 val strings = AppStrings.translations[language]
 
 navigation(
-    viewModel = browserNavigationViewModel(
-        items = listOf(NavigationItem(Settings, strings.Settings, "settings")),
-        routes = AppRoutes
-    ),
+    viewModel = browserNavigationViewModel(AppRoutes),
+    items = listOf(NavigationItem(Settings, strings.Settings, "settings")),
     routes = AppRoutes,
     scope = scope,
     strings = NavigationStrings.translations[language]
@@ -690,7 +707,8 @@ With Compose the language is picked the same way, remembered, and the strings ar
 val language = remember { pickLanguage(supported = AppStrings.translations.languages) }
 Navigation(
     viewModel = viewModel,
-    icon = { icon, selected -> Icon(iconOf(icon, filled = selected), contentDescription = null) },
+    items = items,
+    icon = { icon, selected -> Icon(materialSymbol(icon, outlined = !selected), contentDescription = null) },
     strings = NavigationStrings.translations[language]
 ) {
     ThemeSwitcher(viewModel, strings = ThemeStrings.translations[language]) { /* the icon */ }
@@ -711,7 +729,7 @@ On its own it is `Router { location -> … }`, and with a `NavigationViewModel` 
 which keeps the two in step, the [routes](#xemantic-ui-navigation) of the application telling what is at a location:
 
 ```kotlin
-val viewModel = browserNavigationViewModel(items, AppRoutes) // at what is where the page was loaded at
+val viewModel = browserNavigationViewModel(AppRoutes) // at what is where the page was loaded at
 
 val router = viewModel.router(AppRoutes, scope) // closed when the scope is cancelled
 
@@ -782,24 +800,33 @@ plugins {
     id("com.xemantic.ui") version "0.1.0"
 }
 
-tasks.generateMaterialSymbols {
+xemanticUi {
     icons = listOf("menu", "dark_mode", "light_mode")
 }
 ```
 
-and `./gradlew generateMaterialSymbols` writes `build/generated/xemantic-ui/fonts/material-symbols-outlined.woff2`.
+and `./gradlew generateMaterialSymbols` writes `build/xemantic-ui/material-symbols/material-symbols-outlined.woff2`,
+with `material-symbols-outlined.css` next to it, the `@font-face` rule telling the font.
 The font is downloaded again only when what the task is set up with changes.
+
+There is nothing else to set up in an application with the `cssSupport` enabled, see [BeerCSS](#beercss) below:
+the plugin adds the style sheet to what webpack bundles, and webpack takes the font it refers to,
+so no script and no style sheet of the application imports it.
+Without any icons listed the task is skipped, and nothing is added.
 
 | Property   | Default                                 | What it is                                                                          |
 |------------|-----------------------------------------|-------------------------------------------------------------------------------------|
-| `icons`    |                                         | the names of the icons, as listed on [Material Symbols](https://fonts.google.com/icons) |
+| `icons`    | the ones of `xemanticUi`                | the names of the icons, as listed on [Material Symbols](https://fonts.google.com/icons) |
 | `style`    | `Outlined`                              | or `Rounded`, or `Sharp`                                                            |
 | `axes`     | none                                    | the variable axes kept in the font, like `mapOf("FILL" to "0..1", "wght" to "300..500")` |
 | `font`     | `material-symbols-<style>.woff2`, as above | the font to write                                                                |
-| `css`      | none                                    | the style sheet to write, the `@font-face` rule referring to the `font` relatively  |
+| `css`      | `material-symbols-<style>.css`, as above | the style sheet to write, the `@font-face` rule referring to the `font` relatively |
 | `fontsApi` | `https://fonts.googleapis.com/css2`     | the Google Fonts endpoint, or a mirror of it                                        |
 
-The task can be registered any number of times, for example once per style:
+They are the ones of the task, set in `tasks.generateMaterialSymbols { … }`.
+The task can be registered any number of times, for example once per style.
+Such a task has no defaults, fails without icons, and its style sheet is for the application to import,
+or to add to `styleSheets` of `generateWebpackConfig`:
 
 ```kotlin
 tasks.register<GenerateMaterialSymbols>("generateFilledIcons") {
@@ -811,19 +838,35 @@ tasks.register<GenerateMaterialSymbols>("generateFilledIcons") {
 }
 ```
 
+#### Compose icons
+
+With Compose there is no font: `materialSymbol` of [xemantic-ui-icon](#xemantic-ui-icon) draws a vector drawable.
+The `generateMaterialSymbolDrawables` task downloads the outlined and the filled drawable of each icon listed in `xemanticUi`,
+so an application lists its icons once, whatever it is displayed with.
+A variant with icons of its own has them listed in its task instead.
+
+There is nothing else to set up: the drawables are resources of the JVM and the native targets of the application,
+and the web ones have the font alone. A build of a Compose application never downloads the font.
+
+| Property       | Default                                            | What it is                                                              |
+|----------------|----------------------------------------------------|-------------------------------------------------------------------------|
+| `icons`        | the ones of `xemanticUi`                           | the names of the icons                                                  |
+| `style`        | the one of `generateMaterialSymbols`               | `Outlined`, `Rounded` or `Sharp`                                        |
+| `resources`    | `build/generated/xemantic-ui-material-symbols`     | the resource folder to write the drawables to                           |
+| `drawablesApi` | `https://fonts.gstatic.com/s/i/short-term/release` | where Google Fonts has the drawables, or a mirror of it                 |
+
+A library of components does not bring its icons to an application: they are listed by the application, as on the web.
+Only its tests need them, from a `GenerateMaterialSymbolDrawables` task of its own, whose output is among the resources of the tests.
+
 #### BeerCSS
 
 [BeerCSS](https://www.beercss.com/) is usually loaded whole from a CDN, another third party.
 An application of xemantic-ui bundles only the modules in use, from the `beercss` npm package:
-each web component imports the modules it is made of in its own script, and webpack follows the imports.
+each web component names the modules it is made of, which [xemantic-ui-beercss](#xemantic-ui-beercss) imports, and webpack follows the imports.
 
 ```kotlin
-@JsModule("beercss/dist/cdn/elements/icon.min.css")
-private external object ElementsIcon
-
 internal fun iconStyles() {
-    beerCssSettings() // xemantic-ui-beercss: the settings, imported the same way
-    ElementsIcon // referred to, as an import nothing refers to is not generated
+    beerCss(BeerCss.Elements.Icon) // xemantic-ui-beercss: the module, and the settings it is written on
 }
 
 public fun NodeBuilder<*>.icon(name: String) = i {
@@ -832,16 +875,30 @@ public fun NodeBuilder<*>.icon(name: String) = i {
 }
 ```
 
+In `xemantic-ui-beercss` each module is an `external object` of its style sheet, referred to by the property naming it:
+
+```kotlin
+@JsModule("beercss/dist/cdn/elements/icon.css")
+private external object ElementsIcon
+
+public val BeerCss.Elements.Icon: BeerCssModule
+    get() {
+        ElementsIcon // referred to, as an import nothing refers to is not generated
+        return module
+    }
+```
+
 | What                          | Why                                                                                                    |
 |-------------------------------|--------------------------------------------------------------------------------------------------------|
 | an `external object`          | it becomes `import * as`; an `external val` becomes a default import, which a style sheet does not have, so webpack fails |
-| referred to by the component  | no import is generated otherwise, and a component the application does not call brings no style sheet into a production bundle |
+| an extension of `BeerCss.Elements` | compiled on its own, it is left out, with its import, when nothing names it; a member of the object is compiled with the object, and all the modules would be imported |
+| named by the component        | no import is generated otherwise, and a component the application does not call brings no style sheet into the bundle |
 | the settings, each time       | the modules depend on them: the icon is drawn in the `--font-icon` of `settings/global`, on top of `settings/reset`, and BeerCSS wants all the settings, never some of them, see [xemantic-ui-beercss](#xemantic-ui-beercss) |
 
-A module many components import is bundled once.
-The application imports the modules it uses on its own the same way,
-and its own style sheet, see [DemoStyles.kt](xemantic-ui-demo/src/jsMain/kotlin/DemoStyles.kt) of the demo.
-It depends on the npm package only for these, and asks webpack for a style sheet next to the script:
+A module many components name is bundled once.
+The application names the modules it uses on its own the same way,
+and imports its own style sheet, see [Styles.kt](xemantic-ui-demo/src/jsMain/kotlin/Styles.kt) of the demo.
+It asks webpack for a style sheet next to the script:
 
 ```kotlin
 kotlin {
@@ -859,21 +916,18 @@ kotlin {
             freeCompilerArgs.add("-Xir-generate-inline-anonymous-functions") // experimental, a little smaller still
         }
     }
-    sourceSets {
-        jsMain {
-            dependencies {
-                npm("beercss", "5.0.3")
-            }
-        }
-    }
 }
 ```
 
 Compiled to ES2015 or above the script is made of ES modules, where there is no `require`:
 `require("./css/app.css")` fails in the browser with `require is not defined`.
 
-The [demo](#demo) is set up this way, and also minifies the bundled style sheet,
-see its [build.gradle.kts](xemantic-ui-demo/build.gradle.kts) and [webpack.config.d](xemantic-ui-demo/webpack.config.d).
+The [demo](#demo) is set up this way, see its [build.gradle.kts](xemantic-ui-demo/build.gradle.kts).
+
+`xemantic-ui-beercss` imports the plain style sheets of BeerCSS, not the `.min.css` ones, readable in a development bundle:
+the gradle plugin has the style sheets of a production bundle minified, as webpack minifies its script,
+with the [css-minimizer-webpack-plugin](https://github.com/webpack/css-minimizer-webpack-plugin) it adds to the npm packages of the application.
+An application setting up a `CssMinimizerPlugin` of its own in its `webpack.config.d` keeps that one alone.
 
 #### The order of the modules
 
@@ -889,13 +943,21 @@ The webpack of the tests is not set up: Karma runs it, with the `webpack.config.
 
 | Part       | What it does                                                                                                   |
 |------------|----------------------------------------------------------------------------------------------------------------|
-| the loader | marks where each module of BeerCSS begins and ends, also one imported by a style sheet; any other style sheet is left as it is |
-| the plugin | sorts the marked modules of each bundled style sheet, before it is minified, and takes the marks away          |
+| the loader | marks where each module of BeerCSS, and each style sheet of a component, begins and ends, also one imported by a style sheet; any other style sheet is left as it is |
+| the plugin | sorts what is marked in each bundled style sheet, before it is minified, and takes the marks away              |
 
-The modules come first, in the order of the `src/cdn/beer.css` file of the `beercss` package installed,
-and a module bundled twice is kept once.
-The rest, the style sheets of the components and of the application, keeps its order after them, written to win against BeerCSS:
-only the statements which have to lead a style sheet (`@charset`, `@import`, `@layer`) stay in front. The source map follows.
+The bundled style sheet is in three parts, each written to win against the ones before it,
+as of two rules as specific as each other the later one wins:
+
+| Part                                | Told by                                         | In the order                                                          |
+|-------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------|
+| the modules of BeerCSS              | their path in the `beercss` npm package         | of the `src/cdn/beer.css` file of the package installed               |
+| the style sheets of the components  | the `xemantic-ui` folder they are in, see below | they were imported in                                                 |
+| the rest, of the application        |                                                 | it was imported in, the style sheets `generateWebpackConfig` adds first |
+
+So a rule of the application always wins against one of a component as specific as it is, whatever the scripts import first.
+A module bundled twice is kept once.
+Only the statements which have to lead a style sheet (`@charset`, `@import`, `@layer`) stay in front. The source map follows.
 Only a single style sheet is put in order: the plugin warns when the modules are in more than one.
 Without the gradle plugin the application still has all the modules, in an order which is not the one of BeerCSS.
 
@@ -904,28 +966,15 @@ Without the gradle plugin the application still has all the modules, in an order
 What a component needs on top of BeerCSS is a style sheet of its own, the `xemantic-ui/<name>.css` resource of its library,
 like the one of the [tree](#xemantic-ui-tree), which its script imports as `./xemantic-ui/<name>.css`.
 Webpack does not look into the libraries, so `collectComponentStyles` writes them
-into `build/generated/xemantic-ui/xemantic-ui`, to be among the resources of the application:
-
-```kotlin
-kotlin {
-    sourceSets {
-        jsMain {
-            resources.srcDir(layout.buildDirectory.dir("generated/xemantic-ui"))
-        }
-    }
-}
-
-tasks.named("jsProcessResources") {
-    dependsOn(tasks.collectComponentStyles)
-}
-```
+into `build/generated/xemantic-ui/xemantic-ui`, and the plugin has them among the resources of the application, with nothing to set up.
+A library, with no `binaries.executable()`, does not get them: it would ship the style sheets of the components it depends on.
 
 | Property     | Default                                          | What it is                                   |
 |--------------|--------------------------------------------------|----------------------------------------------|
 | `components` | the runtime classpath of the `js` target, if any | the libraries the style sheets are looked for in |
 | `styles`     | `build/generated/xemantic-ui/xemantic-ui`        | the folder to write them to, which the task owns |
 
-Without it webpack fails with `Module not found` on the style sheet of the component.
+Without the plugin webpack fails with `Module not found` on the style sheet of the component.
 
 #### Translations
 
@@ -970,7 +1019,7 @@ the same screens, of the destinations listed once in [Destination.kt](xemantic-u
 
 On the web it is an application of a single page:
 its [build.gradle.kts](xemantic-ui-demo/build.gradle.kts) sets up the gradle plugin,
-and webpack bundling and minifying all the style sheets into one, the ones imported by the components and by [DemoStyles.kt](xemantic-ui-demo/src/jsMain/kotlin/DemoStyles.kt),
+and webpack bundling and minifying all the style sheets into one, the ones imported by the components and by [Styles.kt](xemantic-ui-demo/src/jsMain/kotlin/Styles.kt),
 its [Main.kt](xemantic-ui-demo/src/jsMain/kotlin/Main.kt) adds the navigation, and the router moving between its screens,
 each of them a BeerCSS page replacing the one before in the `main` element,
 and each screen is a file of its own, like [TimeScreen.kt](xemantic-ui-demo/src/jsMain/kotlin/features/TimeScreen.kt), telling the instants in every way.

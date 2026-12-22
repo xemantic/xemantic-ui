@@ -13,9 +13,8 @@ public final class com/xemantic/ui/navigation/NavigationRailAction_composeKt {
 public final class com/xemantic/ui/navigation/NavigationStrings {
 	public static final field $stable I
 	public static final field Companion Lcom/xemantic/ui/navigation/NavigationStrings$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun getBack ()Ljava/lang/String;
-	public final fun getClose menu ()Ljava/lang/String;
 	public final fun getMain navigation ()Ljava/lang/String;
 	public final fun getMenu ()Ljava/lang/String;
 }
@@ -34,15 +33,14 @@ public final class com/xemantic/ui/navigation/NavigationTransition : java/lang/E
 
 public final class com/xemantic/ui/navigation/NavigationViewModel {
 	public static final field $stable I
-	public fun <init> (Ljava/util/List;Lcom/xemantic/ui/storage/LocalStorage;Ljava/lang/Object;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;)V
-	public synthetic fun <init> (Ljava/util/List;Lcom/xemantic/ui/storage/LocalStorage;Ljava/lang/Object;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun active (Lcom/xemantic/ui/navigation/NavigationItem;Ljava/lang/Object;)Z
-	public static synthetic fun active$default (Lcom/xemantic/ui/navigation/NavigationViewModel;Lcom/xemantic/ui/navigation/NavigationItem;Ljava/lang/Object;ILjava/lang/Object;)Z
+	public fun <init> (Ljava/lang/Object;Lcom/xemantic/ui/storage/LocalStorage;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lcom/xemantic/ui/storage/LocalStorage;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun active (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public static synthetic fun active$default (Lcom/xemantic/ui/navigation/NavigationViewModel;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Z
 	public final fun collapse ()V
 	public final fun expand ()V
 	public final fun getDestination ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getExpanded ()Lkotlinx/coroutines/flow/StateFlow;
-	public final fun getItems ()Ljava/util/List;
 	public final fun navigate (Ljava/lang/Object;)V
 	public final fun navigateUp ()V
 	public final fun parent (Ljava/lang/Object;)Ljava/lang/Object;
@@ -52,7 +50,7 @@ public final class com/xemantic/ui/navigation/NavigationViewModel {
 }
 
 public final class com/xemantic/ui/navigation/Navigation_composeKt {
-	public static final fun Navigation-k3FuEkE (Lcom/xemantic/ui/navigation/NavigationViewModel;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/navigation/NavigationStrings;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;FLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+	public static final fun Navigation-wn8IZOc (Lcom/xemantic/ui/navigation/NavigationViewModel;Ljava/util/List;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lcom/xemantic/ui/navigation/NavigationStrings;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;FLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class com/xemantic/ui/navigation/i18n/DeNavigationStringsKt {

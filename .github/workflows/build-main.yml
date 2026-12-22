@@ -11,5 +11,6 @@ jobs:
     uses: xemantic/.github/.github/workflows/build-gradle.yml@main
     secrets: inherit
     with:
-      gradle_args: build publishToMavenCentral
+      # the iOS targets are built here, and published: a development build has only the web and the JVM ones
+      gradle_args: -Pxemantic.ui.ios=true build publishToMavenCentral
       maven_central: true

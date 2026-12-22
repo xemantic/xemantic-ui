@@ -9,8 +9,10 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.plugin.compose) apply false
+    alias(libs.plugins.kotlin.plugin.power.assert) apply false
     alias(libs.plugins.compose) apply false
     alias(libs.plugins.maven.publish) apply false
+    alias(libs.plugins.mokkery) apply false
     alias(libs.plugins.xemantic.conventions)
 }
 
@@ -50,7 +52,14 @@ allprojects {
 dependencies {
     dokka(project(":xemantic-ui-time"))
     dokka(project(":xemantic-ui-navigation"))
+    dokka(project(":xemantic-ui-storage"))
+    dokka(project(":xemantic-ui-i18n"))
+    dokka(project(":xemantic-ui-theme"))
     dokka(project(":xemantic-ui-router"))
+    dokka(project(":xemantic-ui-beercss"))
+    dokka(project(":xemantic-ui-icon"))
+    dokka(project(":xemantic-ui-tree"))
+    dokka(project(":xemantic-ui-test"))
     dokka(project(":xemantic-ui-gradle-plugin"))
 }
 
@@ -130,8 +139,8 @@ versionCatalogUpdate {
     // preserve the manual, logically-grouped ordering of libs.versions.toml
     sortByKey = false
     keep {
-        // kotlinTarget / javaTarget are plain version constants with no version.ref
-        versions = setOf("kotlinTarget", "javaTarget")
+        // plain version constants with no version.ref: the targets, and the npm package of the demo
+        versions = setOf("kotlinTarget", "javaTarget", "beerCss")
         keepUnusedVersions = false
     }
 }

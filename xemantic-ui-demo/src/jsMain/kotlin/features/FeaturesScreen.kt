@@ -19,17 +19,36 @@
 package com.xemantic.ui.demo.features
 
 import com.xemantic.kotlin.js.dom.NodeBuilder
+import com.xemantic.kotlin.js.dom.html.div
 import com.xemantic.ui.demo.DemoStrings
-import com.xemantic.ui.demo.Screen
-import com.xemantic.ui.demo.common.linkCard
+import com.xemantic.ui.demo.Destination
 import com.xemantic.ui.demo.description
 import com.xemantic.ui.demo.title
+import com.xemantic.ui.navigation.NavigationViewModel
 
 /**
- * The list of the features, each leading to its screen.
+ * The features, a card each, leading to its screen: one below another in a small window,
+ * and two next to each other in a wider one.
+ *
+ * @param navigationViewModel xemantic-ui-navigation: what a card moves the user to its feature with.
  */
-fun NodeBuilder<*>.featuresScreen(strings: DemoStrings) {
-    Screen.Feature.entries.forEach { feature ->
-        linkCard(feature.title(strings), feature.path, feature.description(strings))
+fun NodeBuilder<*>.featuresScreen(
+    strings: DemoStrings,
+    navigationViewModel: NavigationViewModel<Destination>
+) {
+    // the grid of BeerCSS, of 12 columns
+    div("grid") {
+        Destination.Feature.entries.forEach { feature ->
+            featureCard(
+                title = feature.title(strings),
+                description = feature.description(strings),
+                // src/brand/feature_….svg
+                illustration = feature.name.lowercase(),
+                feature = feature,
+                navigationViewModel = navigationViewModel,
+                // all the columns of a small window, half of them otherwise
+                klass = "s12 m6 l4"
+            )
+        }
     }
 }

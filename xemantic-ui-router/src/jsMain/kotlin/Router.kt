@@ -16,6 +16,7 @@
 
 package com.xemantic.ui.router
 
+import com.xemantic.kotlin.js.event.listen
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.Window
@@ -62,21 +63,18 @@ public class Router(
      * Where the application is: the path, the query and the fragment of its URL,
      * like `/settings/profile?tab=keys#ssh`.
      */
-    public val location: String get() = window.location.run { pathname + search + hash }
+    public val location: String get() = window.location.run {
+        pathname + search + hash
+    }
 
     private var told = location
 
     // the very same functions have to be removed when the router is closed
-    private val clickListener: (Event) -> Unit = ::onClick
-    private val historyListener: (Event) -> Unit = { tell() }
+    // on the document, so that the listeners of the application are the first to prevent a click
+    private val clickListener = window.document.listen<Event>("click") { onClick(it) }
+    private val popstateListener = window.listen<Event>("popstate") { tell() }
 
-    init {
-        // on the document, so that the listeners of the application are the first to prevent a click
-        window.document.addEventListener("click", clickListener)
-        window.addEventListener("popstate", historyListener)
-        // a fragment of the same location, the browser goes to on its own
-        window.addEventListener("hashchange", historyListener)
-    }
+    private val hashchangeListener = window.listen<Event>("hashchange") { tell() }
 
     /**
      * Moves the application to the [location], without reloading the page.
@@ -102,9 +100,9 @@ public class Router(
      * Stops following the links and the history: from now on the browser does, reloading the page.
      */
     override fun close() {
-        window.document.removeEventListener("click", clickListener)
-        window.removeEventListener("popstate", historyListener)
-        window.removeEventListener("hashchange", historyListener)
+        clickListener.close()
+        popstateListener.close()
+        hashchangeListener.close()
     }
 
     private fun tell() {

@@ -32,11 +32,12 @@ class DestinationTest {
             Destination.Home,
             Destination.Features,
             Destination.Feature.TIME,
+            Destination.Settings,
             Destination.NotFound("/nowhere")
         ).map { it.title(strings) }
 
         // then
-        assert(titles == listOf("Home", "Features", "Time", "Not found"))
+        assert(titles == listOf("Home", "Features", "Time", "Settings", "Not found"))
     }
 
     @Test
@@ -62,9 +63,9 @@ class DestinationTest {
         val items = Destination.items(strings)
 
         // then
-        assert(items.map { it.destination } == listOf(Destination.Home, Destination.Features))
-        assert(items.map { it.label } == listOf("Home", "Features"))
-        assert(items.map { it.icon } == listOf("home", "widgets"))
+        assert(items.map { it.destination } == listOf(Destination.Home, Destination.Features, Destination.Settings))
+        assert(items.map { it.label } == listOf("Home", "Features", "Settings"))
+        assert(items.map { it.icon } == listOf("home", "widgets", "settings"))
     }
 
     @Test
@@ -75,6 +76,7 @@ class DestinationTest {
         // then
         assert(categories.all { it == Destination.Features })
         assert(Destination.category(Destination.Home) == Destination.Home)
+        assert(Destination.category(Destination.Settings) == Destination.Settings)
         assert(Destination.category(Destination.NotFound("/features/nothing")) == Destination.NotFound("/features/nothing"))
     }
 

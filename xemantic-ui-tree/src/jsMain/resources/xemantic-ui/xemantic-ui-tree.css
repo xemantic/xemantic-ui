@@ -1,0 +1,72 @@
+/*
+ * The styles of a tree, on top of BeerCSS, which a node is made of: its details and summary are the expansion of BeerCSS,
+ * fading in what is under it, and its label is a row of BeerCSS, with what stands at its end pushed there.
+ * Here is only what BeerCSS has none of: the marker, and what is under a node hanging on a line.
+ * Collected by the com.xemantic.ui gradle plugin of the application using it.
+ * Every class and custom property starts with x-ui-tree, not to meet the ones of the application.
+ */
+
+:root {
+  --x-ui-tree-marker: 1rem;
+  /* the gap of the row of a label, the tiny-space of BeerCSS */
+  --x-ui-tree-gap: 0.5rem;
+  --x-ui-tree-line: 0.0625rem;
+}
+
+/*
+ * The label of a node: the row in the summary of a node which can be opened, or the first thing of a leaf.
+ * The marker stands first in it, a leaf keeps the place of it empty,
+ * so that the labels of the nodes next to each other start at the same place.
+ */
+.x-ui-tree-node > summary > .row,
+.x-ui-tree-leaf > .row {
+  padding-block: 0.25rem;
+}
+
+/* the label gives way to what stands at its end, where a flex item would not get narrower than its longest word */
+.x-ui-tree-node > summary > .row > .max,
+.x-ui-tree-leaf > .row > .max {
+  min-inline-size: 0;
+}
+
+.x-ui-tree-node > summary > .row::before,
+.x-ui-tree-leaf > .row::before {
+  content: "";
+  flex: none;
+  inline-size: var(--x-ui-tree-marker);
+  text-align: center;
+  transition: transform var(--speed2);
+}
+
+/* the marker turns as the node opens */
+.x-ui-tree-node > summary > .row::before {
+  content: "▸";
+}
+
+.x-ui-tree-node[open] > summary > .row::before {
+  transform: rotate(90deg);
+}
+
+/*
+ * The actions of an open node: the row within the row of its label.
+ * BeerCSS takes the pointer away from all there is in a summary, and an action is to be clicked.
+ */
+.x-ui-tree-node > summary > .row > .row {
+  pointer-events: auto;
+}
+
+/*
+ * What is under a node starts where the text of its label does.
+ * The line it hangs on comes down from the middle of the marker, so only a node which can be opened has one,
+ * and not a node of the first level, which is indented the same without it.
+ */
+.x-ui-tree-node > .x-ui-tree-body {
+  margin-inline-start: calc((var(--x-ui-tree-marker) - var(--x-ui-tree-line)) / 2);
+  padding-inline-start: calc((var(--x-ui-tree-marker) - var(--x-ui-tree-line)) / 2 + var(--x-ui-tree-gap));
+  border-inline-start: var(--x-ui-tree-line) solid transparent;
+  border-radius: 0;
+}
+
+.x-ui-tree-node .x-ui-tree-node:not(.x-ui-tree-leaf) > .x-ui-tree-body {
+  border-inline-start-color: var(--outline-variant);
+}

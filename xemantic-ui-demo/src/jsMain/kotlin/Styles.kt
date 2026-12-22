@@ -20,10 +20,12 @@ import com.xemantic.ui.beercss.BeerCss
 import com.xemantic.ui.beercss.Button
 import com.xemantic.ui.beercss.Card
 import com.xemantic.ui.beercss.Chip
+import com.xemantic.ui.beercss.Direction
 import com.xemantic.ui.beercss.Grid
 import com.xemantic.ui.beercss.Navigation
 import com.xemantic.ui.beercss.Padding
 import com.xemantic.ui.beercss.Page
+import com.xemantic.ui.beercss.Selection
 import com.xemantic.ui.beercss.Table
 import com.xemantic.ui.beercss.Typography
 import com.xemantic.ui.beercss.beerCss
@@ -46,6 +48,7 @@ fun styles() {
     // xemantic-ui-beercss: the modules of BeerCSS the demo uses itself, with the settings they are written on:
     // the ones its components are made of are named by the components
     beerCss(
+        BeerCss.Helpers.Direction,
         BeerCss.Helpers.Padding,
         BeerCss.Elements.Button,
         BeerCss.Elements.Card,
@@ -53,6 +56,7 @@ fun styles() {
         BeerCss.Elements.Grid,
         BeerCss.Elements.Navigation,
         BeerCss.Elements.Page,
+        BeerCss.Elements.Selection,
         BeerCss.Elements.Table,
         BeerCss.Elements.Typography
     )

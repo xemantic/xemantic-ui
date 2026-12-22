@@ -22,7 +22,7 @@ import com.xemantic.ui.demo.common.markdown
 import com.xemantic.ui.demo.features.theme.ThemeScreenStrings
 
 /**
- * xemantic-ui-theme: what to look at, as the switcher itself is at the top of each screen.
+ * xemantic-ui-theme: what to look at, as the switcher itself is in the navigation of each screen.
  */
 fun NodeBuilder<*>.themeScreen(strings: ThemeScreenStrings) {
     div { markdown(strings.`On the web`) }
