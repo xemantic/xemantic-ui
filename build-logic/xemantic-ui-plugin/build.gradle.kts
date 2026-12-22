@@ -20,15 +20,23 @@ tasks.compileJava {
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(javaTarget)
+        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_5
     }
 }
 
 sourceSets.main {
     kotlin.srcDir("../../xemantic-ui-gradle-plugin/src/main/kotlin")
+    // the scripts of beercss-order, which the plugin writes out for the webpack of an application
+    resources.srcDir("../../xemantic-ui-gradle-plugin/src/main/resources")
 }
 
 repositories {
     mavenCentral()
+}
+
+dependencies {
+    // what the gradle plugin depends on, as its sources are compiled here as well
+    implementation(libs.xemantic.kotlin.core)
 }
 
 gradlePlugin {
