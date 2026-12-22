@@ -17,7 +17,9 @@
 package com.xemantic.ui.router
 
 import com.xemantic.kotlin.js.dom.html.a
+import com.xemantic.kotlin.js.dom.html.div
 import com.xemantic.kotlin.js.dom.html.span
+import com.xemantic.kotlin.js.dom.nodes
 import com.xemantic.kotlin.js.dom.plus
 import com.xemantic.kotlin.test.assert
 import kotlinx.browser.document
@@ -36,7 +38,7 @@ class RouterTest {
     // the test runs in a page of its own, whose location is restored after each test
     private val origin = window.location.run { pathname + search + hash }
 
-    private val root = document.createElement("div").also {
+    private val root = nodes.div().also {
         document.body!!.appendChild(it)
     }
 

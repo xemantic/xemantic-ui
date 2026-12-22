@@ -23,6 +23,11 @@ description = "The location of a single page application: links followed, and th
 
 kotlin {
 
+    explicitApi()
+
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
+
     // the web variant, rendered with the document API of the browser
     js {
         browser()
