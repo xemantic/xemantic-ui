@@ -1,9 +1,14 @@
 // Klib ABI Dump
-// Targets: [js]
+// Targets: [iosArm64, iosSimulatorArm64, js]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.ui:xemantic-ui-icon>
+// Targets: [ios]
+final fun com.xemantic.ui.icon/materialSymbol(kotlin/String, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.ui.graphics.vector/ImageVector // com.xemantic.ui.icon/materialSymbol|materialSymbol(kotlin.String;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [js]
 final fun (com.xemantic.kotlin.js.dom/NodeBuilder<*>).com.xemantic.ui.icon/icon(kotlin/String, kotlin/String? = ..., kotlin/String? = ...): org.w3c.dom/HTMLElement // com.xemantic.ui.icon/icon|icon@com.xemantic.kotlin.js.dom.NodeBuilder<*>(kotlin.String;kotlin.String?;kotlin.String?){}[0]

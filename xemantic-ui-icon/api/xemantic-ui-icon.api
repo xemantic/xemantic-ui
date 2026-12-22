@@ -1,0 +1,4 @@
+public final class com/xemantic/ui/icon/MaterialSymbol_composeKt {
+	public static final fun materialSymbol (Ljava/lang/String;ZLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+

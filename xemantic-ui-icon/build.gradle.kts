@@ -14,19 +14,34 @@
  * limitations under the License.
  */
 
+import com.xemantic.ui.gradle.GenerateMaterialSymbolDrawables
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.plugin.compose)
+    alias(libs.plugins.compose)
     id("xemantic.ui.convention")
+    // the icons of the tests
+    id("com.xemantic.ui")
 }
 
-description = "An icon of the Material Symbols font, hidden from a screen reader, or told to it by a label"
+description = "The icons called by their Material Symbols names: of the font on the web, and vector drawables with Compose"
 
 kotlin {
 
     explicitApi()
 
-    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation()
+    // the iOS targets are built by the workflows of GitHub, or when asked for with -Pxemantic.ui.ios=true:
+    // a development build is of the web and the JVM only
+    val ios = providers.gradleProperty("xemantic.ui.ios").orNull == "true"
+    // the native macOS target, a spike, is not built unless asked for with -Pxemantic.ui.macos=true
+    val macos = providers.gradleProperty("xemantic.ui.macos").orNull == "true"
+
+    // the dump of the ABI names the iOS targets, so it is checked, and updated, only where they are built
+    if (ios) {
+        @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+        abiValidation()
+    }
 
     // the web variant, rendered with the document API of the browser
     js {
@@ -45,7 +60,50 @@ kotlin {
         }
     }
 
+    // the variants for Compose
+    jvm()
+    if (ios) {
+        iosArm64()
+        iosSimulatorArm64()
+    }
+    if (macos) {
+        macosArm64()
+    }
+
+    // the default hierarchy, applied again: wiring a source set by hand, as below, would otherwise cancel it
+    applyDefaultHierarchyTemplate()
+
     sourceSets {
+
+        // what the variants for Compose share, the desktop one and the ones of Apple
+        val composeMain = create("composeMain") { dependsOn(commonMain.get()) }
+        jvmMain.get().dependsOn(composeMain)
+        val composeTest = create("composeTest") { dependsOn(commonTest.get()) }
+        jvmTest.get().dependsOn(composeTest)
+        if (ios || macos) {
+            appleMain.get().dependsOn(composeMain)
+            appleTest.get().dependsOn(composeTest)
+        }
+
+        commonTest {
+            dependencies {
+                implementation(libs.kotlin.test)
+                implementation(libs.xemantic.kotlin.test)
+            }
+        }
+
+        composeMain.dependencies {
+            // an icon is an ImageVector
+            api(libs.compose.ui)
+            implementation(libs.compose.runtime)
+            // the icons are vector drawables, resources of the application
+            implementation(libs.compose.components.resources)
+        }
+
+        composeTest.dependencies {
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.ui.test)
+        }
 
         jsMain {
             dependencies {
@@ -55,13 +113,27 @@ kotlin {
             }
         }
 
-        jsTest {
-            dependencies {
-                implementation(libs.kotlin.test)
-                implementation(libs.xemantic.kotlin.test)
-            }
-        }
-
     }
 
+}
+
+// the web variant is no Compose: its functions are not to be transformed, and need no Compose runtime
+composeCompiler {
+    targetKotlinPlatforms = setOf(
+        // the source sets shared by the Compose targets, like composeMain: without it the IDE does not know their composables
+        org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.common,
+        org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.jvm,
+        org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.native
+    )
+}
+
+// the icons the tests draw: the ones of an application are downloaded by its own build
+val testIcons = tasks.register<GenerateMaterialSymbolDrawables>("generateTestIcons") {
+    description = "Generates the vector drawables of the icons drawn by the tests."
+    icons = listOf("star", "arrow_back", "home")
+    resources = layout.buildDirectory.dir("generated/test-icons")
+}
+
+kotlin.sourceSets.named("composeTest") {
+    resources.srcDir(testIcons)
 }
