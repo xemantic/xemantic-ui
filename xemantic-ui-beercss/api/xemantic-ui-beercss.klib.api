@@ -108,3 +108,4 @@ final val com.xemantic.ui.beercss/Zoom // com.xemantic.ui.beercss/Zoom|@com.xema
 final fun com.xemantic.ui.beercss/beerCss(kotlin/Array<out com.xemantic.ui.beercss/BeerCssModule>...) // com.xemantic.ui.beercss/beerCss|beerCss(kotlin.Array<out|com.xemantic.ui.beercss.BeerCssModule>...){}[0]
 final fun com.xemantic.ui.beercss/beerCssRipple() // com.xemantic.ui.beercss/beerCssRipple|beerCssRipple(){}[0]
 final fun com.xemantic.ui.beercss/beerCssSettings() // com.xemantic.ui.beercss/beerCssSettings|beerCssSettings(){}[0]
+final fun com.xemantic.ui.beercss/cardGridStyles() // com.xemantic.ui.beercss/cardGridStyles|cardGridStyles(){}[0]

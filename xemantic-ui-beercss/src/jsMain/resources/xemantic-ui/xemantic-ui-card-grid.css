@@ -1,0 +1,10 @@
+/*
+ * A grid of cards, on top of the grid of BeerCSS, whose narrowest gap but none is 1rem:
+ * Material 3 has at most 8dp between two cards, see https://m3.material.io/components/cards/specs
+ * The cards need nothing of their own: an article of BeerCSS has the corners and the padding of that specification.
+ * Collected by the com.xemantic.ui gradle plugin of the application using it.
+ */
+
+.x-ui-card-grid {
+  gap: 0.5rem;
+}

@@ -17,6 +17,8 @@
 package com.xemantic.ui.beercss
 
 import com.xemantic.kotlin.test.assert
+import com.xemantic.kotlin.test.have
+import com.xemantic.kotlin.test.should
 import kotlinx.browser.document
 import kotlinx.browser.window
 import org.w3c.dom.events.MouseEvent
@@ -28,8 +30,14 @@ class BeerCssTest {
 
     private val body = document.body!!
 
+    // what a test adds to the document: removed after it, also when it fails
+    private val root = document.createElement("div").also {
+        body.appendChild(it)
+    }
+
     @AfterTest
     fun cleanUp() {
+        root.remove()
         body.className = ""
     }
 
@@ -104,7 +112,7 @@ class BeerCssTest {
         // given
         val element = document.createElement("div")
         element.className = "ripple"
-        body.append(element)
+        root.append(element)
 
         // when
         beerCssRipple()
@@ -113,7 +121,6 @@ class BeerCssTest {
         // the layer BeerCSS draws after the content, told apart from none by what the keyboard is at as well
         val rules = js("Array.from(document.styleSheets).flatMap(function (sheet) { return Array.from(sheet.cssRules) }).map(function (rule) { return rule.selectorText })") as Array<String?>
         assert("[class*=\"ripple\"]:is(:hover, :focus-visible)::after" in rules)
-        element.remove()
     }
 
     @Test
@@ -121,7 +128,7 @@ class BeerCssTest {
         // given
         val element = document.createElement("div")
         element.className = "ripple"
-        body.append(element)
+        root.append(element)
         beerCssRipple()
 
         // when
@@ -132,7 +139,6 @@ class BeerCssTest {
         assert(ripple != null)
         // the animation of the settings, which the ripple spreads by
         assert(window.getComputedStyle(ripple).animationName == "to-ripple")
-        element.remove()
     }
 
     @Test
@@ -140,7 +146,7 @@ class BeerCssTest {
         // given
         val element = document.createElement("div")
         element.className = "ripple"
-        body.append(element)
+        root.append(element)
         beerCssRipple()
         beerCssRipple()
 
@@ -149,7 +155,6 @@ class BeerCssTest {
 
         // then
         assert(element.querySelectorAll(".ripple-js").length == 1)
-        element.remove()
     }
 
 
@@ -169,15 +174,38 @@ class BeerCssTest {
     fun `should bring an element of BeerCSS named`() {
         // given
         val table = document.createElement("table")
-        body.appendChild(table)
+        root.append(table)
 
         // when
         beerCss(BeerCss.Elements.Table)
 
         // then
-        val spacing = window.getComputedStyle(table).getPropertyValue("border-spacing")
-        table.remove()
-        assert(spacing == "0px")
+        assert(window.getComputedStyle(table).getPropertyValue("border-spacing") == "0px")
+    }
+
+    @Test
+    fun `should have the cards of a card grid as Material 3 wants them`() {
+        // given
+        val grid = document.createElement("div")
+        grid.className = "grid x-ui-card-grid"
+        val card = document.createElement("article")
+        grid.append(card)
+        root.append(grid)
+
+        // when
+        cardGridStyles()
+
+        // then
+        window.getComputedStyle(grid) should {
+            have(display == "grid")
+            have(getPropertyValue("column-gap") == "8px")
+            have(getPropertyValue("row-gap") == "8px")
+        }
+        // of BeerCSS itself: told here, as there is no class of ours for it
+        window.getComputedStyle(card) should {
+            have(borderTopLeftRadius == "12px")
+            have(paddingLeft == "16px")
+        }
     }
 
     @Test
@@ -199,8 +227,10 @@ class BeerCssTest {
         val selectors = js(
             "Array.from(document.styleSheets).flatMap(function (sheet) { return Array.from(sheet.cssRules) }).map(function (rule) { return rule.selectorText || '' })"
         ).unsafeCast<Array<String>>()
-        assert(selectors.any { it.startsWith("table") })
-        assert(selectors.none { ".slider" in it }) // of elements/slider, which no test names
+        selectors should {
+            have(any { it.startsWith("table") })
+            have(none { ".slider" in it }) // of elements/slider, which no test names
+        }
     }
 
 }
